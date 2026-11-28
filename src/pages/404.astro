@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base
+  path="/404/"
+  title="Page not found — Cursive Generator"
+  description="The address you followed does not exist on this site. Jump back to the cursive generator, the tool directory or the writing guides."
+  headline="Page not found"
+  robots="noindex, follow"
+>
+  <section class="page-hero" aria-labelledby="pageTitle">
+    <div class="wrap">
+      <p class="kicker">Error 404</p>
+      <p class="error-code" aria-hidden="true">404</p>
+      <h1 id="pageTitle">This page left the line</h1>
+      <p class="page-lede">The address you followed does not exist here. Nothing on your side is broken — a bookmark may be old, a link may be truncated, or the page may have moved.</p>
+      <div class="error-actions">
+        <a class="btn btn-primary" href="/#studio">Open the generator</a>
+        <a class="btn btn-ghost-light" href="/cursive-tools/">Browse all 16 tools</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="page-body">
+    <div class="wrap">
+      <div class="prose">
+        <h2>Three ways back</h2>
+        <ul>
+          <li><a href="/">Cursive Generator</a> — 28 self-hosted fonts with PNG and SVG export, plus 18 copy-paste Unicode styles.</li>
+          <li><a href="/cursive-tools/">Tool directory</a> — every generator and reference page, grouped by the task you are doing.</li>
+          <li><a href="/blog/">Writing guides</a> — five long-form guides on handwriting, tattoo scripts, Instagram bios and practice.</li>
+        </ul>
+        <p>If a link from another site sent you here, that link is out of date; the page it meant is almost certainly in the directory above. Every page on this site ends with a trailing slash, so check that too if you typed the address by hand.</p>
+      </div>
+    </div>
+  </div>
+</Base>
