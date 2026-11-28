@@ -1,0 +1,75 @@
+---
+import { ALL_FONTS } from '../data/site.mjs';
+
+const p = Astro.props;
+const fonts = p.fonts ?? ALL_FONTS;
+const def = p.def ?? 'greatvibes';
+const pick = fonts.find((f) => f.slug === def) ?? fonts[0];
+---
+<div class="tool" data-mono data-fonts={JSON.stringify(fonts.map((f) => ({ family: f.family, slug: f.slug, css: f.css, weight: Object.keys(f.weights)[0] || '400', ttf: f.ttf?.path ?? null })))}>
+  <div class="tool-head">
+    <span class="eyebrow">{p.heading ?? 'Monogram maker'}</span>
+    <p class="tool-sub">{p.sub ?? 'Two or three initials, overlapped into one mark, exported at print quality.'}</p>
+  </div>
+  <div class="tool-body">
+    <div class="mono-shell">
+      <div class="console">
+        <div class="group">
+          <p class="group-title"><span>Input</span><small>letters only, maximum three</small></p>
+          <div class="field">
+            <label for="mono-in">Initials</label>
+            <input class="input" id="mono-in" data-mono-in maxlength="3" spellcheck="false" autocomplete="off" value={p.initials ?? 'ER'} />
+          </div>
+          <div class="field">
+            <label for="mono-font">Font</label>
+            <select class="input" id="mono-font" data-mono-font>
+              {fonts.map((f) => <option value={f.slug} selected={f.slug === def}>{f.family}</option>)}
+            </select>
+          </div>
+        </div>
+
+        <div class="group">
+          <p class="group-title"><span>Style</span><small>recomputed on every change</small></p>
+          <div class="controls">
+            <div class="control">
+              <label for="mono-over">Overlap <span class="val" data-mono-over-val>{p.overlap ?? 12}</span>%</label>
+              <input id="mono-over" type="range" min="0" max="45" step="1" value={p.overlap ?? 12} data-mono-ctrl="overlap" />
+            </div>
+            <div class="control">
+              <label for="mono-size">Letter size <span class="val" data-mono-size-val>{p.size ?? 180}</span>px</label>
+              <input id="mono-size" type="range" min="80" max="320" step="10" value={p.size ?? 180} data-mono-ctrl="size" />
+            </div>
+            <div class="control">
+              <label for="mono-shape">Frame</label>
+              <select class="input" id="mono-shape" data-mono-ctrl="shape">
+                <option value="none">None</option>
+                <option value="ring" selected>Ring</option>
+                <option value="double">Double ring</option>
+                <option value="square">Square</option>
+              </select>
+            </div>
+            <div class="control">
+              <label for="mono-color">Colour</label>
+              <input id="mono-color" type="color" value={p.color ?? '#191a1e'} data-mono-ctrl="color" />
+            </div>
+          </div>
+        </div>
+
+        <div class="group">
+          <p class="group-title"><span>Export</span><small>square, transparent, frame cropped</small></p>
+          <div class="out-actions">
+            <button class="btn primary" type="button" data-mono-act="png">Download PNG</button>
+            <button class="btn" type="button" data-mono-act="svg">Download SVG</button>
+          </div>
+          <p class="tool-note" data-mono-info></p>
+          <p class="tool-note">
+            The overlap slider pulls each extra initial left, which is how three separate letters become one shape instead of a row.
+            The PNG is cropped to the frame, so it drops straight onto a stamp, a wax seal, or a label.
+          </p>
+        </div>
+      </div>
+      <div class="preview" data-mono-out aria-live="polite"></div>
+    </div>
+  </div>
+</div>
+<script src="../scripts/monogram.js"></script>

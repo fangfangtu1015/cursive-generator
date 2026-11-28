@@ -1,0 +1,459 @@
+---
+import Base from '../layouts/Base.astro';
+import Generator from '../components/Generator.astro';
+import AlphabetPanel from '../components/AlphabetPanel.astro';
+import Icon from '../components/Icon.astro';
+import { ALL_FONTS, PLATFORMS } from '../data/site.mjs';
+
+const faq = [
+  {
+    q: 'Is cursive text free to use?',
+    a: `<p>Yes. All ${ALL_FONTS.length} font families are distributed by Google Fonts under the SIL Open Font License 1.1 (24 families) or the Apache License 2.0 (4 families: Yellowtail, Satisfy, Permanent Marker, Rock Salt). Both allow commercial use without payment or permission.</p><p>The one restriction is selling the font files themselves as a standalone product. Each card in the generator shows its own licence.</p>`,
+  },
+  {
+    q: 'Is this cursive generator free for commercial use?',
+    a: `<p>Yes. The output is lettering you created with openly licensed fonts, so a client logo, a wedding suite, a product label or a signed document are all permitted. There is no account, no watermark and no trial tier.</p><p>If a client or a lawyer needs the paperwork, every family in the generator lists its designer and licence.</p>`,
+  },
+  {
+    q: 'Will my text be saved on your server?',
+    a: `<p>No. There is no upload step. Font files are served from this site, but your words are not sent with them. Text is converted and rasterised inside your browser tab using the Canvas API, and the file is handed straight to you.</p><p>Nothing is logged, and there is no database of other people's generations to leak later. A real name, a signed document or a client's brand copy never leaves the machine it was typed on.</p>`,
+  },
+  {
+    q: 'What is the difference between Unicode cursive and regular web fonts?',
+    a: `<p>A font is <strong>presentation</strong>: the letters you type stay ordinary A–Z code points, and the font file decides how they look. Unicode cursive is <strong>substitution</strong>: the tool swaps your “A” for a different character such as U+1D4D0, “MATHEMATICAL BOLD SCRIPT CAPITAL A”.</p><p>Unicode's own guidance (UTR #25) says those symbols are for mathematical and technical notation, not prose. The word looks prettier, but it is now a different string — it will not be found by search, will not bold further, and reads differently across platforms.</p>`,
+  },
+  {
+    q: 'Can I use cursive fonts on Instagram?',
+    a: `<p>Instagram has no font control for bios or captions, so a real font cannot be used there directly. Two routes work. Copy-paste: use the Unicode styles and check the green tag first. Image: export a transparent PNG from Font Render and post it as the graphic, keeping the searchable words in the caption.</p><p>For alt text and accessibility, the image route is better — script characters are read out letter by letter by assistive technology.</p>`,
+  },
+  {
+    q: 'Which mode should I use — font render or Unicode copy?',
+    a: `<p>Use <strong>Font Render</strong> whenever the output is an object: a signature image, a logo draft, an invitation, a print file — anything you attach or place. You get the real typeface at any size, with a transparent background, and the text underneath stays ordinary.</p><p>Use <strong>Unicode Copy-Paste</strong> only when the output must be plain text inside someone else's field: a bio, a Discord About Me, a game name or a comment. If someone needs to search for the name, or a screen reader needs to say it, choose the image.</p>`,
+  },
+  {
+    q: 'Why do some cursive characters show as boxes “□”?',
+    a: `<p>That box is the notdef glyph: the renderer looked for a shape for that code point in every reachable font and found none. The script letters sit in Plane 1 of Unicode, above U+FFFF, outside the Basic Multilingual Plane that ordinary text fonts cover.</p><p>Keyboards, in-app webviews, older Android builds and some game clients may not have a font that reaches them. The same text can look perfect in a browser and appear as boxes in the app you pasted it into. Nothing is broken in the text — the fallback glyph is what you see. The colour-coded badge on each style tells you the risk before you paste.</p>`,
+  },
+  {
+    q: 'What are the character limits for Instagram, Discord and TikTok bios?',
+    a: `<p>The counter above tracks them live: Instagram bio ${PLATFORMS[0].limit}, Discord About Me ${PLATFORMS[1].limit}, TikTok bio ${PLATFORMS[2].limit}, X profile bio ${PLATFORMS[3].limit}, YouTube channel description ${PLATFORMS[4].limit.toLocaleString('en-US')}.</p><p>Discord publishes 190 in its Custom Profiles help article; YouTube publishes 1,000 in its Data API reference. Instagram and TikTok do not state their bio limits in their help centres — the figures are what the apps' fields enforce. On X, the 280-character post limit is weighted: some glyphs count as more than one character, so a cursive bio can cost roughly double the space it appears to.</p>`,
+  },
+  {
+    q: 'Can I use this for tattoos?',
+    a: `<p>As a reference, yes — with one hard caveat. A screen font is not a stencil: hairlines that look crisp at 96 px become a needle's minimum ink deposit in skin, and fine scripts spread as the dermis heals. Of the ${ALL_FONTS.length} families, the high-contrast engraved hands (Pinyon Script, Tangerine Regular, Mrs Saint Delafield) are exactly the ones that lose their thin strokes.</p><p>Bring the lettering to your artist as a starting point and let them redraw it — they need to size the joins to your body and their own machine.</p>`,
+  },
+  {
+    q: 'Can teachers use it for practice worksheets?',
+    a: `<p>Yes. The worksheet generator builds a four-line guide sheet — baseline, midline, ascender and descender lines, with slant guides — in your own words, with dotted tracing under each row, sized for A4 or US Letter, then printed to PDF from the browser.</p><p>The line geometry and slant angles are this tool's own choices rather than a published standard: Palmer, Zaner-Bloser and D'Nealian all differ. Use your school's method for letter formation and the worksheet for repetition.</p>`,
+  },
+  {
+    q: 'What formats are supported?',
+    a: `<p>Font Render exports PNG at 2×, 3× or 4× with an optional transparent background, cropped to the lettering rather than an arbitrary text box. SVG keeps the words as live, editable text with the font embedded as a data URI, so it renders on a machine that has never installed the typeface.</p><p>Unicode Copy-Paste copies plain text to the clipboard. There is no PDF or EPS export pretending to exist, although the worksheet tool produces PDF through your browser's print dialogue.</p>`,
+  },
+];
+
+---
+<Base
+  path="/"
+  title="Free Cursive Generator — 28 Real Fonts & 18 Copy-Paste Styles"
+  description="Convert text to cursive with 28 real Google Fonts, export transparent PNG or SVG, or copy 18 Unicode styles for Instagram, TikTok and Discord bios. Runs in your browser, nothing uploaded."
+  faq={faq}
+  app={{ features: ['28 self-hosted cursive font families rendered client-side', 'PNG export cropped to glyph ink at up to 4x', 'SVG export with the TrueType font embedded', '18 Unicode copy-paste styles with verified code-point mappings', 'Per-style code-plane compatibility tiers', 'Live character counter against Instagram, Discord, TikTok, X and YouTube field limits', 'A-Z alphabet preview in every family'] }}
+>
+  <section class="hero" aria-labelledby="heroTitle">
+    <span class="hero-watermark" aria-hidden="true">cursive</span>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <h1 id="heroTitle">Free <span class="script">Cursive</span><br />{' '}Generator</h1>
+        <p class="hero-lede">Transform your text with 28 real cursive fonts or 18 Unicode copy-and-paste styles. Create custom lettering, download a transparent PNG or scalable SVG, or copy decorative text for Instagram, TikTok and Discord.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#studio">Open the generator <Icon name="arrow" /></a>
+          <a class="btn btn-ghost-light" href="#styles">Browse all 28 fonts <Icon name="down" cls="icon-sm" /></a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="specimen">
+          <div class="specimen-top"><span>Specimen</span><span class="specimen-no">NO. 01</span></div>
+          <div class="specimen-word-wrap"><span class="specimen-word" id="heroWord" style="font-family:'Great Vibes',cursive">Emma Rose</span></div>
+          <div class="specimen-meta"><strong id="heroFont">Great Vibes</strong><span class="specimen-dot">·</span><span id="heroDesigner">Robert Leuschke</span></div>
+          <div class="specimen-foot">
+            <div class="hero-dots" id="heroDots" role="group" aria-label="Hero sample typefaces">
+              <button class="hero-dot is-active" type="button" data-hero="0" aria-label="Show Great Vibes" aria-pressed="true"></button>
+              <button class="hero-dot" type="button" data-hero="1" aria-label="Show Pinyon Script" aria-pressed="false"></button>
+              <button class="hero-dot" type="button" data-hero="2" aria-label="Show Alex Brush" aria-pressed="false"></button>
+              <button class="hero-dot" type="button" data-hero="3" aria-label="Show Italianno" aria-pressed="false"></button>
+            </div>
+            <span class="specimen-hint">Change the hand</span>
+          </div>
+          <div class="seal" aria-hidden="true"><span>C</span><small>TYPE</small></div>
+        </div>
+        <span class="float-tag tag-png"><Icon name="image" cls="icon-sm" />PNG <span>4×</span></span>
+        <span class="float-tag tag-svg"><Icon name="code" cls="icon-sm" />SVG <span>live</span></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="studio-wrap" id="studio" aria-labelledby="studioTitle">
+    <div class="wrap">
+      <Generator id="home" titleId="studioTitle" defaultText="Emma Rose" size={72} max={120} />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="modesTitle">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2 id="modesTitle">What is a cursive generator?</h2>
+        <p class="section-lede">A cursive generator turns the text you type into cursive lettering. There are two very different ways to do that — and most tools only offer one. This page gives you both, so you can pick the output your job actually needs.</p>
+      </div>
+      <div class="mode-grid">
+        <article class="mode-card reveal">
+          <span class="card-glyph" aria-hidden="true">Aa</span>
+          <span class="mode-label">Mode 01 · Font Render</span>
+          <h3>Real fonts, rendered to an image.</h3>
+          <p>28 genuine cursive font files draw your words, then bake the lettering into a transparent PNG or scalable SVG. The text underneath stays ordinary, so you can resize, recolour and print it at any size.</p>
+          <ul>
+            <li><Icon name="check" />28 real Google Fonts, each with its designer and open licence</li>
+            <li><Icon name="check" />Transparent PNG up to 4× for print, cropped tight to the ink</li>
+            <li><Icon name="check" />SVG keeps the words as live text with the font embedded</li>
+          </ul>
+          <div class="mode-use"><strong>Use it for</strong>Signatures, logos, invitations, print files, watermarks and tattoo references — anything you attach rather than paste.</div>
+          <a class="text-link mode-card-link" href="#studio" data-mode-go="font">Try Font Render <Icon name="arrow" /></a>
+        </article>
+        <article class="mode-card mode-dark reveal" style="--d:.08s">
+          <span class="card-glyph" aria-hidden="true">𝓐</span>
+          <span class="mode-label">Mode 02 · Unicode Copy-Paste</span>
+          <h3>Unicode letters, copied as text.</h3>
+          <p>18 decorative alphabets built from real Unicode code points. They survive being pasted into a bio or caption because the output is different characters — not a font the other app cannot load.</p>
+          <ul>
+            <li><Icon name="check" />18 copy-paste styles for Instagram, TikTok, Discord and X</li>
+            <li><Icon name="check" />Every style tagged green, amber or red before you paste it</li>
+            <li><Icon name="check" />One click copies to the clipboard; no image required</li>
+          </ul>
+          <div class="mode-use"><strong>Use it for</strong>Bios, display names, captions, usernames and game names. Keep it short — and check the compatibility tag first.</div>
+          <a class="text-link mode-card-link" href="#studio" data-mode-go="unicode" style="color:var(--accent-light)">Try Unicode Copy-Paste <Icon name="arrow" /></a>
+        </article>
+      </div>
+      <div class="decision-strip reveal" style="--d:.12s">
+        <Icon name="spark" />
+        <p><strong>The one-line rule:</strong> need an image, design or print file → Font Render. Need text inside a social bio or display name → Unicode Copy-Paste. When you need both, post the image and keep the plain words in the caption.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-band" id="styles" aria-labelledby="stylesTitle">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2 id="stylesTitle">Popular cursive styles,<br />in four groups.</h2>
+        <p class="section-lede">All 28 fonts are real typefaces, not look-alike symbols. Here are the most-used picks from each group — open any card in the generator to compare it with your own text.</p>
+      </div>
+      <div class="collection-grid">
+        <article class="collection-card cc-signature reveal">
+          <span class="cc-index" aria-hidden="true">01</span>
+          <div class="cc-top"><span class="cc-label">Signature Styles</span></div>
+          <div class="cc-sample" style="font-family:'Great Vibes',cursive" aria-hidden="true">Emma Rose</div>
+          <p class="cc-desc">High-contrast formal scripts with long flourishes — the group most people mean by “cursive signature”. Elegant at display size, fragile when shrunk into a bio.</p>
+          <p class="cc-names">Great Vibes · Alex Brush · Allura · Mr Dafoe · …</p>
+          <button class="cc-link" type="button" data-cat-go="signature">Filter the generator <Icon name="arrow" /></button>
+        </article>
+        <article class="collection-card cc-classic reveal" style="--d:.06s">
+          <span class="cc-index" aria-hidden="true">02</span>
+          <div class="cc-top"><span class="cc-label">Classic Handwriting</span></div>
+          <div class="cc-sample" style="font-family:'Dancing Script',cursive;font-weight:700" aria-hidden="true">Emma Rose</div>
+          <p class="cc-desc">Connected schoolbook hands that stay readable at caption size — the safest group for cards, bios and handwriting practice.</p>
+          <p class="cc-names">Dancing Script · Satisfy · Parisienne · Courgette · …</p>
+          <button class="cc-link" type="button" data-cat-go="classic">Filter the generator <Icon name="arrow" /></button>
+        </article>
+        <article class="collection-card cc-calligraphy reveal" style="--d:.1s">
+          <span class="cc-index" aria-hidden="true">03</span>
+          <div class="cc-top"><span class="cc-label">Calligraphy Fonts</span></div>
+          <div class="cc-sample" style="font-family:'Pinyon Script',cursive" aria-hidden="true">Emma Rose</div>
+          <p class="cc-desc">Pointed-pen and engraver reproductions: hairline strokes against heavy shades, tight joins and swash capitals. Stationery, not body text.</p>
+          <p class="cc-names">Pinyon Script · Tangerine · Tangerine Bold · …</p>
+          <button class="cc-link" type="button" data-cat-go="calligraphy">Filter the generator <Icon name="arrow" /></button>
+        </article>
+        <article class="collection-card cc-modern reveal" style="--d:.14s">
+          <span class="cc-index" aria-hidden="true">04</span>
+          <div class="cc-top"><span class="cc-label">Modern &amp; Bold</span></div>
+          <div class="cc-sample" style="font-family:'Pacifico',cursive" aria-hidden="true">Emma Rose</div>
+          <p class="cc-desc">Brush and marker hands — heavier, looser, less formal. They hold up at logo scale and look wrong on a wedding invitation.</p>
+          <p class="cc-names">Pacifico · Yellowtail · Dancing Script Bold · …</p>
+          <button class="cc-link" type="button" data-cat-go="modern">Filter the generator <Icon name="arrow" /></button>
+        </article>
+      </div>
+      <div class="section-foot reveal">
+        <a class="text-link" href="/cursive-font-generator/">Browse all 28 cursive fonts <Icon name="arrow" /></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="howTitle">
+    <div class="wrap how-grid">
+      <div class="how-side reveal">
+        <h2 id="howTitle">How to use the<br />cursive generator.</h2>
+        <p>Four steps, no sign-up, no upload. The counter under the box warns you before a bio field does — and every style tells you whether it is safe to paste.</p>
+        <div class="how-note"><Icon name="lock" /><p><strong>No upload step exists.</strong> Fonts load in your browser, the canvas draws the lettering, and the file lands in your downloads. Your text and names never travel to a server.</p></div>
+      </div>
+      <div class="steps">
+        <article class="step reveal">
+          <span class="step-no">01</span>
+          <div><h3>Enter your text.</h3><p>Type a name, a phrase or a whole sentence — up to 120 characters and multiple lines. The live counter shows how much room each platform's bio field has left.</p></div>
+        </article>
+        <article class="step reveal" style="--d:.06s">
+          <span class="step-no">02</span>
+          <div><h3>Pick a mode.</h3><p>Font Render bakes the text into a PNG or SVG. Unicode Copy-Paste gives you plain text for a bio. This is the choice most cursive tools do not give you.</p></div>
+        </article>
+        <article class="step reveal" style="--d:.12s">
+          <span class="step-no">03</span>
+          <div><h3>Choose your style.</h3><p>Compare all 28 real fonts side by side in Font Render, or 18 Unicode styles in copy mode. Search by designer, filter by group, or shuffle until something fits.</p></div>
+        </article>
+        <article class="step reveal" style="--d:.18s">
+          <span class="step-no">04</span>
+          <div><h3>Download or copy.</h3><p>Download a transparent PNG or scalable SVG, or copy a Unicode style straight to your clipboard. Nothing else to install, and no account to create.</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-band" id="alphabet" aria-labelledby="alphaTitle">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2 id="alphaTitle">Cursive alphabet<br />preview, A–Z.</h2>
+        <p class="section-lede">Switch the typeface and watch every capital, lowercase letter and digit change. It is the fastest way to judge joins, pen lifts and which capitals break the rhythm.</p>
+      </div>
+      <AlphabetPanel def="greatvibes" />
+      <div class="section-foot reveal">
+        <a class="text-link" href="/cursive-letters-generator/">Open the full alphabet tool <Icon name="arrow" /></a>
+        <span class="section-foot-note">26 letters plus figures, in all 28 fonts.</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="useTitle">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2 id="useTitle">Common ways to<br />use cursive text.</h2>
+        <p class="section-lede">Every output is either a file or a line of text, and the destination decides the mode. These are the eight jobs people bring to the generator most often.</p>
+      </div>
+      <div class="usecases-grid">
+        <a class="usecase reveal" href="#studio" data-mode-go="font">
+          <span class="u-icon"><Icon name="stamp" /></span>
+          <h3>Digital signatures</h3>
+          <p>Transparent PNG at document scale for email, PDF forms and contracts.</p>
+          <span class="usecase-tag">Font Render</span>
+          <span class="u-arrow"><Icon name="arrow" /></span>
+        </a>
+        <a class="usecase reveal" style="--d:.04s" href="#studio" data-mode-go="unicode">
+          <span class="u-icon"><Icon name="smartphone" /></span>
+          <h3>Social media content</h3>
+          <p>Copy-paste styles for bios and captions, or a PNG for posts.</p>
+          <span class="usecase-tag">Unicode + PNG</span>
+          <span class="u-arrow"><Icon name="arrow" /></span>
+        </a>
+        <a class="usecase reveal" style="--d:.08s" href="#studio" data-mode-go="font">
+          <span class="u-icon"><Icon name="crown" /></span>
+          <h3>Logos &amp; branding</h3>
+          <p>Scalable SVG wordmarks you can open in a vector editor.</p>
+          <span class="usecase-tag">Font Render</span>
+          <span class="u-arrow"><Icon name="arrow" /></span>
+        </a>
+        <a class="usecase reveal" style="--d:.12s" href="#studio" data-mode-go="font">
+          <span class="u-icon"><Icon name="card" /></span>
+          <h3>Invitations &amp; cards</h3>
+          <p>Engraver and signature hands for wedding suites, name cards and envelopes.</p>
+          <span class="usecase-tag">Font Render</span>
+          <span class="u-arrow"><Icon name="arrow" /></span>
+        </a>
+        <a class="usecase reveal" href="#studio" data-mode-go="font">
+          <span class="u-icon"><Icon name="pen" /></span>
+          <h3>Tattoo lettering</h3>
+          <p>Stencil-safe previews with a hairline warning for fine scripts.</p>
+          <span class="usecase-tag">Font Render</span>
+          <span class="u-arrow"><Icon name="arrow" /></span>
+        </a>
+        <a class="usecase reveal" style="--d:.04s" href="#studio" data-mode-go="font">
+          <span class="u-icon"><Icon name="gift" /></span>
+          <h3>Creative projects</h3>
+          <p>Zines, posters, merch and cut files from transparent PNGs.</p>
+          <span class="usecase-tag">Font Render</span>
+          <span class="u-arrow"><Icon name="arrow" /></span>
+        </a>
+        <a class="usecase reveal" style="--d:.08s" href="/cursive-worksheet/">
+          <span class="u-icon"><Icon name="sheet" /></span>
+          <h3>Practice worksheets</h3>
+          <p>Printable four-line tracing sheets in your own words.</p>
+          <span class="usecase-tag">Worksheet</span>
+          <span class="u-arrow"><Icon name="arrow" /></span>
+        </a>
+        <a class="usecase reveal" style="--d:.12s" href="#studio" data-mode-go="font">
+          <span class="u-icon"><Icon name="grid" /></span>
+          <h3>Client &amp; brand options</h3>
+          <p>One sentence in 28 fonts, side by side, ready to send for approval.</p>
+          <span class="usecase-tag">Font Render</span>
+          <span class="u-arrow"><Icon name="arrow" /></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="why" aria-labelledby="whyTitle">
+    <span class="why-script" aria-hidden="true">care</span>
+    <div class="wrap">
+      <div class="why-head reveal">
+        <div><h2 id="whyTitle">Why use our<br />cursive generator?</h2></div>
+      </div>
+      <div class="why-features">
+        <article class="wfeature reveal"><span class="w-icon"><Icon name="feather" /></span><div><h3>28 real font files, not look-alike symbols</h3><p>Every style is a genuine Google Font with a designer and open licence. A page that substitutes characters cannot change size, weight, colour or spacing — and cannot produce print-ready output.</p></div></article>
+        <article class="wfeature reveal" style="--d:.04s"><span class="w-icon"><Icon name="text" /></span><div><h3>18 Unicode copy-paste styles</h3><p>Bold script, fraktur, double-struck, fullwidth, small caps and more — each one tagged with a real compatibility level before you paste it into a bio or display name.</p></div></article>
+        <article class="wfeature reveal" style="--d:.08s"><span class="w-icon"><Icon name="spark" /></span><div><h3>Live preview as you type</h3><p>Your words update in every font and every Unicode style instantly. No refresh, no submit button, no guessing what a style will look like on your own text.</p></div></article>
+        <article class="wfeature reveal" style="--d:.12s"><span class="w-icon"><Icon name="download" /></span><div><h3>Transparent PNG + scalable SVG</h3><p>PNG is cropped tight to the actual ink and scaled up to 4×. SVG keeps the words as live text with the font embedded, so it opens correctly on any machine.</p></div></article>
+        <article class="wfeature reveal"><span class="w-icon"><Icon name="lock" /></span><div><h3>100% private by design</h3><p>There is no upload step. Your text is converted and rasterised in the tab, so real names, signed documents and client brand copy never leave your device.</p></div></article>
+        <article class="wfeature reveal" style="--d:.04s"><span class="w-icon"><Icon name="shield" /></span><div><h3>Free, with no sign-up</h3><p>No account, no quota, no watermark and no premium font list. The 28 fonts are open-licence families cleared for commercial work.</p></div></article>
+      </div>
+      <div class="why-foot"><a class="text-link" href="#explained">How the two modes differ <Icon name="arrow" /></a></div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="toolsTitle">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2 id="toolsTitle">Explore our cursive<br />font collection.</h2>
+        <p class="section-lede">Need a narrower tool? Every job has its own room — generators, personal projects, and comparison tools you will not find on most cursive sites.</p>
+      </div>
+      <div class="tools-grid">
+        <div class="tool-group reveal">
+          <h3>Generators</h3>
+          <a class="tool-link" href="/"><span><strong>Cursive Text Generator</strong><small>Both modes on one page: 28 real fonts with PNG/SVG, 18 styles to copy.</small></span><Icon name="arrow" /></a>
+          <a class="tool-link" href="/cursive-font-generator/"><span><strong>Cursive Font Generator</strong><small>Pick a font, set size and colour, download a transparent PNG or scalable SVG.</small></span><Icon name="arrow" /></a>
+          <a class="tool-link" href="/cursive-copy-paste/"><span><strong>Cursive Copy &amp; Paste</strong><small>18 Unicode styles for bios, captions and game names — no image required.</small></span><Icon name="arrow" /></a>
+          <a class="tool-link" href="/cursive-letters-generator/"><span><strong>Cursive Letters Generator</strong><small>Single letters and monograms, A–Z upper and lower case, as images.</small></span><Icon name="arrow" /></a>
+          <a class="tool-link" href="/cursive-copy-paste/"><span><strong>Fancy Font Generator</strong><small>Decorative and fancy text styles for social profiles, captions and names.</small></span><Icon name="arrow" /></a>
+        </div>
+        <div class="tool-group reveal" style="--d:.06s">
+          <h3>Personal</h3>
+          <a class="tool-link" href="/cursive-name-generator/"><span><strong>Cursive Name Generator</strong><small>A name in 28 lettered versions plus the copy-paste equivalents.</small></span><Icon name="arrow" /></a>
+          <a class="tool-link" href="/cursive-signature-generator/"><span><strong>Cursive Signature Generator</strong><small>Signature-grade scripts sized for email, PDF and documents.</small></span><Icon name="arrow" /></a>
+          <a class="tool-link" href="/cursive-tattoo-font-generator/"><span><strong>Cursive Tattoo Font Generator</strong><small>Stencil-safe previews with a hairline-width warning for fine scripts.</small></span><Icon name="arrow" /></a>
+        </div>
+        <div class="tool-group reveal" style="--d:.12s">
+          <h3>Exclusive tools</h3>
+          <a class="tool-link" href="/font-compare/"><span><strong>Font Compare</strong><small>One sentence in 28 fonts side by side, with joins and legibility noted.</small></span><Icon name="arrow" /></a>
+          <a class="tool-link" href="/signature-pad/"><span><strong>Signature Pad</strong><small>Draw with mouse, trackpad or stylus; export a smoothed PNG or SVG.</small></span><Icon name="arrow" /></a>
+          <a class="tool-link" href="/cursive-worksheet/"><span><strong>Cursive Worksheet</strong><small>Four-line practice sheets with slant guides, tracing, A4 or Letter.</small></span><Icon name="arrow" /></a>
+          <a class="tool-link" href="/social-preview/"><span><strong>Social Preview</strong><small>See a style inside an Instagram, TikTok, Discord or X card before you paste.</small></span><Icon name="arrow" /></a>
+          <a class="tool-link" href="/cursive-font-finder/"><span><strong>Cursive Font Finder</strong><small>Answer four questions about the job, get a shortlist with reasons.</small></span><Icon name="arrow" /></a>
+        </div>
+      </div>
+      <div class="phrase-row reveal">
+        <a href="/happy-birthday-in-cursive/">Happy Birthday in Cursive</a>
+        <a href="/love-in-cursive/">Love in Cursive</a>
+        <a href="/names-in-cursive/">Names in Cursive</a>
+        <a href="/cursive-alphabet/">Cursive Alphabet</a>
+        <a href="/cursive-copy-paste/">Fancy Fonts</a>
+        <a href="/cursive-tools/">All Cursive Tools</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-band" id="explained" aria-labelledby="explainTitle">
+    <div class="wrap explain-grid">
+      <aside class="explain-side reveal">
+        <h2 id="explainTitle">Cursive text,<br />explained.</h2>
+        <blockquote class="pullquote">“If the output is an object you attach, render a font. If it has to be text inside someone else's field, <span>substitute Unicode.</span>”</blockquote>
+        <a class="text-link" href="/blog/how-to-write-in-cursive/">Read the writing guide <Icon name="arrow" /></a>
+      </aside>
+      <article class="explain-article reveal" style="--d:.06s">
+        <h3>What cursive actually is</h3>
+        <p class="dropcap">The defining property is mechanical rather than decorative: letters within a word are joined so the pen travels instead of lifting, which makes the writing faster and, done well, more rhythmic. Britannica's summary of the Palmer Method — the system that standardised American business handwriting around 1894 — is that it existed precisely to write clearly and quickly without the ornamentation of earlier copybooks.</p>
+        <p>“Cursive” is therefore not a look. Nothing in the definition requires slant, loops or flourishes, which is why the word and the aesthetic drift apart in practice.</p>
+        <p>The three words around it are not interchangeable. <strong>Calligraphy</strong> is the act of making letterforms by hand, usually with a broad nib or brush. <strong>Italic</strong> is a sloped, often joined style that began in Renaissance chancery writing. <strong>Script</strong> is the type category for faces that imitate handwriting. Cursive describes the joining itself — which is why a script font with separated letters is not really cursive, and a plain italic can be.</p>
+        <h3>Two different things both called “cursive text”</h3>
+        <p>A <strong>real cursive font</strong> changes how a letter looks. Your input stays the ordinary characters you typed; the font file supplies the glyph shapes, so you can scale, recolour, add weight and tracking, and print at any size. Its limitation is that it only displays where that font is available — inside your document, or as an image you export.</p>
+        <p><strong>Unicode cursive</strong> changes which letter it is. It will not search as the ordinary spelling, will not bold, and assistive technology reads the long technical name aloud.</p>
+        <p>This page keeps both, side by side, which is the only way to choose honestly between an image and a string of characters.</p>
+        <h3>What the 28 fonts are good at</h3>
+        <dl class="def-list">
+          <div class="def-item"><dt>Signature</dt><dd>High contrast, steep slant and long flourishes. The most formal group, and the first to break at small sizes.</dd></div>
+          <div class="def-item"><dt>Classic</dt><dd>Connected schoolbook hands that stay readable in a caption or card body — the right group to practise from.</dd></div>
+          <div class="def-item"><dt>Calligraphy</dt><dd>Pointed-pen and engraver reproductions: hairlines against heavy shades, swash capitals, stationery rather than text.</dd></div>
+          <div class="def-item"><dt>Modern</dt><dd>Brush and marker hands, heavier and looser. They hold up at logo scale and look wrong on a formal invitation.</dd></div>
+        </dl>
+        <h3>How to choose: a three-step decision</h3>
+        <div class="choose-list">
+          <div class="choose-item"><strong>Will a person read it, or look at it?</strong> Reading means body-size text and a low-contrast hand. Looking means one word at poster scale, where contrast is an asset.</div>
+          <div class="choose-item"><strong>Does it have to survive a size change?</strong> Engraved hairlines disappear first. A letterhead that must also work as a favicon should come from the even-weight group.</div>
+          <div class="choose-item"><strong>Does the recipient need the text?</strong> If someone must search, copy or hear it, keep the letters ordinary and put the cursive in an image. If nobody needs the text, Unicode is the only option that exists inside a bio field.</div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="faqTitle">
+    <div class="wrap faq-grid">
+      <aside class="faq-side reveal">
+        <h2 id="faqTitle">Frequently asked<br />questions.</h2>
+        <p>Licences, limits, boxes and privacy — answered directly, including the parts most generator pages leave out.</p>
+        <a class="text-link" href="/contact/">Still curious? Contact <Icon name="arrow" /></a>
+      </aside>
+      <div class="faq-list">
+        {faq.map((item, i) => (
+          <details class="faq-item" name="faq" open={i === 0}>
+            <summary><span class="faq-q">{item.q}</span><span class="faq-icon" aria-hidden="true"></span></summary>
+            <div class="faq-answer" set:html={item.a} />
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-band" aria-labelledby="guidesTitle">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2 id="guidesTitle">Go a little deeper.</h2>
+        <p class="section-lede">The practical questions behind the tool: how the strokes work, where fine scripts fail, and why a Unicode “a” is not a styled “a”.</p>
+      </div>
+      <div class="guides-grid">
+        <a class="guide-feature reveal" href="/blog/how-to-write-in-cursive/">
+          <span class="guide-arrow"><Icon name="arrow" /></span>
+          <div class="guide-script" aria-hidden="true">A running hand.</div>
+          <h3>How to Write in Cursive</h3>
+          <p>The four stroke families every lowercase letter is built from, which capitals refuse to join, and a practice routine that does not waste a page.</p>
+          <ul class="guide-points">
+            <li>The four stroke families, one letter at a time</li>
+            <li>Which capitals refuse to join, and why</li>
+            <li>A practice routine that saves the page</li>
+          </ul>
+          <span class="guide-foot"><span class="guide-read">Read the guide <Icon name="arrow" /></span></span>
+        </a>
+        <div class="guide-list">
+          <a class="guide-row reveal" href="/blog/cursive-vs-calligraphy/">
+            <span class="guide-no">01</span><div><h3>Cursive vs Calligraphy vs Script</h3><p>Three words the typography industry uses precisely and everyone else uses interchangeably.</p></div><Icon name="arrow" />
+          </a>
+          <a class="guide-row reveal" style="--d:.04s" href="/blog/best-cursive-fonts-for-tattoos/">
+            <span class="guide-no">02</span><div><h3>Best Cursive Fonts for Tattoos</h3><p>What happens to a hairline in ink, which of the 28 survives it, and how to hand a letterer something usable.</p></div><Icon name="arrow" />
+          </a>
+          <a class="guide-row reveal" style="--d:.08s" href="/blog/cursive-fonts-for-instagram-bio/">
+            <span class="guide-no">03</span><div><h3>Cursive Fonts for an Instagram Bio</h3><p>Why “𝓪” is a different letter rather than styled text, what that costs you in search, and which fonts to use instead.</p></div><Icon name="arrow" />
+          </a>
+          <a class="guide-row reveal" style="--d:.12s" href="/blog/cursive-writing-practice/">
+            <span class="guide-no">04</span><div><h3>Cursive Writing Practice</h3><p>Palmer, Zaner-Bloser, D'Nealian and Handwriting Without Tears compared, and what the research really found.</p></div><Icon name="arrow" />
+          </a>
+          <a class="guide-row reveal" style="--d:.16s" href="/blog/"><span class="guide-no">05</span><div><h3>All articles</h3><p>The rest of the field notes, from monograms to envelope addressing.</p></div><Icon name="arrow" /></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band" aria-labelledby="ctaTitle">
+    <span class="cta-mark" aria-hidden="true">C</span>
+    <div class="wrap cta-inner">
+      <div class="cta-copy">
+        <h2 id="ctaTitle">Say it in <span class="script">cursive</span>.</h2>
+        <p>Type a name, pick a hand, take the file. It takes about a minute — and your words never leave the browser.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn btn-light" href="#studio">Open the generator <Icon name="arrow" /></a>
+        <a class="btn btn-ghost" href="/cursive-tools/">See all tools <Icon name="arrow" cls="icon-sm" /></a>
+      </div>
+    </div>
+  </section>
+</Base>

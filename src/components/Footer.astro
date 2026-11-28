@@ -1,0 +1,77 @@
+---
+import Icon from './Icon.astro';
+
+const cols = [
+  {
+    title: 'Generators',
+    links: [
+      { href: '/', label: 'Cursive Generator' },
+      { href: '/cursive-font-generator/', label: 'Font Generator' },
+      { href: '/cursive-copy-paste/', label: 'Copy & Paste' },
+      { href: '/cursive-letters-generator/', label: 'Letters' },
+    ],
+  },
+  {
+    title: 'Personal',
+    links: [
+      { href: '/cursive-name-generator/', label: 'Names' },
+      { href: '/cursive-signature-generator/', label: 'Signatures' },
+      { href: '/cursive-tattoo-font-generator/', label: 'Tattoos' },
+      { href: '/cursive-alphabet/', label: 'Alphabet' },
+    ],
+  },
+  {
+    title: 'Practice',
+    links: [
+      { href: '/cursive-worksheet/', label: 'Worksheet' },
+      { href: '/font-compare/', label: 'Font Compare' },
+      { href: '/signature-pad/', label: 'Signature Pad' },
+      { href: '/social-preview/', label: 'Social Preview' },
+      { href: '/cursive-font-finder/', label: 'Font Finder' },
+    ],
+  },
+  {
+    title: 'Learn',
+    links: [
+      { href: '/blog/how-to-write-in-cursive/', label: 'How to Write in Cursive' },
+      { href: '/blog/cursive-vs-calligraphy/', label: 'Cursive vs Calligraphy' },
+      { href: '/blog/best-cursive-fonts-for-tattoos/', label: 'Fonts for Tattoos' },
+      { href: '/blog/cursive-fonts-for-instagram-bio/', label: 'Fonts for Instagram' },
+      { href: '/blog/', label: 'All articles' },
+    ],
+  },
+];
+---
+<footer class="site-footer">
+  <span class="footer-mark" aria-hidden="true">Cursive</span>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="Cursive Generator home">
+          <span class="brand-seal" aria-hidden="true">C</span>
+          <span class="brand-name">Cursive<span>Generator</span></span>
+        </a>
+        <p>28 real cursive fonts and 18 Unicode copy-paste styles, generated in your browser.</p>
+        <span class="footer-badge"><Icon name="lock" />Nothing you type is uploaded</span>
+      </div>
+      {cols.map((col) => (
+        <div>
+          <p class="foot-title">{col.title}</p>
+          <div class="foot-links">
+            {col.links.map((l) => <a href={l.href}>{l.label}</a>)}
+          </div>
+        </div>
+      ))}
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Cursive Generator · open-licence fonts · set in Fraunces, Outfit and 28 typefaces.</span>
+      <div class="footer-legal">
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
+        <a href="/privacy-policy/">Privacy</a>
+        <a href="/terms-of-service/">Terms</a>
+        <a href="/cursive-tools/">All tools</a>
+      </div>
+    </div>
+  </div>
+</footer>

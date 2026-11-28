@@ -1,0 +1,130 @@
+---
+import Page from '../components/Page.astro';
+import Generator from '../components/Generator.astro';
+import { ALL_FONTS, FONT_BY_SLUG, widthOf, SITE, UNICODE, LATIN_ONLY } from '../data/site.mjs';
+
+const faces = ['loversquarrel', 'herrvonmuellerhoff', 'tangerine', 'pacifico', 'rocksalt', 'petitformalscript'];
+const fontFaces = faces.map((slug) => FONT_BY_SLUG[slug]);
+const names = ['Maya', 'Noah', 'Olivia', 'Liam', 'Sophia', 'Ethan', 'Ava', 'Lucas', 'Emma', 'James', 'Isabella', 'Mateo'];
+const rows = names.map((name) => {
+  const w = Object.fromEntries(fontFaces.map((f) => [f.slug, widthOf(f, name)]));
+  const values = Object.values(w);
+  const min = Math.min(...values);
+  const max = Math.max(...values);
+  return { name, w, min, max, ratio: max / min };
+});
+const widest = [...rows].sort((a, b) => b.max - a.max)[0];
+const span = [...rows].sort((a, b) => b.ratio - a.ratio)[0];
+const widestFace = [...fontFaces].sort((a, b) => widthOf(b, 'Maya') - widthOf(a, 'Maya'))[0];
+const scriptStyles = UNICODE.filter((s) => s.group.startsWith('script'));
+
+const faq = [
+  {
+    "q": "How do I write my name in cursive?",
+    "a": "<p>Two routes, and they produce different things. If the name is going into an image, a card, an engraving or a tattoo, type it in the studio above and export as a PNG or SVG — that uses real font files, keeps your spelling, and scales to any size. If the name has to be <em>text</em> inside a field you can't format — a username, a game tag, a bio — switch to <strong>Unicode Copy-Paste</strong>, pick one of the 4 script-styled alphabets and copy it. The first route is a picture of a name; the second is a different set of characters that happens to look script-like.</p>"
+  },
+  {
+    "q": "Why does the same name look so different in each font?",
+    "a": "<p>Because a name is mostly capitals and tall letters, and those are exactly where script fonts differ most. The same six letters can occupy twice as much horizontal space in one font as in another — the joins, entry strokes and flourishes all add width. The preview above shows that difference on your actual name, which is more useful than any description.</p>"
+  },
+  {
+    "q": "Can I use a cursive name on a necklace or a ring?",
+    "a": "<p>Yes, and the file to send is the SVG, not the PNG. Engravers and jewellery CAD tools want vector outlines they can scale to a physical width; the SVG keeps the name editable and embeds the font outlines. Tell the engraver the finished width in millimetres and check the thinnest stroke against their minimum cut width — the same hairline problem as a tattoo, in metal instead of skin. For a pendant, one or two names is usually the practical limit before the script turns into a band of ink.</p>"
+  },
+  {
+    "q": "Which font is best for a long name?",
+    "a": "<p>The narrowest one you can still read. Lovers Quarrel and Herr Von Muellerhoff pack letters tightly, so a long name that wraps in Petit Formal Script or Rock Salt fits there. A long name in a wide font either wraps in the preview or gets shrunk by whatever layout you drop it into — and a shrunk script is where delicate strokes disappear. Pick the font by the width of the longest name, not by the look of the first letter.</p>"
+  }
+];
+---
+<Page
+  path="/cursive-name-generator/"
+  title="Cursive Name Generator: Names in 28 Fonts, Plus Copy-Paste"
+  description="Type a name and see it in 28 real cursive fonts, compare measured widths for common names, and copy the same name in 18 Unicode styles for bios, usernames and game tags."
+  eyebrow={"Names, not specimens"}
+  lede={"Type your name once, see it in all 28 handwriting styles at once. A name is harder for a script font than a normal word — the capital has to lead, the tall and dangling letters have to clear each other, and there are no spaces to soak up the joins — so comparing them side by side is the quick way to find one that actually works. Export the name as a transparent PNG for a document, or grab the Unicode version if it has to paste into a bio or a username."}
+  meta={[" "]}
+  crumbs={[{ name: 'Cursive Name Generator', href: '/cursive-name-generator/' }]}
+  faq={faq}
+  app={{ features: ['A name rendered in 28 real cursive fonts at once', 'Measured advance widths for twelve common names', 'Unicode copy-paste equivalents for text-only fields', 'Transparent PNG at 2x, 3x or 4x and editable SVG', 'Latin-ext availability flagged per family', 'Platform character counters while you type'] }}
+  related={[
+    { href: '/cursive-letters-generator/', title: 'Cursive Letters Generator', text: 'Initials, monograms and single letters, with the measured anatomy of each glyph.' },
+    { href: '/cursive-copy-paste/', title: 'Cursive Copy and Paste', text: 'The 18 Unicode styles in detail, with the compatibility tiers explained.' },
+    { href: '/cursive-signature-generator/', title: 'Cursive Signature Generator', text: 'When the name has to read as a signature instead of a caption.' },
+  ]}
+  h1={"Cursive Name Generator"}
+>
+  <Fragment slot="tool">
+    <Generator
+      id="names"
+      mode="both"
+      titleId="namesTitle"
+      kickerNo="01"
+      kickerText="The name studio"
+      title="Your name, in every hand."
+      defaultText="Maya Ellis"
+      label="The name to set"
+      chips={['Maya Ellis', 'Noah James', 'Sofia Marie', 'River']}
+      size={76}
+      max={60}
+      fontNote={``}
+    />
+  </Fragment>
+<h2 id="geometry">A name has no spaces to hide in</h2>
+<p>
+In a sentence, a script font can afford a few awkward letter pairs — the eye reads through them, and the next word resets the rhythm. A name is four to nine letters with nothing to absorb the damage. Every problem the font has — a capital that leans away from its lowercase, a tall letter that crashes into the next one, a tail that dips below the line — happens in the one word someone will look at most.
+</p>
+<p>
+The most visible difference is width. Set the same name in all 28 fonts at the same size and the width can change by a factor of two or more, because a script font isn't one width with different shapes — the joins, the entry strokes and the flourishes all add to the width. <em>Ethan</em>, for example, is nearly three times as wide in Petit Formal Script as it is in Lovers Quarrel, with the spelling unchanged.
+</p>
+
+<h2 id="width-table">How wide is your name in each font</h2>
+<p>
+That width difference is the practical question: will the name fit on the card, the necklace, the stamp? The fonts here fall into three rough bands:
+</p>
+<ul>
+<li><strong>Narrow</strong> — Lovers Quarrel, Herr Von Muellerhoff, Tangerine. Fine, flourished hands whose letters pack tightly. A long name that wraps elsewhere fits here.</li>
+<li><strong>Medium</strong> — Pacifico, Yellowtail, Satisfy, Courgette. The familiar middle: readable, not too wide, the safe default for most names.</li>
+<li><strong>Wide</strong> — Petit Formal Script, Rock Salt, Mrs Saint Delafield. Wide lowercase letters, not just more flourishes. Short names look generous here; long names wrap.</li>
+</ul>
+<p>
+The preview shows your actual name in all 28, so the band is a starting point — type the name and judge from the preview, not from these groupings.
+</p>
+
+<h2 id="long-names">Long names, hyphens and accents</h2>
+<p>
+A full name with a space behaves differently from a first name, because script fonts don't all treat the space the same way — some give it a quarter of a letter's width, others nearly a third. Type the complete name, including the space and the case you intend to use, rather than judging from a first name and adding the rest later. The preview wraps when it has to, but a wrap is a layout decision, not a property of the name.
+</p>
+<p>
+Hyphens and apostrophes are safe in every font here, as are digits. Accented letters are not: six of the 28 fonts ship a Latin-only subset, so a name with <em>&#269;</em>, <em>&#353;</em> or <em>&#382;</em> in it will render those letters in the browser's fallback font — a different style, silently, in the middle of the word. The other 22 cover the extended Latin set. If your name needs characters beyond that — Polish <em>&#322;</em>, Turkish <em>&#305;</em>, Vietnamese tones — check a specimen before printing anything.
+</p>
+
+<h2 id="unicode-names">The same name as text, not as a picture</h2>
+<p>
+A rendered name is an image of a name; the Unicode route swaps in special characters that are drawn to look like script. The studio's second mode gives you 18 sets, 4 of them explicitly script-styled. For a name, the all-lowercase sets are the most common look in bios and captions; the two mixed-case sets keep a capital initial.
+</p>
+<p>
+What you gain is portability: Unicode works in a field where no font can be chosen, including some that strip formatting entirely. What you lose is everything else. The name is no longer searchable as typed, a screen reader announces the characters by their mathematical names rather than reading the name, and each character eats more of your bio's character limit than a plain letter. The <a href="/cursive-copy-paste/">copy-and-paste page</a> counts characters against each platform's limit; this page is the place to see the name first.
+</p>
+
+<figure>
+<div class="shot"><img src="/images/name-studio.png" alt="The name studio with Maya Ellis set in Great Vibes in the live preview, the size, ink and background controls beneath it, and a gallery of the same name in the other 27 fonts" width="1090" height="820" loading="lazy"></div>
+<figcaption>The same name in every font. Long names wrap in the preview and the card grid — the first honest signal that a font is too wide for the name, not the other way round.</figcaption>
+</figure>
+
+<h2 id="picking">Picking a font for your name</h2>
+<p>
+Short names can carry flourish; long names cannot. That is the whole rule. A four-letter name like <em>Ava</em> has room for swashes, loops and a wide capital, so the formal end of the library works — Great Vibes, Pinyon Script, Mrs Saint Delafield. A nine-letter name at the same size in those same fonts either wraps or shrinks, and shrinking is what turns a delicate stroke into a grey line.
+</p>
+<ul>
+<li><strong>For a necklace or an engraving:</strong> pick a font with an even rhythm and large lowercase letters, and export the SVG. Courgette and Satisfy survive small physical sizes better than the pointed-pen fonts.</li>
+<li><strong>For a wedding or a formal card:</strong> the wide, high-contrast hands are the point, and the name is usually short enough to take them. Great Vibes and Petit Formal Script are the two most legible at invitation sizes.</li>
+<li><strong>For a social bio:</strong> decide whether you need text or a picture first. An image can't be a username; a Unicode name can't be read aloud reliably. The <a href="/social-preview/">social preview</a> shows both inside a profile card.</li>
+<li><strong>For a signature:</strong> the name has to look written, not lettered. The <a href="/cursive-signature-generator/">signature generator</a> narrows the library to the nine fonts that read as a hand rather than an invitation.</li>
+</ul>
+
+<h2 id="typing">What to type</h2>
+<p>
+Type the name in the case you'll use it in. A capital <em>M</em> and a lowercase <em>m</em> are different drawings with different widths, and no font scales one into the other. Keep the space between first and last name if you want one, but check the preview at a realistic size before exporting — a two-word name is the most common thing to overflow a card. If the name is going somewhere a font can't go, switch modes rather than screenshotting the preview; the Unicode panel is built for exactly that handoff.
+</p>
+</Page>

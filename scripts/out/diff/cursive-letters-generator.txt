@@ -1,0 +1,332 @@
+=== ONLY IN USER EDIT ===
+<p> Need one elegant letter for a logo, a full alphabet for a worksheet, or two initials locked into a monogram for a wedding stamp? Pick from 28 real handwriting fonts, see exactly what you'll get, and export a clean PNG or SVG — no empty space around the letter, no uploads, no account.
+<li> 28 real handwriting fonts
+<li> PNG & SVG export
+<li> Monogram maker included
+<p> 01 Make a letter
+<h2> Type a letter, pick a font, export an image.
+<p> Everything runs right here in your browser — your text never leaves this tab, and there's nothing to install.
+<p> 28 fonts — click any to try it
+<p> Filter by designer, or reset to browse all 28.
+<p> A single letter works just fine here — the canvas trims to the letter itself, so you get the ink, not a tall box of empty space around it. The export is sized to the letter, which is why it can look larger than the number in the size box.
+<p> Click any style to copy it — check the tag to see where it works
+<p> These copy-paste styles work by swapping/switching real Unicode characters, so they paste into plain-text fields like bios and usernames — but they aren't a true font. Green-tagged styles render on almost every device. Amber ones may show as empty boxes on older phones. Red ones are the least predictable, so check before you commit.
+<h2> Why a single letter can look different from the same letter in a word
+<p> When you type a single letter like a in a cursive font, you don't get the a from the middle of a word — you get its standalone shape, which in a joining hand looks different: no stroke coming in from the left, and usually a shorter stroke going out to the right. Put the same letter inside “ava” and the joins appear. This is the most common reason a hand-copied alphabet “looks wrong” when someone tries to trace it — the tracing sheet is full of shapes the font itself almost never uses.
+<p> The other reason is that a letter on its own has no neighbours to balance against. In a word, a letter's flourish can spill into the next letter's space and it looks natural. Alone, that same spill becomes the edge of your image, so a letter that looked balanced in a word can export with the swash touching one side and empty space on the other. Every export here trims to the letter's actual ink, so what you download is the letter itself, not a box of air around it.
+<h2> A quick guide to choosing a font for single letters
+<p> Some fonts are brilliant for a single decorative initial and awkward for anything you have to read; others are the opposite. The short version: delicate, high-contrast scripts (Mrs Saint Delafield, Pinyon Script, Lovers Quarrel) make stunning monogram letters but their tiny lowercase disappears at small sizes. Bold, even hands (Permanent Marker, Rock Salt, Kaushan Script) stay readable anywhere but lack the elegance a wedding monogram usually wants. For something in between, Great Vibes, Alex Brush and Allura are the reliable middle.
+<h2> Practical tips for using these fonts
+<h3> If it has to be small, pick a font with a tall lowercase
+<p> Two equally pretty fonts can behave completely differently at small sizes. Delicate scripts like Mrs Saint Delafield have tiny lowercase next to tall capitals — gorgeous on a wedding card, but the lowercase turns into a row of identical bumps at the size where the capitals are still readable. Fonts like Permanent Marker keep their lowercase large and even, so they stay legible anywhere. For a single decorative initial the tiny lowercase doesn't matter, which is exactly why the most delicate fonts here are the best for monograms and the worst for anything you have to read.
+<h3> If your letters are getting cut off, it's the line spacing
+<p> Cursive fonts almost always need more vertical room than ordinary text. If you set tight line spacing (line-height: 1), the tops of tall letters and flourishes get clipped into the line above. Use at least 1.5, and 1.75 for fonts with lots of flourishes like Great Vibes or Sacramento. This is the single most common layout bug when pairing a script font with body text.
+<h3> Don't try to make a font more slanted with italic
+<p> The slant on these fonts is part of the drawing itself, not something applied afterwards. If you switch on italic in CSS, the browser adds a fake extra slant on top of the one already in the letters, and the joins between letters visibly pull apart. If you want a steeper look, pick a steeper font — don't try to nudge it with CSS.
+<h3> Not every “cursive” font actually joins its letters
+<p> Some fonts here are true joining scripts where each letter reaches into the next; others are handwriting-style fonts where the letters stand alone even though they look casual. If you need a genuinely connected alphabet — for tracing or for a continuous look — Caveat and Indie Flower won't join even though they look hand-written, while Great Vibes, Alex Brush and Dancing Script will. The font cards above show each one with a sample, so you can tell at a glance.
+<figcaption> One capital and its lowercase in every font. The canvas trims to the letter itself, so the exported PNG is the letter, not a box of air around it.
+<h2> Make a monogram from two or three initials
+<p> A monogram isn't just three letters squashed together — the initials need to overlap into one balanced shape. The tool below handles that for you: type two or three initials, choose a font, and drag the overlap slider until the letters sit nicely as one mark. Every pair of letters overlaps differently (an L next to an A collides sooner than an O next to an E ), so adjust by eye until it looks right.
+<p> Two or three initials, overlapped into one mark, exported at print quality.
+<p> The overlap slider pulls each extra initial left, which is how three separate letters become one shape instead of a row. The PNG is cropped to the frame, so it drops straight onto a stamp, a wax seal, or a label.
+<p> The PNG is a square image at 3× resolution with a transparent background — ready for a stamp, a seal, or a label. The SVG keeps the letters editable in a vector program (like Illustrator or Inkscape) without anyone needing to install the font. For an engraver or a print shop, take the SVG; for anything someone will open in a chat or a browser, take the PNG.
+<h2> The whole alphabet in any font
+<p> Below is every capital, every lowercase letter and the digits, in all 28 fonts — click any name to switch without reloading. Two things to know before you use it as a reference. First, some fonts don't include digits or punctuation, so those fall back to your browser's default and look unrelated — that's normal. Second, these are the standalone letter shapes, which (as explained above) are the forms the font uses least in real writing.
+<p> Some fonts don't include digits or punctuation — those fall back to your browser's default, which is why digits can look unrelated in some of these hands.
+<p> Want a printable version with four-line guides and dotted tracing? Visit the worksheet page . For a permanent reference of every letter in every font, see /cursive-alphabet/ .
+<h2> When a letter has to live as plain text
+<p> If the letter is going somewhere you can't choose a font — a display name, a username, a game tag, a single-character avatar — then a PNG won't help and you need the copy-paste route: the 18 styles above swap each character for a special letter-shaped symbol that pastes as plain text. For one or two initials that works cleanly, and it's the only option that does. One thing to watch: those special characters count as more bytes than ordinary letters, so a script-styled initial eats into your bio's character limit faster than a plain one. The copy-and-paste page counts characters against each platform's limit while you type, so you don't get cut off.
+<p> Type one character in the box at the top of the page, choose a font, then press PNG . The export is trimmed to the letter itself, so you get the letter rather than a tall strip of empty space, and the background stays transparent. For a whole alphabet in one go, the grid further down shows all 26 capitals, 26 lowercase and the digits in whichever font you pick — but that grid is text on a page, so screenshot it or export the letters one at a time if you need image files.
+<p> Because in a joining script a letter isn't one fixed shape. Most cursive fonts have separate drawings for a letter at the start, middle and end of a word, and the version you see on its own is the standalone one — which usually lacks the entry and exit strokes that the joined form relies on. That's not a bug you can fix in CSS. The practical upshot: an alphabet of single letters makes a good specimen but a poor tracing sheet. To see how a letter really joins, write it inside a word — a in “ava” shows you the join going both ways.
+<p> At least 1.5 , and 1.75 if the font has lots of flourishes. Cursive fonts almost always need more vertical room than ordinary text — tight line spacing will clip the tops of tall letters and flourishes into the line above. This is the most common layout bug when pairing a script font with body text.
+<p> No, and trying makes it worse. The slant on these fonts is part of the drawing itself, not something applied afterwards. If you switch on italic in CSS, the browser adds a fake extra slant on top, and the joins between letters visibly pull apart. If you want a steeper look, pick a steeper font.
+<p> Twenty-six in the Latin alphabet — but a cursive font usually stores far more drawings than that. Across these 28 fonts there are hundreds of extra outlines for alternates, swashes and flourishes variations that only appear inside words. So the answer is 26 letters you can type on their own, plus a few hundred extra shapes you can only get at by writing whole words.
+<p> Only sometimes, and it's worth knowing which. The copy-paste styles above include 2 script-styled sets that paste into an Instagram bio or a Discord name where you can't choose a font. They aren't these fonts — they show up in whatever script style the recipient's device has, some sets have no lowercase, and they use more characters per letter against your bio limit. This generator renders real font files, which is what you need for anything printed, signed, or exported as an image.
+<p> Decide the printed height first, then set the pixel size from it at 300 dpi: a 25 mm initial is about 295 px, 40 mm is about 472 px, and 65 mm is about 768 px. Because these fonts differ a lot in how tall their capitals are, the same point size gives a physically different letter in each one — so judge the size by the letter on screen rather than by the number in the box. The monogram tool is already square and exports at 3× resolution, which is enough for a stamp or seal up to about 30 mm.
+<p> Every letter of the alphabet in every font, with notes on where digits fall back.
+<p> Full names in cursive — because letters join differently inside a word than they do alone.
+<p> See the same text in all 28 fonts at one size, side by side.
+
+=== ONLY IN CURRENT SRC RENDER ===
+<p> Single letters, whole alphabets and monograms — drawn from 28 real cursive font files, with the measurements that decide whether a letter works on its own: cap height, ink span, line box and whether the glyph actually carries a stroke into the next letter.
+<li> 28 families
+<li> Measured letter anatomy
+<li> Monogram export at 3×
+<p> 01 The letter studio
+<h2> Letters and monograms, one glyph at a time.
+<p> Runs entirely in your browser. The fonts are served from this site; your text never leaves the tab.
+<p> 28 fonts · click any card to apply it
+<p> Try a designer's name, or reset the filter to see all 28.
+<p> One character at a time is fine here — the canvas crops to the ink, so an isolated letter does not come out as a tall empty box. 27 of the 28 families need more than one em of vertical room, which is why the export looks larger than the number in the size box.
+<p> Click any card to copy that style · check the compatibility tag first
+<p> Copy-paste styles substitute real Unicode characters, so they work in plain-text fields — but they are not a font. Green styles are BMP-safe and render almost everywhere. Amber styles use Plane 1 characters that older devices may miss. Red styles mix planes and are the least predictable across apps.
+<h2> Why a single letter is harder than a word
+<p> Ask for the letter a in a cursive font and you do not get the a from the middle of a word. You get its isolated drawing, which in a connected hand is a different outline: no entry stroke coming from the left, and usually a shorter exit stroke going right, because nothing has to be reached. Set the same character inside “ava” and the joins appear. This is the single most common reason a hand-made alphabet “looks wrong” once someone tries to trace it — the tracing sheet is full of letter shapes that the font itself almost never uses.
+<p> The other reason is that an isolated letter has no sidebearings to hide behind. In running text, a glyph’s ink is allowed to spill past the space reserved for it, and the neighbour is drawn knowing that will happen. Alone, that same spill becomes the edge of your image, so a letter that looked balanced in a word arrives in an export with the swash touching one side and dead space on the other. Every export on this page therefore measures the ink with actualBoundingBoxLeft , Right , Ascent and Descent and crops to that box instead of to the advance width, which is what a text layout engine would give you.
+<h2> The measurements behind each letter
+<p> The numbers below are read out of the vendored TrueType files, not from a type foundry’s description. Cap height is the top of the ink box of H , x-height is the top of x , ascender is the top of l and descender is the bottom of p , each divided by that font’s own unitsPerEm . Line box is what the family’s hhea table asks for — ascent minus descent plus line gap — in em. Joins counts how many of the 26 lowercase letters carry ink to or past the right edge of their own advance width, which is the exit stroke a connected hand needs.
+<th> Family
+<th> Cap
+<th> x
+<th> x : cap
+<th> Desc
+<th> Line box
+<th> Joins
+<th> Preview
+<td> Great Vibes
+<td> 0.807
+<td> 0.357
+<td> 0.44
+<td> 0.273
+<td> 1.25 em
+<td> 26/26
+<td> Aa
+<td> Alex Brush
+<td> 0.735
+<td> 0.416
+<td> 0.57
+<td> 0.192
+<td> 1.25 em
+<td> 26/26
+<td> Aa
+<td> Allura
+<td> 0.589
+<td> 0.301
+<td> 0.51
+<td> 0.342
+<td> 1.25 em
+<td> 26/26
+<td> Aa
+<td> Mr Dafoe
+<td> 0.701
+<td> 0.342
+<td> 0.49
+<td> 0.339
+<td> 1.40 em
+<td> 26/26
+<td> Aa
+<td> Sacramento
+<td> 0.744
+<td> 0.306
+<td> 0.41
+<td> 0.497
+<td> 1.46 em
+<td> 26/26
+<td> Aa
+<td> Pinyon Script
+<td> 0.688
+<td> 0.334
+<td> 0.49
+<td> 0.346
+<td> 1.25 em
+<td> 26/26
+<td> Aa
+<td> Yellowtail
+<td> 0.721
+<td> 0.444
+<td> 0.62
+<td> 0.301
+<td> 1.36 em
+<td> 26/26
+<td> Aa
+<td> Dancing Script
+<td> 0.720
+<td> 0.332
+<td> 0.46
+<td> 0.280
+<td> 1.20 em
+<td> 25/26
+<td> Aa
+<td> Satisfy
+<td> 0.727
+<td> 0.407
+<td> 0.56
+<td> 0.425
+<td> 1.44 em
+<td> 24/26
+<td> Aa
+<td> Parisienne
+<td> 0.745
+<td> 0.353
+<td> 0.47
+<td> 0.323
+<td> 1.36 em
+<td> 25/26
+<td> Aa
+<td> Courgette
+<td> 0.759
+<td> 0.505
+<td> 0.67
+<td> 0.273
+<td> 1.25 em
+<td> 20/26
+<td> Aa
+<td> Marck Script
+<td> 0.637
+<td> 0.372
+<td> 0.58
+<td> 0.342
+<td> 1.25 em
+<td> 24/26
+<td> Aa
+<td> Cedarville Cursive
+<td> 0.848
+<td> 0.415
+<td> 0.49
+<td> 0.251
+<td> 1.90 em
+<td> 26/26
+<td> Aa
+<td> Mynerve
+<td> 0.702
+<td> 0.456
+<td> 0.65
+<td> 0.277
+<td> 1.31 em
+<td> 2/26
+<td> Aa
+<td> Tangerine
+<td> 0.681
+<td> 0.255
+<td> 0.37
+<td> 0.245
+<td> 1.00 em
+<td> 26/26
+<td> Aa
+<td> Italianno
+<td> 0.577
+<td> 0.265
+<td> 0.46
+<td> 0.350
+<td> 1.25 em
+<td> 26/26
+<td> Aa
+<td> Mrs Saint Delafield
+<td> 0.749
+<td> 0.224
+<td> 0.30
+<td> 0.423
+<td> 1.52 em
+<td> 26/26
+<td> Aa
+<td> Lovers Quarrel
+<td> 0.609
+<td> 0.262
+<td> 0.43
+<td> 0.247
+<td> 1.13 em
+<td> 26/26
+<td> Aa
+<td> Petit Formal Script
+<td> 0.786
+<td> 0.588
+<td> 0.75
+<td> 0.257
+<td> 1.25 em
+<td> 15/26
+<td> Aa
+<td> Herr Von Muellerhoff
+<td> 0.854
+<td> 0.265
+<td> 0.31
+<td> 0.280
+<td> 1.42 em
+<td> 26/26
+<td> Aa
+<td> Grand Hotel
+<td> 0.750
+<td> 0.393
+<td> 0.52
+<td> 0.392
+<td> 1.36 em
+<td> 25/26
+<td> Aa
+<td> Pacifico
+<td> 0.877
+<td> 0.470
+<td> 0.54
+<td> 0.457
+<td> 1.76 em
+<td> 26/26
+<td> Aa
+<td> Caveat
+<td> 0.701
+<td> 0.357
+<td> 0.51
+<td> 0.225
+<td> 1.26 em
+<td> 26/26
+<td> Aa
+<td> Permanent Marker
+<td> 0.740
+<td> 0.591
+<td> 0.80
+<td> 0.019
+<td> 1.46 em
+<td> 20/26
+<td> Aa
+<td> Rock Salt
+<td> 1.041
+<td> 0.775
+<td> 0.74
+<td> 0.055
+<td> 2.39 em
+<td> 16/26
+<td> Aa
+<td> Kaushan Script
+<td> 0.742
+<td> 0.475
+<td> 0.64
+<td> 0.366
+<td> 1.45 em
+<td> 26/26
+<td> Aa
+<td> Indie Flower
+<td> 0.676
+<td> 0.388
+<td> 0.57
+<td> 0.355
+<td> 1.46 em
+<td> 13/26
+<td> Aa
+<td> Cookie
+<td> 0.660
+<td> 0.370
+<td> 0.56
+<td> 0.320
+<td> 1.11 em
+<td> 25/26
+<td> Aa
+<p> Source: the 28 font binaries served by this site, parsed by scripts/font-metrics.mjs on 2026-11-26. Advance widths come from hmtx , ink boxes from the glyf header, line metrics from hhea . 1000, 1024, 2048 are the unitsPerEm values in the set, so every figure above is already normalised before comparison.
+<h2> What these numbers are for
+<h3> The x-height ratio decides whether a letter survives being small
+<p> Read as a ratio, the same measurement explains why two equally “pretty” hands behave completely differently at 14 px. Mrs Saint Delafield sets its lowercase at 0.30 of a capital, while Permanent Marker reaches 0.80. A low ratio is the engraved look — tall flowing capitals, tiny x-height, lots of white inside the word. It is also the look that disappears: at the size where the capitals are readable, the lowercase is a row of identical bumps, and a , e and c stop being distinguishable. For a single initial letter that is irrelevant, which is exactly why the most delicate families in the table are the best ones for monograms and the worst for anything you have to read.
+<h3> Line box, or why your letters are cut off
+<p> 27 of 28 families ask for more vertical space than one em, from 1.000 up to 2.386 em. Set line-height: 1 on any of them and the top of an ascender is drawn into the line above. Separately, 19 families have ink that genuinely spans more than one em — the tallest capital or ascender plus the deepest descender — so even a line box that satisfies the metrics can still clip a flourish. The safe default for this whole category is line-height: 1.5 or larger; Cedarville Cursive, Great Vibes, Sacramento need more because their capitals are wider than a full em and the flourishes run diagonally.
+<h3> Slant is drawn, not applied
+<p> All 28 families report an italic angle of 0&deg; in their post table, including the ones that look like they lean 12&deg;. The lean is in the outline. Two things follow. First, font-style: italic on a family with no italic face produces a synthetic shear on top of the drawn slant, and the joins visibly separate — never do it to a script font. Second, two families that both “look slanted” can be slanted by different amounts and in different ways, so putting them on the same page needs the comparator rather than an assumption.
+<h3> Exit strokes: the only honest way to tell joining from fake joining
+<p> 590 of the 728 lowercase letters in this set have ink extending past their own advance width. That stroke is what reaches the next letter. But crossing the boundary is necessary and not sufficient, and the table shows a counter-example: Caveat has 26 lowercase letters that cross the edge and only 2 that start their ink at the origin, because those crossings are the tails of a handwriting font that never intends to connect. Mynerve goes the other way — it reads as fast handwriting, and only 2 of its 26 lowercase letters carry the ink as far as the boundary at all. If you need a genuinely joined alphabet for tracing, filter on the Joins column, not on the word “cursive”.
+<figcaption> One capital and its lowercase in every hand: the canvas crops to the ink, so the exported PNG is the letter itself, not a box with air around it. The measurements in the table above are the same ink, read from the font file.
+<h2> Building a monogram out of two or three initials
+<p> A monogram is not a word with the tracking knocked back. The letters have to share one silhouette, which means the exit stroke of the first initial has to pass under or through the entry stroke of the next, and the group has to sit inside a shape. The tool below does the arithmetic for you: it measures the ink box of each initial at the size you set, pulls each one left by the overlap you ask for, centres the result on the ink rather than on the em box, and draws the frame around that. It also tells you the overlap at which the two letters touch, which is the number you actually want, because it is different for every pair and every family — a capital L next to a capital A in a flourishy hand collides far earlier than O next to E .
+<p> One to three initials, pulled into a single mark, exported at print size.
+<p> Overlap is negative tracking: each extra initial is pulled left by that percentage of the body size, which is how a monogram becomes one shape instead of a row of letters. The PNG is cropped to the frame, so it drops straight onto a stamp, a wax seal die or a label layout.
+<p> The PNG is a square canvas at 3× with a transparent background; the SVG keeps live <text> and embeds the TrueType outlines, so the initials stay editable in a vector program without anyone installing the font. For a stamp or an engraving, take the SVG to the shop; for anything a person opens in a chat window, take the PNG.
+<h2> The whole alphabet, in any of the hands
+<p> Below is every capital, every lowercase letter and the digits, in all 28 families — switch the hand without reloading. Two caveats are worth knowing before you use it as a reference. Letters that a family does not contain are drawn by the browser’s fallback font, silently, so the digit row in some of these hands is not the cursive font at all. And the isolated shapes you get here are, as covered above, the forms the font uses least.
+<p> Glyphs that a given script does not include fall back to the browser default, which is why digits and punctuation look unrelated in some of these hands.
+<p> A printable version, with four-line guides and dotted tracing, is on the worksheet page ; a permanent resource listing of every letter in every family is at /cursive-alphabet/ .
+<h2> When one letter has to survive as text
+<p> If the letter is going somewhere a font cannot be chosen — a display name, a username, a game tag, the single character a platform lets you use as an avatar — then a PNG is useless and you need the Unicode route: the 18 substitution sets, 2 of them script-styled, which swap each character for a code point that is itself a letter-shaped symbol. For one or two initials that works cleanly, and it is the only option that does. Be aware of what it costs: a Mathematical Alphanumeric Symbols character is 4 bytes in UTF-8 and two UTF-16 code units, so a script-styled initial eats twice the budget of a plain one in a 150-character Instagram bio — which is why the copy-and-paste page counts characters against the platform limits while you type.
+<p> Type one character in the box at the top of the page, choose the family, then press PNG in that row. The export is drawn on a canvas and cropped to the measured ink of the glyph, so you get the letter itself rather than a tall strip of empty space, and the background stays transparent. For an alphabet of them in one go, the grid lower down renders all 26 capitals, 26 lowercase and the digits in whichever family you pick — but that grid is HTML text, so screenshot it or re-export the letters one at a time if you need files.
+<p> Because in a real connected hand a letter is not one shape. Most script fonts carry a separate initial, medial and final drawing, and the version you see alone is the isolated one, which usually has neither the entry stroke nor the exit stroke that the joined form relies on. That is not a bug you can fix in CSS: the alternate only appears when the font’s OpenType layout runs, and in a browser that happens for the features switched on by default. The practical consequence is that an alphabet of single letters makes a good specimen and a poor tracing sheet. Write the letter inside a word instead — a in “ava” shows you the join both ways.
+<p> At least 1.5 , and 1.75 if the hand has flourishes. Of the 28 families on this site, 27 declare an ascent plus descent taller than one em in their own hhea table, so a line box of line-height: 1 is guaranteed to clip or overlap them. The worst asks for 2.386 em. 19 of them have actual ink — the tallest capital or ascender plus the deepest descender — exceeding one em even though the declared metrics are smaller.
+<p> No, and trying makes it worse. Every one of the 28 families here reports an italic angle of zero degrees in its post table: the slant is part of the drawn outline, not a transform. Setting font-style: italic on a family that has no italic face makes the browser shear the glyphs anyway — synthetic oblique — so you get the drawn slant plus a few more degrees on top, and the joins separate. If you want a steeper letter, pick a steeper family.
+<p> Twenty-six in the Latin letter inventory, but a cursive font usually stores far more drawings than that: 809 glyph outlines across these 28 families have no character code of their own at all and exist only as alternates, swashes and ligatures reachable through OpenType features. Mynerve alone holds 409 outlines for 227 coded characters. So the answer to “how many cursive letters are there” is 26 you can type, plus a few hundred you can only get at by writing whole words.
+<p> Only sometimes, and it is worth knowing which. The Unicode route has 2 script-styled alphabet sets — Mathematical Alphanumeric Symbols that substitute one code point per letter — and those paste into an Instagram bio or a Discord name where no font can be chosen. They are not these fonts: they arrive in whatever script face the recipient’s system has, they have no lowercase in some sets, and they cost two bytes per letter in a field with a character limit. The generator here renders real font files, which is what you need for anything printed, signed or exported as an image.
+<p> Decide the printed height first, then set the pixel size from it at 300 dpi: a 25 mm initial is 295 px, 40 mm is 472 px and 65 mm is 768 px. Because these hands differ so much in cap height — 0.577 em to 1.041 em of the body size — the same point size gives a physically different letter, so set the size by the ink measurement in the export dialog rather than by the number in the box. The monogram tool below is already square and exports at 3×, which is enough for a stamp or a seal die up to about 30 mm.
+<p> Every letter of the alphabet in every family, with the fallback traps marked.
+<p> Full names, because letters in a word join differently from letters alone.
+<p> The same string in all 28 families at one point size.

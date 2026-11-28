@@ -1,0 +1,110 @@
+---
+import Icon from './Icon.astro';
+import { ALL_FONTS, GROUPS, FONTS_BY_GROUP } from '../data/site.mjs';
+
+const defaults = {
+  word: 'cursive',
+  font: 'cedarvillecursive',
+  trace: 2,
+  blank: 3,
+  paper: 'a4',
+};
+
+const fontData = ALL_FONTS.map((f) => ({
+  slug: f.slug,
+  family: f.family,
+  css: f.css,
+  license: f.license === 'OFL' ? 'SIL OFL 1.1' : 'Apache 2.0',
+  asc: Math.max(f.m.ascenderHeight, f.m.capHeight),
+  x: f.m.xHeight,
+  desc: Math.abs(f.m.descenderDepth),
+}));
+const chips = ['cursive', 'Maya', 'Theo', 'hello', 'practice'];
+---
+<div class="studio-card ws-card" data-worksheet data-fonts={JSON.stringify(fontData)}>
+  <div class="studio-top">
+    <div>
+      <p class="kicker"><i>03</i> The practice sheet</p>
+      <h2 id="wsTitle">Type a word, print the lines.</h2>
+    </div>
+    <p class="ws-badge" data-ws-dims>A4 · 210 × 297 mm</p>
+  </div>
+
+  <div class="ws-workspace">
+    <div class="ws-controls">
+      <div class="group">
+        <p class="group-title"><span>Word</span><small>Repeated across each row</small></p>
+        <div class="field">
+          <label for="ws-word">Practice word</label>
+          <input class="input" id="ws-word" type="text" maxlength="18" value={defaults.word} spellcheck="false" autocomplete="off" data-ws-word />
+        </div>
+        <div class="chips ws-word-chips" role="group" aria-label="Example words">
+          {chips.map((c) => <button class="chip" type="button" data-ws-example={c}>{c}</button>)}
+        </div>
+        <div class="field ws-field-gap">
+          <label for="ws-font">Hand</label>
+          <div class="select-wrap ws-font-select">
+            <select id="ws-font" data-ws-font>
+              {Object.entries(GROUPS).map(([id, meta]) => (
+                <optgroup label={meta.label}>
+                  {FONTS_BY_GROUP[id].map((f) => (
+                    <option value={f.slug} selected={f.slug === defaults.font}>{f.family}</option>
+                  ))}
+                </optgroup>
+              ))}
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="group">
+        <p class="group-title"><span>Rows</span><small>Model row prints first</small></p>
+        <div class="ws-rowgrid">
+          <div class="field">
+            <label for="ws-trace">Trace rows</label>
+            <div class="select-wrap">
+              <select id="ws-trace" data-ws-trace>
+                <option value="1">1 · outline</option>
+                <option value="2" selected>2 · outline</option>
+                <option value="3">3 · outline</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="ws-blank">Blank rows</label>
+            <div class="select-wrap">
+              <select id="ws-blank" data-ws-blank>
+                <option value="0">None</option>
+                <option value="1">1 · ruled</option>
+                <option value="2">2 · ruled</option>
+                <option value="3" selected>3 · ruled</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="group">
+        <p class="group-title"><span>Paper</span><small data-ws-paper-note>A4 portrait</small></p>
+        <div class="bg-row ws-paper-row">
+          <button class="bg-opt" type="button" data-ws-paper="a4" aria-pressed="true">A4</button>
+          <button class="bg-opt" type="button" data-ws-paper="letter" aria-pressed="false">US Letter</button>
+        </div>
+      </div>
+
+      <button class="btn btn-primary ws-print" type="button" data-ws-print><Icon name="printer" />Print / Save as PDF</button>
+      <p class="ws-note"><Icon name="info" />In the print dialog: 100% scale, margins none, headers and footers off. Lines are drawn as strokes, so background graphics can stay off.</p>
+    </div>
+
+    <div class="ws-preview-col">
+      <div class="ws-preview-head">
+        <span>Live sheet</span>
+        <span class="ws-preview-meta" data-ws-meta>6 rows · Cedarville Cursive</span>
+      </div>
+      <div class="ws-preview">
+        <div class="ws-sheet" data-ws-sheet></div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="../scripts/worksheet.js"></script>

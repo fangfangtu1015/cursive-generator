@@ -1,0 +1,108 @@
+=== ONLY IN USER EDIT ===
+<p> Most font galleries show each font at the size that makes it look best. This page does the opposite: one sentence, one size, one column width, all 28 fonts in a single list. The differences you see are the fonts themselves — not the layout. Type your own text, sort by what matters to you, and when a row looks right, open it in the studio.
+<h2> How this comparison works
+<p> A comparison only works when everything except the font stays the same. Here that means four things are fixed: the words, the size, the column width, and the colour. Every row uses the same four, so the only variable is the font itself. This is the opposite of a font gallery, where each card is scaled to fit its box and a delicate script ends up shown much larger than a bold marker — which makes them look more alike than they really are.
+<p> One thing this page cannot show is the final size. The sample is drawn by your browser at the size on the slider, which is what a website visitor would see — not what a printer or an engraver will produce. Judge the shapes here. Judge the final size on the surface it will live on. The generator is where a choice becomes a file.
+<h2> Four kinds of cursive
+<p> The word cursive is used loosely on the web. The fonts here are grouped by how their letters connect, not by name. The filter menu lets you narrow the list to any one of the four.
+<td> Letters connect to each other in normal setting.
+<td> No connecting strokes at all: handwriting or printing styles, included because people search for them as cursive.
+<p> The distinction matters when the lettering has a job to do. A signature in a fully joined font reads as a signature. The same name in an unjoined font reads as a label. For a single word on a poster, the broken and partial scripts are often the more interesting choice, because the gaps are part of the look. For anything longer than a line, the fully joined group is the only one that behaves like text.
+<h2> What you can sort by
+<p> Each font has a row of numbers you can use to sort the list. Here is what they mean:
+<td> Lowercase size
+<td> How tall the lowercase letters are compared to the capitals. A low number means long capitals over small lowercase letters.
+<td> Tallest: Permanent Marker. Shortest: Mrs Saint Delafield.
+<td> How many lowercase letters can pass a connection on to the next letter.
+<td> 16 fonts connect all 26 letters. Mynerve connects only 2.
+<td> How many lowercase letters can receive a connection from the previous letter.
+<td> 7 fonts receive all 26. Caveat receives only 2.
+<td> Line height
+<td> How much vertical room the font needs for a single line, before any extra spacing.
+<td> Tightest: Tangerine. Loosest: Rock Salt.
+<td> Widest overhang
+<td> How far the furthest letter reaches into the next letter’s space.
+<td> Mrs Saint Delafield: the t reaches well past its own width.
+<td> The range of line heights here is large, which is why a block of these fonts needs different spacing per font rather than one global value.
+<p> Line height is the one most often overlooked. Rock Salt needs a lot of vertical room; set at the same spacing as Tangerine, its tall capitals crowd the line above. The opposite problem is quieter: a tight font that looks fine on one line will collide with the tails of the line above as soon as there are two.
+<h2> Where joins tend to break
+<p> Most disappointing font choices fail on the same few letter pairs. The comparator is built so you can find them in a sentence rather than discover them after a print run.
+<p> The pairs that break most often are r, v, w, o, b and s followed by any letter. The r stops dead and the next letter starts with a gap. The v and w finish under their own stroke, so the join has to jump. The o and b close their round shape and the pen lifts. The s is cut on a diagonal that does not reach the next letter.
+<p> The second thing to check is the capital. In most of these fonts a capital is drawn as a standalone shape with its own flourish, so a word like Emma starts with a capital that is not connected to the m at all. That is not a fault — it is how the alphabet works. Decide whether you want the capital to touch before you choose.
+<p> The third check is the line spacing. Set a two-line sample with g, y and j in it, and watch how close the second line comes to the first. A font that needs a lot of room will look loose; a tight one will collide. Neither is wrong, but only one is right for your layout.
+<h2> The default sentence, and when to type your own
+<p> The default text is a pangram — Sphinx of black quartz, judge my vow — because it contains the letters that break first. The S to p pair tests a capital-to-lowercase join. The r, t and z test endings that often stop short. The j, g and y test tails below the line. The qu and vo pairs test the two hardest joins in the alphabet.
+<p> But a pangram cannot predict your actual word. The most common failure in a name is a wide capital overlapping the first lowercase letter, and that only exists for the specific pair in front of you. Type the name, then type the two-letter pair on its own at a larger size. If it holds there, it will hold in a signature.
+<p> Next step: once a row survives your sentence, open it in the studio — the link in the expanded row carries the font with it. If you would rather start from the job than from the lettering, the font finder asks four questions and returns a shortlist.
+<p> Whatever the lettering has to say: a name, a sign-off, a tagline. A pangram is useful only for spotting failures you would otherwise miss, because it forces the letters that break most often — r, v, w, o and b — into one line. A word like minimum is the opposite test: it exposes rhythm and spacing because every letter is the same kind of arch. The field accepts 60 characters, and the rows re-render as you type.
+<p> Because they are script or handwriting styles rather than joined cursives, and the collection keeps them on purpose: people searching for cursive frequently want a neat pen hand. 16 fonts are fully joined, 6 are partly joined, 1 is deliberately broken, and 5 have no joins at all — Mynerve, Caveat, Permanent Marker, Rock Salt and Indie Flower. The tag under each sample states the category, and the Joins filter narrows the list to one of the four.
+<p> The entry is the thin stroke that arrives from the previous letter. The exit is the stroke that leaves toward the next one. A letter can receive a connection without offering one, which is why the two counts differ within a single font. A pair only joins when the first letter has an exit and the second has an entry.
+<p> No. Permanent Marker has the tallest lowercase letters relative to its capitals, but it is a heavy marker hand — the tall lowercase buys size and loses the air around each stroke. The fonts that stay readable at small sizes combine a moderate lowercase height with simple, clearly different letter shapes. Courgette is a cleaner example. Treat the sort as one fact about a font, not a verdict.
+<p> Because the size is the same but the widths are not. Every row is set at the same pixel size and inside the same column, and each font has its own letter widths. A script with generous capitals can be a third wider than a compact pen hand for the same sentence. Wrapping is therefore a real comparison — it is what happens when that font has to fit your layout — not a fault. Reduce the sample size if you want every row on one line, or type a shorter phrase.
+
+=== ONLY IN CURRENT SRC RENDER ===
+<p> A gallery shows every font at the size that flatters it. This page does the opposite: one sentence, one pixel size, one column, all 28 families — so the differences you see are the typefaces, not the layout.
+<h2> What a comparison controls for
+<p> Comparison is only meaningful when the things that are not being compared stay still. Here that means four fixed conditions: the words, the pixel size, the column width and the ink colour. Every row uses the same four, so the only variable left is the typeface. This is deliberately unlike a font gallery, where each card is scaled to fit its box and a delicate engraver’s script ends up shown at 56 px while a marker face is shown at 34 px. That arrangement makes fonts look more alike than they are.
+<p> The four conditions also explain what the page cannot show. The sample is drawn by your browser at the size on the slider, which is exactly what a website visitor would see and not what a printer will produce. Judge the shapes here; judge the final size on the surface it will live on. The generator is where a choice becomes a file.
+<h2> Full, partial, broken, unjoined
+<p> “Cursive” is used loosely on the web, so the collection is labelled by join behaviour rather than by name. The counts below come from the catalogue’s editorial pass over each family, and the Joins menu in the tool filters to any one of the four.
+<td> Ink leaves one glyph and enters the next at the advance width, so pairs connect in normal setting.
+<td> No connecting strokes at all: handwriting or printing, included because people search for it as cursive.
+<p> The distinction matters most when the lettering has to do a job. A signature set in a fully joined hand reads as a signature; the same name in an unjoined face reads as a label. For a single word on a poster, the broken and partial scripts are often the more interesting choice because the gaps are part of the drawing. For anything longer than a line, the joined group is the only one that behaves like text.
+<p> Join is not the same as ligature. A ligature is a single glyph that replaces two letters. None of the 28 families here maps the Unicode ligature code points U+FB00&ndash;U+FB04, so every connection you see is two separate glyphs whose sidebearings overlap: the exit of one sitting on the entry of the next. That is why the measurements on this page are sidebearings rather than OpenType feature lists.
+<h2> The measurements behind the sort menu
+<p> Five numbers appear in the expanded row. Four of them are sortable, and all five come from the font file’s own head , hhea , hmtx and glyf tables, read once when the file was vendored. Nothing here is inferred from the designer’s description.
+<td> x-height / cap
+<td> Height of the lowercase body as a share of the capital height. A low ratio means long capitals over small lowercase letters.
+<td> Tallest Permanent Marker at 79.9%; shortest Mrs Saint Delafield at 29.9%.
+<td> Lowercase glyphs whose ink reaches the right edge of their own advance — the places a next letter can attach.
+<td> 16 families at 26 of 26; Mynerve at 2 of 26.
+<td> Lowercase glyphs whose ink begins at or before their origin — the places a previous letter can arrive.
+<td> 7 families at 26 of 26; Caveat at 2 of 26.
+<td> Line box
+<td> The font’s default ascent, descent and line gap, in ems. Set in CSS, it decides how much vertical room a line takes before leading is added.
+<td> Tightest Tangerine at 1.00 em; loosest Rock Salt at 2.39 em.
+<td> Deepest overhang
+<td> The most negative right sidebearing in the lowercase set — ink that travels furthest into the next letter’s space.
+<td> Mrs Saint Delafield: the t reaches 0.48 em past its advance.
+<td> The range of line boxes here is 1.00 to 2.39 em, which is why a block of these scripts needs per-family leading rather than one global value.
+<p> The line box is the measurement most often overlooked and most often responsible for a bad result. Rock Salt asks for 2.39 em of vertical room before any extra leading; set at the same CSS line-height as Tangerine, its tall capitals crowd the line above. The opposite failure is quieter: a tight line box that looks efficient at one line will collide with the descenders of the line above as soon as there are two.
+<h2> Reading a row: three joins that fail
+<p> Zooming out from the numbers, most disappointing font choices fail on the same three pairs. The comparator is built so you can find them in a sentence rather than discover them after a print run.
+<th> Pair
+<th> Fonts with an exit
+<th> What a missing exit looks like
+<td> r to any letter
+<td> 26 of 28
+<td> The arm stops dead and the next letter starts with a gap — the most common tell in a script that is more decorative than joined.
+<td> v to any letter
+<td> 25 of 28
+<td> The pointed letter finishes under its own stroke, so the join has to jump across instead of flowing.
+<td> w to any letter
+<td> 23 of 28
+<td> The pointed letter finishes under its own stroke, so the join has to jump across instead of flowing.
+<td> o to any letter
+<td> 22 of 28
+<td> The bowl closes and the pen lifts; the following letter restarts rather than arriving.
+<td> b to any letter
+<td> 24 of 28
+<td> The bowl closes and the pen lifts; the following letter restarts rather than arriving.
+<td> s to any letter
+<td> 24 of 28
+<td> The terminal is cut on the diagonal and does not reach the next advance, so the join visibly stops short.
+<td> e to any letter
+<td> 26 of 28
+<td> The terminal is cut on the diagonal and does not reach the next advance, so the join visibly stops short.
+<td> Measured across all 28 families: a glyph counts when its ink reaches within 0.02 em of its advance edge. The strict count — ink actually crossing the edge — is slightly lower for every letter.
+<p> The second test is the capital. In most of these scripts a capital is drawn as a standalone shape with its own entry flourish, so a word such as “Emma” starts with a capital that is not connected to the m at all. That is not a fault; it is how the alphabet works. Decide whether you want the capital to touch before you choose, and if you do, look for a family whose capital has a low exit rather than a high swash.
+<p> The third test is the descender line. Set a two-line sample with g , y and j in it, and watch how close the second line comes to the first. A font with a wide line box will look loose; a font with a tight one will collide. Neither is wrong, but only one is right for the layout you are setting.
+<h2> Why the same sentence — and when to type your own
+<p> The default is a pangram, Sphinx of black quartz, judge my vow . It is not there for elegance; it is there because it contains the letters that break first. The S to p pair tests a capital-to-lowercase join. The r , t and z test terminals that often stop short. The j , g and y test descenders. The qu and vo pairs test the two hardest joins in the Latin alphabet.
+<p> But a pangram cannot predict your actual word. The most common failure in a name lockup is a wide capital swash overlapping the first lowercase letter, and that collision only exists for the specific pair in front of you. Type the name, then type the two-letter pair on its own at a larger size. If it holds there, it will hold in a signature.
+<p> Next step: once a row survives your sentence, open it in the studio — the Open in the studio link in the expanded row carries the family with it. If you would rather start from the job than from the lettering, the font finder asks four questions and returns a shortlist with its reasoning shown.
+<p> Whatever the lettering has to say: a name, a sign-off, a tagline. A pangram is useful only for spotting failures you would otherwise miss, because it forces the letters that break most often — r , v , w , o and b — into one line. A word like minimum is the opposite test: it exposes rhythm and spacing because every letter is the same kind of arch. The field accepts 60 characters, enough for a two-word name lockup and a short phrase, and the rows re-render as you type.
+<p> Because they are script or handwriting faces rather than joined cursives, and the collection keeps them on purpose: people searching for “cursive” frequently want a neat pen hand. 16 families are fully joined, 6 are partly joined, 1 is deliberately broken, and 5 have no joins at all — Mynerve, Caveat, Permanent Marker, Rock Salt and Indie Flower. The tag under each sample states the category, and the Joins filter narrows the list to one of the four.
+<p> The entry is the thin stroke that arrives from the previous letter; the exit is the stroke that leaves toward the next one. They are measured the same way: a glyph’s ink box is compared with its advance width. If ink begins at or left of the glyph’s origin, there is an entry; if it reaches the right edge of the advance, there is an exit. That is why the two counts differ within one font — a letter can receive a connection without offering one. A pair only joins when the first glyph has an exit and the second has an entry.
+<p> No, and the data on this page shows why. Permanent Marker has the tallest lowercase body relative to its capitals, 79.9%, but it is a heavy marker hand with an all-caps texture: a high x-height buys letter size and loses the air around each stroke. The fonts that stay readable at small sizes combine a moderate-to-high x-height with low stroke contrast and clearly different letter shapes — Courgette at 66.5% is the cleaner example. Treat the sort as one fact about a font, not a verdict.
+<p> Because the size is the same but the widths are not. Every row is set at the same pixel size and inside the same column, and each family has its own advance widths: a script with generous capitals can be a third wider than a compact pen hand for the same sentence. Wrapping is therefore a real comparison — it is what happens when that font has to fit your layout — not a rendering fault. Reduce the sample size if you want every row on one line, or type a shorter phrase.

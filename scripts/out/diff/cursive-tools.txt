@@ -1,0 +1,101 @@
+=== ONLY IN USER EDIT ===
+<p> 01
+<p> Six categories cover every tool on this site. Pick what you are making, then click the tool that fits.
+<p> You want a picture of a word or a letter to place on a card, a shirt, a logo, or a print job. Type your text in the font generator, or pick a single letter in the letters generator.
+<p> You want to put a name on something — a necklace, a ring, a tattoo, a signature. The name generator shows it in every font; the tattoo and signature pages set the right defaults for their surfaces.
+<p> You want cursive-looking text for a bio, a caption, or a display name — no image needed. Copy a style, then check how it looks in the social preview before you post.
+<p> You want to write "Happy Birthday" or "Love" in cursive — on a card, a cake topper, a tattoo, or a wall. These pages show the phrase sized for each surface.
+<h3> Choosing between fonts
+<p> You know what you want to make but not which font to use. Answer four questions in the font finder, or see your text in all 28 fonts side by side in the comparator.
+<p> You want to practice handwriting, not make a design. Print a worksheet with guide lines to trace, or study the alphabet page to see how each letter connects.
+<li> A name on a necklace or a ring: name generator — export the SVG for the maker.
+<li> A bio, caption, or display name: copy and paste , then check the result in the social preview .
+<li> A tattoo: tattoo studio — it starts with the fonts that cut cleanly and warns you about the ones that do not.
+<li> A birthday card or cake topper: Happy Birthday page — it handles the two-line layout for you.
+<li> A signature for a document or email: signature generator for a typed look, or signature pad to draw it yourself.
+<li> Practice handwriting: worksheet — print a sheet with guide lines and trace over them.
+<li> See your text in every font: font compare — one line, 28 fonts, side by side.
+<h2> All sixteen pages, grouped by job
+<p> Every page below is listed with what it makes and what you get out of it — an image file, copyable text, a print file, or just information to help you choose.
+<th> What it does
+<td> The home page. Type your text, see it in 28 fonts, export an image or copy a text style.
+<td> Pick a font, set size and colour, download a PNG or SVG.
+<td> 18 cursive text styles to copy for bios, captions, and game names.
+<td> Single letters and monograms, A–Z, as images.
+<td> Type a name, see it in 28 fonts, export an image or copy text.
+<td> Signature scripts sized for email, PDF, and documents.
+<td> Tattoo previews with a warning for fonts too fine to cut cleanly.
+<td> Other tools
+<td> See one sentence in all 28 fonts side by side.
+<td> Draw your signature with mouse or stylus, export PNG or SVG.
+<td> Print a practice sheet with guide lines to trace, A4 or US Letter.
+<td> Check how a copied style looks in an Instagram, TikTok, or X profile.
+<td> Answer four questions about your job, get a shortlist of fonts that fit.
+<td> "Happy Birthday" in real fonts, plus copy-paste versions for cards and captions.
+<td> "Love" and romantic phrases, sized for tattoos, cards, and wall art.
+<td> Common names shown in connected cursive scripts.
+<td> Every letter, A–Z and a–z, in every font, with connection points marked.
+<h2> What you can and can't do
+<p> You can type any text, pick from 28 fonts, export a PNG or SVG, copy 18 text styles, and print a practice sheet — all free, with no sign-up. You can use what you make for cards, shirts, decals, logos, and printed matter, including commercially.
+<p> You cannot upload your own font file, generate AI lettering, or save a project to your account. There is no account. If you want to keep a design, export the file and save it yourself. There is also no single "best cursive font" — the right font depends on what you are making. Use the font finder if you want a shortlist, or the comparator if you want to see them all.
+<p> No. Every tool runs in your browser — no sign-in, no upload, no saved project. If you close the tab, your work is gone unless you exported it first. Save the PNG or SVG to your computer if you want to keep it.
+<p> No. The 28 fonts on this site are all open-licensed and hosted here, so the licence of every export is known. A custom upload would put the licensing question on you. If you have a font installed on your computer, it will not appear in these tools — every page uses the fonts on this site.
+<summary> Which pages let me download an SVG?
+<p> All the image pages: the font generator , name generator , letters generator , signature generator , tattoo studio , birthday page , love page , and signature pad . The worksheet exports a PDF for printing. The reference pages do not export a file.
+<summary> What is the difference between PNG and SVG?
+<p> PNG is a flat image — it looks the same everywhere and works in any app. SVG is a vector file — it stays sharp at any size and is the right choice for a cutting machine, an engraver, or a print shop. If you are just placing the image on a card or a post, PNG is simpler. If you are sending it to a maker, use SVG.
+<p> Yes. The tools are free and the font licences allow commercial use of what you make — cards, shirts, decals, logos, printed matter. You cannot resell the font files themselves or claim a typeface as your own. If your design becomes a brand logo, you still need a trademark check — a font licence is not a trademark.
+
+=== ONLY IN CURRENT SRC RENDER ===
+<p> 01 The router
+<p> Six jobs cover every page here. Each card links to the studios that do that job, not to a generic gallery.
+<p> You need a file to place on a card, a shirt, a site or a print job. Start with the font generator for a line you type yourself, or the letters generator for a single initial.
+<p> The name is the design: a necklace, a ring, a tattoo, a signature block. The name generator measures the name; the tattoo and signature studios change the defaults for their surfaces.
+<p> The destination has no font menu — a bio, a caption, a display name. Copy an 18-style Unicode version, then check it inside a profile card before committing.
+<p> Happy Birthday and Love have their own measured pages: the two-line width problem, the ring-to-wall scale ladder, and the caption versions in one place.
+<h3> A decision between faces
+<p> You know the job but not the typeface. Answer four questions in the finder, or put one line in all 28 faces in the comparator and read the joins side by side.
+<p> For handwriting rather than lettering: generate a four-line worksheet, or study the alphabet with its join points before tracing anything.
+<h2> The site is two engines and a set of references
+<p> Every image on this site is produced by the same rendering path: a font file is loaded in the browser, the text is measured and drawn to a canvas, and the canvas is exported as a PNG or converted to SVG outlines. Every copyable style comes from the same substitution table, where each Latin letter is replaced by a codepoint that looks script-like. The pages differ in what they put in front of that engine — a name, a single letter, a signature, a birthday line — and in the measurements they show before you export.
+<p> The reference pages are not tools in that sense: the font comparator , font finder , social preview , alphabet and names wall help you choose or check a face. They use the same font files and the same measurements, but they do not produce a downloadable file. Counting them as separate "tools" would inflate the directory; this page keeps the distinction visible in the output column below.
+<h2> The directory, grouped by job
+<p> The order follows the site navigation rather than a ranking. “Output” describes what leaves the page: an image, copyable text, a print file, or no file at all. All image pages offer a transparent PNG and most offer SVG; the exceptions are the pages that make no file.
+<th> Job
+<td> Both modes on one page: 28 real fonts with PNG/SVG export, and 18 Unicode styles to copy.
+<td> Pick a font, set size and colour, download a transparent PNG or a scalable SVG.
+<td> 18 Unicode styles for bios, captions and game names — no image required.
+<td> Render single letters and monograms, A–Z upper and lower case, as images.
+<td> Turn a name into 28 lettered versions plus the copy-paste equivalents.
+<td> Signature-grade scripts sized for email, PDF and documents, exported transparent.
+<td> Stencil-safe previews with a hairline-width warning for fine scripts.
+<td> Differences the other generators do not ship
+<td> One sentence rendered in 28 fonts side by side, with joins and legibility noted.
+<td> Draw with mouse, trackpad or stylus; export a smoothed PNG or SVG.
+<td> Four-line practice sheets with slant guides, your words, dotted tracing, A4 or Letter.
+<td> See the style inside an Instagram, TikTok, Discord or X profile card before you paste.
+<td> Answer four questions about the job, get a shortlist from the 28 with reasons.
+<td> Birthday lettering in real fonts, plus the copy-paste versions for cards and captions.
+<td> “Love” and longer romantic phrases, sized for tattoos, envelopes and wall art.
+<td> A working list of common names rendered in connected scripts.
+<td> A–Z and a–z letterforms in every font, with join points marked.
+<p> Sixteen entries, checked against the routes built in this version (2026-11-26). The descriptions match the pages' own summaries; the output column is the export actually offered, not a promise of a format. Blog posts, the about page and the legal pages are not tools and are not listed here.
+<h2> What sharing one engine means for your file
+<p> The PNG export is ink-cropped: whichever studio you use, the image is trimmed to the lettering rather than padded to a fixed canvas. That is why the measured em widths on the phrase pages do not match the pixel width of the downloaded file exactly — the file is narrower by the outer sidebearings. The resolution selector multiplies the canvas pixels, not the physical size, so a 4× export is the same design at four times the pixel density.
+<p> The SVG export embeds the font outlines. It is the file to send to a cutting machine, an engraver or a print shop, and it is the only export that stays sharp at any size. What the SVG does not do is add cutting bridges: a vinyl cutter will still drop the counters of o , e and B unless the cutting software joins them. The individual pages repeat that warning because it is the most common way a good export fails in production.
+<p> On the text side, every page uses the same 18 styles and the same compatibility badges. The badge is not a guarantee of platform support; it reports which Unicode plane the characters occupy, which is the part the site can measure. A phone, a game client or an in-app browser can still lack the glyphs, so the social preview is the place to check before pasting into a profile.
+<h2> What is deliberately not here
+<p> There is no custom font upload, no AI lettering, no account and no saved project. Each omission is a choice. A custom upload would move the font licensing question onto you and require server-side parsing; AI lettering would produce shapes that are not a typeface and cannot be measured the way this site measures them; an account or saved project would mean storing your text, which the site currently never does. If you need to keep a design, export the SVG or PNG and keep the file.
+<p> There is also no single “best cursive font” answer, because the pages are built around the job. The finder exists for that question when you want a shortlist; the comparator exists when you want to see the faces together; the phrase pages exist when the words are already decided. Using the wrong page is not a failure — every studio can set any short line — but the measurements and warnings will be less specific to your surface.
+<li> A name on a necklace or a ring: name generator , then export the SVG. Read the width table before choosing a wide face.
+<li> A bio, caption or display name: copy and paste , then check the result in the social preview .
+<li> A tattoo: tattoo studio , which starts with the fine-line faces and the scale warning.
+<li> A card or a cake topper: Happy Birthday for the two-line layout, or Love for the ring-to-wall ladder.
+<li> Practice, not a design: the worksheet ; it prints the guidelines you trace over rather than lettering you place.
+<p> No. Every generator here runs in the browser: the fonts are served from this site, the rendering happens in a canvas, and the Unicode styles are substituted locally. There is no sign-in, no upload and no saved project. That also means there is no cloud copy of your text — if you close the tab, the lettering is gone unless you exported it.
+<p> Not on this version. The 28 faces are all under the SIL Open Font License or Apache 2.0 and are served by the site, so the licence of every export is known. A custom upload would need a server-side font parser or a local @font-face loader and would put the licensing question on you. If your font is already installed locally, the worksheet and album pages are the only places where a system font can appear, and they are not part of the export pipeline.
+<summary> Which pages export an SVG?
+<p> All the image studios: the font generator , name generator , letters generator , signature generator , tattoo studio , birthday page and love page . The signature pad exports the drawn path as SVG as well. The worksheet exports a print-ready PDF; the reference pages do not export at all.
+<summary> Is the homepage different from the font generator?
+<p> The same dual-mode engine, with a broader front page. The homepage carries both image and text modes and the site's introduction; the font generator is the focused studio for image export, with the font gallery, size, ink and background controls. If you already know you want a PNG or SVG, start there and skip the introduction.
+<p> The tools are free and the font licences permit commercial use of what you make with them — cards, shirts, decals, logos, printed matter. The licences do not permit reselling the font files themselves or claiming the typeface as your own. A phrase or name that becomes a brand mark still needs its own trademark check; a font licence is not a trademark licence.

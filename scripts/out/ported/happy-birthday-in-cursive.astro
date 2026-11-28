@@ -1,0 +1,137 @@
+---
+import Page from '../components/Page.astro';
+import Generator from '../components/Generator.astro';
+import { FONT_BY_SLUG, widthOf, UNICODE, SITE } from '../data/site.mjs';
+
+const faces = ['pacifico', 'grandhotel', 'yellowtail', 'kaushanscript', 'dancingscript', 'satisfy', 'courgette', 'marckscript', 'cookie', 'sacramento', 'greatvibes', 'permanentmarker'];
+const fonts = faces.map((slug) => FONT_BY_SLUG[slug]);
+const phrase = 'Happy Birthday';
+const tableFaces = ['pacifico', 'grandhotel', 'kaushanscript', 'dancingscript', 'greatvibes', 'permanentmarker'].map((slug) => FONT_BY_SLUG[slug]);
+const rows = tableFaces.map((f) => {
+  const happy = widthOf(f, 'Happy');
+  const birthday = widthOf(f, 'Birthday');
+  return { f, happy, birthday, ratio: birthday / happy, phrase: widthOf(f, phrase) };
+});
+const allWidths = fonts.map((f) => widthOf(f, phrase));
+const widest = [...fonts].sort((a, b) => widthOf(b, phrase) - widthOf(a, phrase))[0];
+const narrowest = [...fonts].sort((a, b) => widthOf(a, phrase) - widthOf(b, phrase))[0];
+const maxRatio = [...rows].sort((a, b) => b.ratio - a.ratio)[0];
+const minRatio = [...rows].sort((a, b) => a.ratio - b.ratio)[0];
+
+const faq = [
+  {
+    "q": "What is the best cursive font for &ldquo;Happy Birthday&rdquo;?",
+    "a": "<p>It depends on where the phrase will be seen. For a warm, readable card, Pacifico, Grand Hotel and Marck Script keep their strokes open at a small size. For an engraved or formal look, Great Vibes is the most legible of the fancier fonts. There is no universal answer: the same phrase takes up very different amounts of space in different fonts, and that decides whether it fits your card.</p>"
+  },
+  {
+    "q": "How do I put &ldquo;Happy Birthday&rdquo; in cursive on Instagram?",
+    "a": "<p>Use the copy-paste mode, copy the styled phrase, and paste it into the caption or bio. It is not a real font — the platform cannot change its size or colour. It is a set of decorative characters, and each card shows whether they work on older phones. Check the result in the <a href=\"/social-preview/\">social preview</a> before posting, and keep the plain phrase in the caption if the post needs to be searchable.</p>"
+  },
+  {
+    "q": "Can I cut the lettering on a Cricut or Silhouette?",
+    "a": "<p>Yes, with two adjustments. Export the SVG, not the PNG — a cutting machine needs vector outlines, not pixels. Then add bridges: letters with closed shapes like a, p, B, and d will drop out unless your cutting software joins them to the surrounding material. The simpler, even-stroke fonts survive a small cut better than the thin, fancy ones. Test the thinnest stroke at the real size before cutting the final sheet.</p>"
+  },
+  {
+    "q": "Why does &ldquo;Birthday&rdquo; take more room than &ldquo;Happy&rdquo;?",
+    "a": "<p>Because it has more letters. In the fonts here, Birthday is 12% to 50% wider than Happy at the same size. Stacking the phrase means the second line sets the width — either centre Happy above it, or set Happy smaller. The exception is Great Vibes, where the tall H and the tail on the y make Happy unusually wide, so the two lines are nearly equal.</p>"
+  },
+  {
+    "q": "How large should I set it for print?",
+    "a": "<p>Work back from the physical width. A 6-inch cake topper at print resolution is about 1,800 pixels wide. The font that takes up more space has to be set smaller to fit that width. Change the font and the size changes with it. The canvas crops to the text, so measure the file you get back rather than assuming the preview size is the final size.</p>"
+  },
+  {
+    "q": "Can I sell a card or shirt with this lettering?",
+    "a": "<p>Yes. Every font in the studio is under the SIL Open Font License or Apache 2.0, and both allow commercial use in a printed or cut product. What the licence does not give you is the right to resell the font file itself, or to claim the typeface as your own. If the phrase becomes part of a logo or brand mark, clear the trademark separately — a font licence never covers trademark rights.</p>"
+  }
+];
+---
+
+<Page
+  path="/happy-birthday-in-cursive/"
+  title="Happy Birthday in Cursive: 12 Fonts, Cards, Toppers & Copy-Paste"
+  description="Set Happy Birthday in 12 real cursive fonts, compare measured line widths for two-line cards, export a transparent PNG or SVG, and copy the phrase in 18 Unicode styles."
+  eyebrow={"Two words, one celebration"}
+  lede={"You are making something for someone's birthday — a card, a cake topper, a shirt, an Instagram post — and you want the words to look special. Happy Birthday in a script font does that, but the two words are not the same width, and the font that looks great on a card can fall apart on a cake topper. This page sets the phrase in twelve fonts and helps you choose the one that fits the thing you are making."}
+  meta={["12 birthday faces","18 copy-paste styles","Two-line width data","PNG + SVG"]}
+  crumbs={[{ name: 'Happy Birthday in Cursive', href: '/happy-birthday-in-cursive/' }]}
+  faq={faq}
+  app={{ features: ['Happy Birthday set in 12 real cursive fonts', 'Measured widths for “Happy” and “Birthday” separately', 'Two-line preview by pressing Enter in the text box', 'Transparent PNG and editable SVG export', '18 Unicode copy-paste styles for captions', 'Platform character counters while you type'] }}
+  related={[
+    { href: '/love-in-cursive/', title: 'Love in Cursive', text: 'The other four-letter phrase people actually search for — measured, stacked and tested at scale.' },
+    { href: '/cursive-copy-paste/', title: 'Cursive Copy and Paste', text: 'The full Unicode reference, with the plane cost of every style and a reverse converter.' },
+    { href: '/font-compare/', title: 'Font Compare', text: 'Put a whole birthday line in all 28 faces at once and read the joins side by side.' },
+  ]}
+  h1="Happy Birthday in Cursive"
+  h1={"Happy Birthday in Cursive"}
+>
+  <Fragment slot="tool">
+    <Generator
+      id="bday"
+      mode="both"
+      titleId="bdayTitle"
+      kickerNo="01"
+      kickerText="The birthday studio"
+      title="Make a wish, set in ink."
+      defaultText="Happy Birthday"
+      label="The birthday line"
+      chips={['Happy Birthday', 'Happy Birthday, Emma', 'Make a wish', 'Hip hip hooray']}
+      size={82}
+      max={60}
+      fonts={fonts}
+      fontNote={`Twelve faces chosen for celebration lettering, not the whole library. The measured table below explains the two-line problem; the <a href="/cursive-font-generator/">full generator</a> has all 28 if none of these fits the card.`}
+    />
+  </Fragment>
+<h2 id="two-lines">Two words, two different widths</h2>
+<p>
+A birthday card rarely puts Happy Birthday on one line. It sets Happy smaller and Birthday larger, or stacks them with a line between. The two words are different widths, and that difference is the whole layout decision. Birthday is longer than Happy in every font here — sometimes by a little, sometimes by a lot.
+</p>
+<p>
+If you centre both words, Happy looks deliberately smaller. If you set them at the same size, Birthday decides how wide the design is and Happy floats inside it. Press Enter in the text box to try the two-line version with any font you are considering.
+</p>
+<p>
+The widest font here is Permanent Marker. The narrowest is Cookie. The same phrase takes up nearly fifty percent more space in one than the other. That is why making the text bigger is not a solution — at a fixed card width, the wider font has to be set much smaller just to fit.
+</p>
+
+<h2 id="surfaces">Cards, cake toppers, and shirts need different fonts</h2>
+<p>
+A birthday phrase is read at very different sizes, and the right font changes with each one.
+</p>
+<p>
+On a small card held in the hand, the phrase is usually 18 to 30 points. At that size, a font with very thin and very thick strokes loses its thin parts, so the simpler, more even fonts hold up better — Pacifico, Grand Hotel, Courgette. A two-line layout also needs more space between the lines than you might expect: Happy ends with a tail below the line and Birthday starts with a tall capital B, and those two shapes collide if the lines are too close.
+</p>
+<p>
+A cake topper is the opposite. It is seen from across a room, so it can carry a thinner, fancier stroke. But it has to survive being cut from card, acrylic, or fondant. Cutting tools need vector outlines and bridges to hold the inside of letters in place. The SVG export gives the outlines; the cutting software has to add the bridges. The letters with closed shapes — a, p, B, d — are the ones to check first.
+</p>
+<p>
+A shirt or banner is larger again, which lets a fancier font work, but the fabric texture can fill in a thin stroke that looked fine on screen. The rule is simple: choose the font at the size it will actually be seen, not at the preview size.
+</p>
+<figure>
+  <div class="shot"><img src="/images/happy-birthday-studio.png" alt="The birthday studio with Happy Birthday set in Pacifico, wrapped onto two lines in the live preview, with a gallery of the other eleven faces" width="1090" height="820" loading="lazy"></div>
+  <figcaption>Twelve fonts, one phrase. Pacifico wraps inside the preview at display size — the cards on the right show the same words at the smaller size where the two-line layout is usually judged.</figcaption>
+</figure>
+
+<h2 id="copy-paste">Happy Birthday in a caption or a bio</h2>
+<p>
+Instagram, TikTok, Discord and X do not let you pick a font for a caption or bio. The only way to style the text is to swap your letters for decorative characters that are still text. The studio has 18 styles, four of them script-styled. Each card shows whether the letters work on older phones or may turn into boxes.
+</p>
+<p>
+The trade-off: a styled Happy Birthday will not match a search for the real words, and a screen reader will read it as symbols. Keep the plain phrase in the caption if the post should be findable or accessible, and use the styled version as the display line. The <a href="/social-preview/">social bio preview</a> shows the phrase inside a profile card and checks it against each limit before you paste.
+</p>
+
+<h2 id="print">What to export and how big to make it</h2>
+<p>
+There are two export formats and they are not interchangeable. The PNG is a flat image with a transparent background, cropped to the text. It is right for a card, a social post, or a print shop that wants a picture. The SVG keeps the shapes as paths and stays sharp at any size. It is right for a cutting machine or a vector editor. If a printer asks for vector or high-resolution, the SVG answers the first and a high-resolution PNG answers the second.
+</p>
+<p>
+Size the file from the finished object, not the other way round. A 6-inch cake topper is about 1,800 pixels wide at print resolution. The font that takes up more space has to be set smaller to fit that width; the font that takes up less space can be set larger. Change the font and the number changes with it — that is the whole point of measuring the phrase.
+</p>
+
+<h2 id="picking">Pick the font for the thing you are making</h2>
+<ul>
+  <li><strong>Warm and readable on a small card:</strong> Pacifico for a rounded, friendly look. Grand Hotel when the card is more grown-up. Courgette when the phrase has to stay readable at a small size.</li>
+  <li><strong>Formal but still a celebration:</strong> Great Vibes for an engraved invitation feel. Satisfy for a looser, brushed rhythm.</li>
+  <li><strong>Party-poster energy:</strong> Permanent Marker and Kaushan Script are the loud end. The marker font is also the widest in the set, so give it room.</li>
+  <li><strong>A cake topper or a decal:</strong> stay with even strokes — Pacifico, Grand Hotel or Courgette — and export the SVG.</li>
+  <li><strong>A caption or a text message:</strong> skip the font and use a <a href="/cursive-copy-paste/">copy-paste style</a>, then check it in the <a href="/social-preview/">social preview</a>.</li>
+</ul>
+</Page>

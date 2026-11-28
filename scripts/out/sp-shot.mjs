@@ -1,0 +1,15 @@
+import { chromium } from 'playwright-core';
+const EXE = 'C:/Users/admin/AppData/Local/ms-playwright/chromium_headless_shell-1208/chrome-headless-shell-win64/chrome-headless-shell.exe';
+const browser = await chromium.launch({ executablePath: EXE });
+const page = await browser.newPage({ viewport: { width: 1440, height: 1100 }, deviceScaleFactor: 2 });
+await page.goto('http://localhost:4321/social-preview/', { waitUntil: 'networkidle' });
+await page.evaluate(() => document.fonts.ready);
+await page.addStyleTag({ content: '.site-header{display:none!important}.toast-stack{display:none!important}' });
+await page.waitForTimeout(400);
+const card = page.locator('[data-sp]');
+await card.scrollIntoViewIfNeeded();
+await page.waitForTimeout(300);
+console.log('box', JSON.stringify(await card.boundingBox()));
+await card.screenshot({ path: 'public/images/social-preview.png' });
+await page.locator('.sp-styles').screenshot({ path: 'scripts/out/sp-styles.png' });
+await browser.close();

@@ -1,0 +1,20 @@
+---
+const { items = [] } = Astro.props;
+function letter(t) {
+  return t.replace(/[^A-Za-z]/g, '').slice(0, 1).toUpperCase() || 'C';
+}
+---
+{items.length > 0 && (
+  <section class="section rel">
+    <h2>Keep Reading</h2>
+    <div class="grid grid-3">
+      {items.map((r) => (
+        <a class="tile" href={r.href}>
+          <span class="badge-letter" aria-hidden="true">{letter(r.title)}</span>
+          <h3>{r.title}</h3>
+          <p>{r.text}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+)}

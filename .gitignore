@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.astro/
+
+# regenerable QA screenshots
+scripts/**/*.png
+scripts/**/*.jpg
+
+# local pre-migration backups (keep on disk, not in repo)
+_user_dist_backup/
+_src_pages_backup/
+
+.DS_Store
+*.log

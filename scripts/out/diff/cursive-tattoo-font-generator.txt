@@ -1,0 +1,232 @@
+=== ONLY IN USER EDIT ===
+<p> Twelve fonts chosen because they stand a chance of surviving ink, shown dark-on-light the way a stencil reads. The gauge below measures the thinnest stroke in each font and tells you how wide it will be in millimetres at the tattoo height you choose — so "fine line" becomes a number you can show your artist, not just an adjective.
+<h2> The thinnest line decides whether your tattoo survives
+<p> Every font on this page is drawn with a thick stroke and a thin one. The thick stroke is the body of the letter; the thin one — the hairline — is what connects into the next letter, enters a curve, or finishes a tail. On a screen at 80 px that hairline is a crisp line. In skin it is a channel of ink that the body will blur at the edges, and the finer it is, the more of the finished tattoo depends on how your artist works rather than on the font you chose.
+<p> That is the whole problem with picking a tattoo font from a preview: the preview shows the ideal drawing, at a size where every hairline is visible. A tattoo is smaller than the preview, on a surface that moves and heals, laid down by a needle that has a minimum line it can draw cleanly. The font can't solve that — but it can make it better or worse, and three things decide which way it goes:
+<li> Lowercase size — how much of the word is readable body text rather than flourish. Permanent Marker keeps its lowercase large (a ratio of 0.80), so the letters stay readable when the whole design is shrunk. Great Vibes sits at 0.44, and its lowercase turns into a row of fine bumps first.
+<li> Stroke contrast — the gap between the thick and thin strokes. Low-contrast fonts lose little when the needle thickens the thin stroke; high-contrast pointed-pen fonts lose their whole character.
+<li> Vertical span — how tall the font stands from the highest capital to the lowest descender. It runs from 0.76 em in Permanent Marker to 1.40 em in Pacifico, which is why two fonts at the same point size occupy very different amounts of skin.
+<p> The gauge below measures the second of those directly — rather than guessing at "fine" and "heavy", it draws the letters and measures the narrowest stroke.
+<h2> The twelve fonts, and what each is for
+<p> Twelve is still a lot to choose from, so here is what actually separates them — written for the tattoo, not for the font catalogue.
+<th> Font
+<th> What it does as a tattoo
+<td> Rounded brush with thick joins. Easy to read, holds up well at small sizes — but so widely used that it may not feel uniquely yours.
+<td> Felt-tip weight with almost no contrast between thick and thin. The least fragile font here, and the safest pick for a small tattoo.
+<td> Scratchy hand-printing rather than a joined hand. The texture is the look — and the first thing to clog when the design gets small.
+<td> Upright brush with a pointed entry. Survives being shrunk better than most scripts, so it works for a tattoo that has to stay legible at a small size.
+<td> Flat-brush sign-painter hand, medium contrast, every letter joining the next. A balanced middle choice.
+<td> Retro flat brush with a compact body and near-full joins. Reads as vintage signage.
+<td> Modern schoolbook hand. The steadiest lowercase after Permanent Marker — a quiet, readable choice.
+<td> Soft brush script that reads as handwriting rather than engraving. Generous lowercase keeps it legible.
+<td> Gentle connected hand, low contrast. A quieter alternative to Pacifico at a similar weight.
+<td> Fast handwriting look, but the letters don't truly join — the connections are implied, not drawn. Fine for a word, weaker for a joined script tattoo.
+<td> Formal engraved script with long ascenders. Beautiful at large size, but the hairlines thin out and disappear below roughly 40 px — risky for a small tattoo.
+<td> Fine copperplate with the smallest body of the twelve. Elegant at display size, and the first to fail as a small mark — keep it large.
+<h2> Sizing the preview so it matches your tattoo
+<p> The size slider in the studio is a font size, not a tattoo size — a 20 mm capital in the design is not "20 mm of PNG". The table below tells you where to put the slider for a given printed height, so you can match the preview to the real tattoo before you export.
+<th> Printed cap height
+<p> Values assume a 4× PNG export at 300 dpi. Round the slider up rather than down — a slightly larger print is easier to judge than a clipped one. For fonts not shown here, pick the closest match by weight: a heavy font behaves like Permanent Marker, a fine one like Italianno.
+<p> The slider stops at 140 px, which is roughly 42 mm of cap height in Pacifico and 27 mm in Italianno. For anything larger, export the SVG instead and set the width in your layout program — vector strokes don't pixelate. The PNG ceiling exists because a 4× raster of a long phrase is already a large file; it's not a limit on how big the tattoo can be.
+<p> Leave vertical room in the document as well. Some of these fonts have capitals and descenders that run well past the line — Rock Salt is the tallest — so if the PNG sits in a fixed-height cell, the flourish can collide with whatever is above or below it.
+<p> The useful artefact is not a screenshot of this page. It's a file with no background, no drop shadow and no compression artefacts, plus the name of the font and the word spelled exactly as it should be tattooed. Press PNG for that file at 3× or 4×. Press SVG if the artist wants to edit the joins or the spacing — the SVG keeps the word as text with the outlines embedded, and opens in Illustrator, Affinity or Inkscape without the font installed.
+<li> Spelling and case. Set the name in the case you want tattooed. Script capitals aren't interchangeable with the lowercase forms, and a font can't fix a missing letter after the fact.
+<li> Mirroring. A stencil is usually transferred in reverse. That's the artist's step, not yours — don't flip the PNG before sending it, or the two of you will be working from different references.
+<li> Placement. A flat preview can't show how the word will curve around a collarbone or an ankle. Take a printed cut-out to the consultation and let the artist redraw the baseline if the placement needs it.
+<li> Licence. The studio footer names the designer and the licence for the selected font. The OFL and Apache licences both permit commercial tattoo work, and having the name ready saves the artist a search.
+<h2> What this page can't decide for you
+<p> It can't tell you whether the word will still mean the same thing in ten years, and it can't measure a needle. What it can do is replace one vague conversation ("I want something delicate") with two specific ones: the font, by name, and the hairline, in millimetres at your chosen height. If the number is smaller than the line your artist is comfortable laying down, the answer isn't a different preview setting — it's a heavier font or a bigger design.
+<p> If what you want is a signature rather than a tattoo, the signature generator narrows the same library to document-grade scripts. If you want to draw the letters yourself and use the font only as a model, the worksheet maker prints four-line practice sheets derived from the same measurements.
+<p> Yes. All 28 fonts on this site are under the SIL Open Font License 1.1 or the Apache License 2.0, and both allow commercial use of the lettering, including a tattoo you pay for. The licence restricts selling or redistributing the font file as a font — it doesn't restrict a tattoo of words set in it. Your artist may still redraw the letters to suit the placement, which is normal and doesn't require anyone's permission. This is a summary of the licences, not legal advice.
+<p> A small tattoo needs a font with large, even lowercase letters and low contrast between thick and thin strokes — both decide how much ink survives when the design is shrunk. In this set, Permanent Marker is the safest pick: it has the largest lowercase and almost no contrast, so nothing fragile disappears at small sizes. Great Vibes and Italianno sit at the other end — beautiful on a certificate, risky at two centimetres. Run the ink gauge at the size you actually want before deciding.
+<p> A screen can't be trusted for physical size — screen pixels don't map to millimetres. Export the word as a PNG at 4×, print it at 100 % on paper, cut it out, and hold it against the skin. The sizing section above tells you where to put the slider for a given printed height.
+<p> Give it as a reference , not as a finished stencil. A stencil is line art at the artist's own line weight, usually mirrored for transfer, produced from a clean black-on-white drawing. The transparent PNG shows the lettering; the SVG keeps it editable so the artist can adjust joins, spacing and thin strokes without redrawing from scratch. Tell them the font name and show the licence in the studio footer if they ask.
+<p> Because ink on skin is a dark mark on a mid-tone surface, not a black word on white paper. The studio loads with the Ink background and cream ink so you judge the joins and thin strokes the way they'll read on a body. Switch the background to Clear before exporting a file you'll place in a document, or to Paper for a print reference.
+
+=== ONLY IN CURRENT SRC RENDER ===
+<p> Twelve scripts chosen because they have a chance of surviving ink, shown dark-on-light the way a stencil reads. The gauge below measures the thinnest horizontal stroke in each face and reports it in millimetres at the tattoo height you choose, so “fine line” becomes a number you can discuss with your artist instead of an adjective.
+<h2> A hairline is a decision, not a detail
+<p> Every script on this page is drawn with a broad stroke and a narrow one. The broad stroke is the shade; the narrow stroke is the hairline that connects it to the next letter, enters a curve or finishes a tail. On a screen at 80 px the hairline is a crisp one-pixel line. In skin it is a channel of ink that the body will blur at the edges, and the finer it is, the more of the finished letter depends on how the artist works rather than on the typeface you chose.
+<p> That is the whole problem with choosing a tattoo font from a preview: the preview shows the ideal drawing, at a size where every hairline is visible. A tattoo is smaller than the preview, on a surface that moves and heals, executed by a needle that has a minimum line it can lay down cleanly. The typeface cannot solve that, but it can make it worse or better, and the difference is measurable in the font file. Three numbers matter:
+<li> x-height against cap height decides how much of the word is body rather than flourish. A ratio near 0.80 (as in Permanent Marker) keeps the lowercase readable when the whole design is reduced; 0.44 (as in Great Vibes) turns the lowercase into a row of fine bumps first.
+<li> Stroke contrast is the gap between the shade and the hairline. Low-contrast hands lose less when a needle thickens the thin stroke; high-contrast pointed-pen faces lose their whole character.
+<li> Ink span is the vertical distance from the tallest ascender or capital to the deepest descender. It runs from 0.759 em in Permanent Marker to 1.397 em in Pacifico here, which is why two faces set at the same point size occupy very different amounts of skin.
+<p> The first and third are read directly from the font binaries. The second is the reason for the gauge: rather than guess at “fine” and “heavy”, it draws the letters and measures the narrowest stroke.
+<h2> How the ink gauge measures a face
+<p> Each face is rendered in the browser at 400 px, twice: the lowercase o for the thin side of a curve, and the lowercase l for a straight stem and, in the looped hands, the hairline where the loop crosses itself. The script scans every row of the rasterised letters and records the narrowest run of opaque pixels in that row, discarding the top and bottom 8 % of the ink box where a curve tapers to a point. It then takes the 10th percentile of those row minima rather than the single narrowest run, so a one-row notch in a scratchy face does not get reported as a hairline: a real hairline recurs on hundreds of rows and survives the percentile. That value, divided by the 400 px em, is the hairline in em. Scaling it by the face's own cap height gives the millimetre figure at the tattoo height you pick.
+<p> Two honesty notes. A horizontal scan of a slanted stroke reads slightly wider than the stroke's true perpendicular width, so the figures lean conservative rather than dramatic. And this is a property of the drawing, not of any particular artist's needle: treat it as the lower bound you take to a consultation, not as a promise about healing. No values are hard-coded; the table fills in as your browser loads and measures each face, and it will show a dash for a face that fails to load.
+<p> 02 The ink gauge
+<h3> Hairline at your tattoo height
+<p> Cap height in millimetres — the height of a capital letter, not the point size. Measured live in this browser; click any face to load it in the studio.
+<th> Face
+<th> Cap (em)
+<th> x (em)
+<th> Joins
+<th> Hairline (em)
+<th> At 20 mm
+<td> Pacifico Use in studio
+<td> 0.877
+<td> 0.470
+<td> 26/26
+<td> —
+<td> —
+<td> Permanent Marker Use in studio
+<td> 0.740
+<td> 0.591
+<td> 20/26
+<td> —
+<td> —
+<td> Rock Salt Use in studio
+<td> 1.041
+<td> 0.775
+<td> 16/26
+<td> —
+<td> —
+<td> Kaushan Script Use in studio
+<td> 0.742
+<td> 0.475
+<td> 26/26
+<td> —
+<td> —
+<td> Yellowtail Use in studio
+<td> 0.721
+<td> 0.444
+<td> 26/26
+<td> —
+<td> —
+<td> Grand Hotel Use in studio
+<td> 0.750
+<td> 0.393
+<td> 25/26
+<td> —
+<td> —
+<td> Courgette Use in studio
+<td> 0.759
+<td> 0.505
+<td> 20/26
+<td> —
+<td> —
+<td> Satisfy Use in studio
+<td> 0.727
+<td> 0.407
+<td> 24/26
+<td> —
+<td> —
+<td> Marck Script Use in studio
+<td> 0.637
+<td> 0.372
+<td> 24/26
+<td> —
+<td> —
+<td> Caveat Use in studio
+<td> 0.701
+<td> 0.357
+<td> 26/26
+<td> —
+<td> —
+<td> Great Vibes Use in studio
+<td> 0.807
+<td> 0.357
+<td> 26/26
+<td> —
+<td> —
+<td> Italianno Use in studio
+<td> 0.577
+<td> 0.265
+<td> 26/26
+<td> —
+<td> —
+<p> Measuring the twelve faces in your browser…
+<p> Reading the bars. Bar length compares the millimetre figures inside this twelve-face set only: a longer bar is a thicker hairline at the same tattoo height, not a better tattoo. The number that matters is the millimetre value, and the honest question is whether your artist is comfortable laying a line that fine. If not, the fix is a heavier face or a larger design, not a different preview setting.
+<h2> The twelve faces, and what each is for
+<p> A shortlist of twelve is still too long to choose from, so here is what actually separates them. The notes are written against the measurements, not against the foundry's marketing: a face described as “low contrast” in the table is one whose hairline measurement is close to its shade, and the join counts come from the same sidebearing analysis used on the alphabet page .
+<th> Face
+<th> Cap
+<th> x
+<th> x : cap
+<th> Ink span
+<th> What it does
+<td> 0.877
+<td> 0.470
+<td> 0.54
+<td> 1.397 em
+<td> Rounded brush, thick joins, widest ink span of any face on the site. Familiar to the point of being a default.
+<td> 0.740
+<td> 0.591
+<td> 0.80
+<td> 0.759 em
+<td> Felt-tip weight with almost no contrast, and the shortest ink span here. The set’s least fragile outline.
+<td> 1.041
+<td> 0.775
+<td> 0.74
+<td> 1.096 em
+<td> Scratchy printing rather than a joined hand; the texture is the look and the first thing to clog at small sizes.
+<td> 0.742
+<td> 0.475
+<td> 0.64
+<td> 1.196 em
+<td> Upright brush with a pointed entry. High x-height for a script, so it survives reduction better than most.
+<td> 0.721
+<td> 0.444
+<td> 0.62
+<td> 1.034 em
+<td> Flat-brush sign painter. Medium contrast, 26 of 26 letters carry an exit stroke.
+<td> 0.750
+<td> 0.393
+<td> 0.52
+<td> 1.142 em
+<td> Retro flat brush with a compact body; 25 of 26 lowercase letters reach the next one.
+<td> 0.759
+<td> 0.505
+<td> 0.67
+<td> 1.096 em
+<td> Schoolbook-modern hybrid: the steadiest lowercase here after Permanent Marker, with 20 of 26 exit strokes.
+<td> 0.727
+<td> 0.407
+<td> 0.56
+<td> 1.152 em
+<td> Soft brush script with a generous x-height and 24 of 26 exits. Reads as handwriting rather than engraving.
+<td> 0.637
+<td> 0.372
+<td> 0.58
+<td> 1.114 em
+<td> Gentle connected hand, low contrast, 24 of 26 exits. A quieter choice than Pacifico at the same weight.
+<td> 0.701
+<td> 0.357
+<td> 0.51
+<td> 0.926 em
+<td> Fast handwriting: 26 letters cross their advance, but only 2 start their ink at the origin, so the joins are implied.
+<td> 0.807
+<td> 0.357
+<td> 0.44
+<td> 1.080 em
+<td> Formal engraved script with long ascenders. The hairlines thin out below roughly 40 px on screen.
+<td> 0.577
+<td> 0.265
+<td> 0.46
+<td> 0.963 em
+<td> Fine copperplate with the smallest body of the twelve. Elegant at display size, the first to fail as a small mark.
+<p> Source: the twelve WOFF2 files served by this site, parsed by scripts/font-metrics.mjs on 2026-11-26. Cap height is the ink top of H , x-height the ink top of x , each divided by the font's unitsPerEm . Ink span is the tallest of cap height and ascender plus the absolute descender. Joins counts the lowercase letters whose ink reaches the right edge of their own advance.
+<h2> Sizing the preview so it means something
+<p> The size slider in the studio is a font size, not a tattoo size, and the PNG export crops to the ink. That means a 20 mm cap is not “20 mm of PNG”. For print work the arithmetic is simple enough to do once: at 300 dpi, one millimetre is 11.8 px, so a 20 mm cap is 236 px of ink. Divide that by the face's own cap height to get the em size, then divide again by the export scale, because a 4× export renders the same layout at four times the pixels.
+<th> Target cap
+<th> Ink px at 300 dpi
+<td> 177
+<td> 236
+<td> 295
+<p> Slider values assume a 4× PNG export at 300 dpi. Formula: slider = target ink px ÷ cap height ÷ 4 . The cap heights used are 0.740 (Permanent Marker), 0.877 (Pacifico) and 0.577 (Italianno). Round up rather than down; a slightly larger print is easier to judge than a clipped one.
+<p> The slider stops at 140 px, which is a real ceiling: at 4× and 300 dpi that is roughly 42 mm of cap height in Pacifico and 27 mm in Italianno. For anything larger, export the SVG instead and set the width in the layout program you are printing from — vector strokes do not pixelate. The PNG ceiling is there because a 4× raster of a long phrase at 300 dpi is already a large file; it is not a limit on how big the tattoo can be.
+<p> The line box is the other half of the sizing problem. Rock Salt declares 2.39 em of vertical space, the loosest in this set, because its capitals and descenders both run past the em. When you place the PNG in a document, leave that much room or the flourish will collide with whatever sits above or below it.
+<p> The useful artefact is not a screenshot of this page. It is a file with no background, no drop shadow and no compression artefacts, plus the name of the typeface and the word spelled exactly as it should be tattooed. Press PNG for that file at 3× or 4×. Press SVG if the artist wants to edit the joins or the spacing, because the SVG keeps the word as text with the outlines embedded and opens in Illustrator, Affinity or Inkscape without the font installed.
+<li> Spelling and case. Set the name in the case you want tattooed. Script capitals are not interchangeable with the lowercase forms, and a font cannot fix a missing letter after the fact.
+<li> Mirroring. A stencil is usually transferred in reverse. That is the artist's step, not yours; do not flip the PNG before sending it, or the two of you will be working from different references.
+<li> Placement. A flat preview cannot show how the word will curve around a collarbone or an ankle. Take a printed cut-out to the consultation and let the artist redraw the baseline if the placement needs it.
+<li> Licence. The studio footer names the designer and the licence for the selected face. The OFL and Apache licences both permit commercial tattoo work, and having the name ready saves the artist a search.
+<h2> What this page cannot decide for you
+<p> It cannot tell you whether the word will still mean the same thing in ten years, and it cannot measure a needle. What it can do is replace one vague conversation (“I want something delicate”) with two specific ones: the face, by name, and the hairline, in millimetres at your chosen height. If the number is smaller than the line your artist is comfortable laying down, the answer is not a different preview setting; it is a heavier face or a bigger design.
+<p> If what you want is a signature rather than a tattoo, the signature generator narrows the same library to document-grade scripts. If you want to draw the letters yourself and use the type only as a model, the worksheet maker prints four-line practice sheets derived from the same measurements.
+<p> Yes. All 28 families on this site are under the SIL Open Font License 1.1 or the Apache License 2.0, and both allow commercial use of the lettering, including a tattoo you pay for. The licence restricts selling or redistributing the font file as a font; it does not restrict a tattoo of words set in it. Your artist may still redraw the letters to suit the placement, which is normal and does not require anyone's permission. This is a summary of the licences, not legal advice.
+<p> Look at the two numbers in the table above rather than at the name. A small mark needs a large x-height relative to the capitals and a low stroke contrast, because both decide how much ink survives when the design is shrunk. In this set Permanent Marker has the largest x-height ratio (0.80 of its cap height) and Permanent Marker the shortest total ink span (0.759 em). Great Vibes sits at the other end (0.44), which is beautiful on a certificate and risky at two centimetres. Run the ink gauge at the size you actually want before deciding.
+<p> A screen cannot be trusted for physical size: CSS pixels do not map to millimetres on most displays. Export the word as a PNG at 4×, print it at 100 % on paper (300 dpi output means a 20 mm cap is 236 px), cut it out, and hold it against the skin. The sizing section above works through the arithmetic for setting the size slider, including the fact that the PNG is cropped to the ink rather than to the nominal point size.
+<p> Give it as the reference , not as a finished stencil. A stencil is line art at the artist's own line weight, usually mirrored for transfer, and it is produced from a clean black-on-white drawing. The transparent PNG shows the lettering; the SVG keeps it editable so the artist can adjust joins, spacing and thin strokes without redrawing from scratch. Tell them the family name and show the licence in the studio footer if they ask.
+<p> Because ink on skin is a dark mark on a mid-tone surface, not a black word on white paper. The studio loads with the Ink background and cream ink so the joins and the thin strokes are judged the way they will read on a body. Switch the background to Clear before exporting a file you will place in a document, or to Paper for a print reference.

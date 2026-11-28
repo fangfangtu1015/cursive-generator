@@ -1,0 +1,1693 @@
+[
+ {
+  "family": "Great Vibes",
+  "slug": "greatvibes",
+  "group": "signature",
+  "meta": {
+   "family": "Great Vibes",
+   "designer": "Robert Leuschke",
+   "license": "OFL",
+   "category": "HANDWRITING",
+   "dateAdded": "2012-03-29",
+   "fonts": [
+    {
+     "name": "Great Vibes",
+     "style": "normal",
+     "weight": 400,
+     "filename": "GreatVibes-Regular.ttf",
+     "postScript": "GreatVibes-Regular",
+     "fullName": "Great Vibes Regular"
+    }
+   ],
+   "subsets": [
+    "cyrillic",
+    "cyrillic-ext",
+    "greek-ext",
+    "latin",
+    "latin-ext",
+    "menu",
+    "vietnamese"
+   ],
+   "keys": [
+    "normal-400"
+   ],
+   "sourceRepo": "https://github.com/googlefonts/great-vibes"
+  },
+  "files": [
+   {
+    "kind": "woff2",
+    "style": "normal",
+    "weight": "400",
+    "name": "greatvibes-normal-400-latin-ext.woff2",
+    "bytes": 66480,
+    "range": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF",
+    "subset": "latin-ext"
+   },
+   {
+    "kind": "woff2",
+    "style": "normal",
+    "weight": "400",
+    "name": "greatvibes-normal-400-latin.woff2",
+    "bytes": 42800,
+    "range": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD",
+    "subset": "latin"
+   }
+  ],
+  "ttfFiles": [
+   {
+    "kind": "ttf",
+    "style": "normal",
+    "weight": "400",
+    "name": "greatvibes-normal-400.ttf",
+    "bytes": 91032
+   }
+  ]
+ },
+ {
+  "family": "Alex Brush",
+  "slug": "alexbrush",
+  "group": "signature",
+  "meta": {
+   "family": "Alex Brush",
+   "designer": "Robert Leuschke",
+   "license": "OFL",
+   "category": "HANDWRITING",
+   "dateAdded": "2011-12-19",
+   "fonts": [
+    {
+     "name": "Alex Brush",
+     "style": "normal",
+     "weight": 400,
+     "filename": "AlexBrush-Regular.ttf",
+     "postScript": "AlexBrush-Regular",
+     "fullName": "Alex Brush Regular"
+    }
+   ],
+   "subsets": [
+    "latin",
+    "latin-ext",
+    "menu",
+    "vietnamese"
+   ],
+   "keys": [
+    "normal-400"
+   ],
+   "sourceRepo": "https://github.com/googlefonts/alex-brush"
+  },
+  "files": [
+   {
+    "kind": "woff2",
+    "style": "normal",
+    "weight": "400",
+    "name": "alexbrush-normal-400-latin-ext.woff2",
+    "bytes": 27328,
+    "range": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF",
+    "subset": "latin-ext"
+   },
+   {
+    "kind": "woff2",
+    "style": "normal",
+    "weight": "400",
+    "name": "alexbrush-normal-400-latin.woff2",
+    "bytes": 33288,
+    "range": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD",
+    "subset": "latin"
+   }
+  ],
+  "ttfFiles": [
+   {
+    "kind": "ttf",
+    "style": "normal",
+    "weight": "400",
+    "name": "alexbrush-normal-400.ttf",
+    "bytes": 67488
+   }
+  ]
+ },
+ {
+  "family": "Allura",
+  "slug": "allura",
+  "group": "signature",
+  "meta": {
+   "family": "Allura",
+   "designer": "Robert Leuschke",
+   "license": "OFL",
+   "category": "HANDWRITING",
+   "dateAdded": "2012-02-08",
+   "fonts": [
+    {
+     "name": "Allura",
+     "style": "normal",
+     "weight": 400,
+     "filename": "Allura-Regular.ttf",
+     "postScript": "Allura-Regular",
+     "fullName": "Allura Regular"
+    }
+   ],
+   "subsets": [
+    "latin",
+    "latin-ext",
+    "menu",
+    "vietnamese"
+   ],
+   "keys": [
+    "normal-400"
+   ],
+   "sourceRepo": "https://github.com/googlefonts/allura"
+  },
+  "files": [
+   {
+    "kind": "woff2",
+    "style": "normal",
+    "weight": "400",
+    "name": "allura-normal-400-latin-ext.woff2",
+    "bytes": 21472,
+    "range": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF",
+    "subset": "latin-ext"
+   },
+   {
+    "kind": "woff2",
+    "style": "normal",
+    "weight": "400",
+    "name": "allura-normal-400-latin.woff2",
+    "bytes": 26488,
+    "range": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD",
+    "subset": "latin"
+   }
+  ],
+  "ttfFiles": [
+   {
+    "kind": "ttf",
+    "style": "normal",
+    "weight": "400",
+    "name": "allura-normal-400.ttf",
+    "bytes": 55856
+   }
+  ]
+ },
+ {
+  "family": "Mr Dafoe",
+  "slug": "mrdafoe",
+  "group": "signature",
+  "meta": {
+   "family": "Mr Dafoe",
+   "designer": "Sudtipos",
+   "license": "OFL",
+   "category": "HANDWRITING",
+   "dateAdded": "2011-11-30",
+   "fonts": [
+    {
+     "name": "Mr Dafoe",
+     "style": "normal",
+     "weight": 400,
+     "filename": "MrDafoe-Regular.ttf",
+     "postScript": "MrDafoe-Regular",
+     "fullName": "Mr Dafoe Regular"
+    }
+   ],
+   "subsets": [
+    "menu",
+    "latin",
+    "latin-ext"
+   ],
+   "keys": [
+    "normal-400"
+   ],
+   "sourceRepo": "https://github.com/googlefonts/mrdafoe"
+  },
+  "files": [
+   {
+    "kind": "woff2",
+    "style": "normal",
+    "weight": "400",
+    "name": "mrdafoe-normal-400-latin-ext.woff2",
+    "bytes": 1928,
+    "range": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF",
+    "subset": "latin-ext"
+   },
+   {
+    "kind": "woff2",
+    "style": "normal",
+    "weight": "400",
+    "name": "mrdafoe-normal-400-latin.woff2",
+    "bytes": 17344,
+    "range": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD",
+    "subset": "latin"
+   }
+  ],
+  "ttfFiles": [
+   {
+    "kind": "ttf",
+    "style": "normal",
+    "weight": "400",
+    "name": "mrdafoe-normal-400.ttf",
+    "bytes": 42000
+   }
+  ]
+ },
+ {
+  "family": "Sacramento",
+  "slug": "sacramento",
+  "group": "signature",
+  "meta": {
+   "family": "Sacramento",
+   "designer": "Astigmatic",
+   "license": "OFL",
+   "category": "HANDWRITING",
+   "dateAdded": "2012-11-01",
+   "fonts": [
+    {
+     "name": "Sacramento",
+     "style": "normal",
+     "weight": 400,
+     "filename": "Sacramento-Regular.ttf",
+     "postScript": "Sacramento-Regular",
+     "fullName": "Sacramento"
+    }
+   ],
+   "subsets": [
+    "menu",
+    "latin",
+    "latin-ext"
+   ],
+   "keys": [
+    "normal-400"
+   ],
+   "sourceRepo": "https://github.com/googlefonts/SacramentoFont"
+  },
+  "files": [
+   {
+    "kind": "woff2",
+    "style": "normal",
+    "weight": "400",
+    "name": "sacramento-normal-400-latin-ext.woff2",
+    "bytes": 14352,
+    "range": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF",
+    "subset": "latin-ext"
+   },
+   {
+    "kind": "woff2",
+    "style": "normal",
+    "weight": "400",
+    "name": "sacramento-normal-400-latin.woff2",
+    "bytes": 23708,
+    "range": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD",
+    "subset": "latin"
+   }
+  ],
+  "ttfFiles": [
+   {
+    "kind": "ttf",
+    "style": "normal",
+    "weight": "400",
+    "name": "sacramento-normal-400.ttf",
+    "bytes": 46396
+   }
+  ]
+ },
+ {
+  "family": "Pinyon Script",
+  "slug": "pinyonscript",
+  "group": "signature",
+  "meta": {
+   "family": "Pinyon Script",
+   "designer": "Nicole Fally",
+   "license": "OFL",
+   "category": "HANDWRITING",
+   "dateAdded": "2011-10-12",
+   "fonts": [
+    {
+     "name": "Pinyon Script",
+     "style": "normal",
+     "weight": 400,
+     "filename": "PinyonScript-Regular.ttf",
+     "postScript": "PinyonScript-Regular",
+     "fullName": "Pinyon Script Regular"
+    }
+   ],
+   "subsets": [
+    "latin",
+    "latin-ext",
+    "menu",
+    "vietnamese"
+   ],
+   "keys": [
+    "normal-400"
+   ],
+   "sourceRepo": "https://github.com/SorkinType/Pinyon"
+  },
+  "files": [
+   {
+    "kind": "woff2",
+    "style": "normal",
+    "weight": "400",
+    "name": "pinyonscript-normal-400-latin-ext.woff2",
+    "bytes": 36152,
+    "range": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF",
+    "subset": "latin-ext"
+   },
+   {
+    "kind": "woff2",
+    "style": "normal",
+    "weight": "400",
+    "name": "pinyonscript-normal-400-latin.woff2",
+    "bytes": 39044,
+    "range": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD",
+    "subset": "latin"
+   }
+  ],
+  "ttfFiles": [
+   {
+    "kind": "ttf",
+    "style": "normal",
+    "weight": "400",
+    "name": "pinyonscript-normal-400.ttf",
+    "bytes": 89344
+   }
+  ]
+ },
+ {
+  "family": "Yellowtail",
+  "slug": "yellowtail",
+  "group": "signature",
+  "meta": {
+   "family": "Yellowtail",
+   "designer": "Astigmatic",
+   "license": "APACHE2",
+   "category": "HANDWRITING",
+   "dateAdded": "2011-07-20",
+   "fonts": [
+    {
+     "name": "Yellowtail",
+     "style": "normal",
+     "weight": 400,
+     "filename": "Yellowtail-Regular.ttf",
+     "postScript": "Yellowtail-Regular",
+     "fullName": "Yellowtail Regular"
+    }
+   ],
+   "subsets": [
+    "latin",
+    "menu"
+   ],
+   "keys": [
+    "normal-400"
+   ],
+   "sourceRepo": "https://github.com/googlefonts/googlefontdirectory-hg"
+  },
+  "files": [
+   {
+    "kind": "woff2",
+    "style": "normal",
+    "weight": "400",
+    "name": "yellowtail-normal-400-latin-ext.woff2",
+    "bytes": 11104,
+    "range": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF",
+    "subset": "latin-ext"
+   },
+   {
+    "kind": "woff2",
+    "style": "normal",
+    "weight": "400",
+    "name": "yellowtail-normal-400-latin.woff2",
+    "bytes": 18308,
+    "range": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD",
+    "subset": "latin"
+   }
+  ],
+  "ttfFiles": [
+   {
+    "kind": "ttf",
+    "style": "normal",
+    "weight": "400",
+    "name": "yellowtail-normal-400.ttf",
+    "bytes": 34964
+   }
+  ]
+ },
+ {
+  "family": "Dancing Script",
+  "slug": "dancingscript",
+  "group": "classic",
+  "meta": {
+   "family": "Dancing Script",
+   "designer": "Impallari Type",
+   "license": "OFL",
+   "category": "HANDWRITING",
+   "dateAdded": "2011-05-18",
+   "fonts": [
+    {
+     "name": "Dancing Script",
+     "style": "normal",
+     "weight": 400,
+     "postScript": "DancingScript-Regular",
+     "fullName": "Dancing Script Regular"
+    }
+   ],
+   "subsets": [
+    "latin",
+    "latin-ext",
+    "menu",
+    "vietnamese"
+   ],
+   "keys": [
+    "normal-400"
+   ],
+   "sourceRepo": "https://github.com/googlefonts/DancingScript"
+  },
+  "files": [
+   {
+    "kind": "woff2",
+    "style": "normal",
+    "weight": "400",
+    "name": "dancingscript-normal-400-latin-ext.woff2",
+    "bytes": 13564,
+    "range": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF",
+    "subset": "latin-ext"
+   },
+   {
+    "kind": "woff2",
+    "style": "normal",
+    "weight": "400",
+    "name": "dancingscript-normal-400-latin.woff2",
+    "bytes": 23816,
+    "range": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD",
+    "subset": "latin"
+   },
+   {
+    "kind": "woff2",
+    "style": "normal",
+    "weight": "700",
+    "name": "dancingscript-normal-700-latin-ext.woff2",
+    "bytes": 14032,
+    "range": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF",
+    "subset": "latin-ext"
+   },
+   {
+    "kind": "woff2",
+    "style": "normal",
+    "weight": "700",
+    "name": "dancingscript-normal-700-latin.woff2",
+    "bytes": 25444,
+    "range": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD",
+    "subset": "latin"
+   }
+  ],
+  "ttfFiles": [
+   {
+    "kind": "ttf",
+    "style": "normal",
+    "weight": "400",
+    "name": "dancingscript-normal-400.ttf",
+    "bytes": 51980
+   }
+  ]
+ },
+ {
+  "family": "Satisfy",
+  "slug": "satisfy",
+  "group": "classic",
+  "meta": {
+   "family": "Satisfy",
+   "designer": "Sideshow",
+   "license": "APACHE2",
+   "category": "HANDWRITING",
+   "dateAdded": "2011-10-12",
+   "fonts": [
+    {
+     "name": "Satisfy",
+     "style": "normal",
+     "weight": 400,
+     "filename": "Satisfy-Regular.ttf",
+     "postScript": "Satisfy-Regular",
+     "fullName": "Satisfy Regular"
+    }
+   ],
+   "subsets": [
+    "latin",
+    "menu"
+   ],
+   "keys": [
+    "normal-400"
+   ],
+   "sourceRepo": "https://github.com/googlefonts/satisfy"
+  },
+  "files": [
+   {
+    "kind": "woff2",
+    "style": "normal",
+    "weight": "400",
+    "name": "satisfy-normal-400-latin.woff2",
+    "bytes": 22724,
+    "range": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD",
+    "subset": "latin"
+   }
+  ],
+  "ttfFiles": [
+   {
+    "kind": "ttf",
+    "style": "normal",
+    "weight": "400",
+    "name": "satisfy-normal-400.ttf",
+    "bytes": 44416
+   }
+  ]
+ },
+ {
+  "family": "Parisienne",
+  "slug": "parisienne",
+  "group": "classic",
+  "meta": {
+   "family": "Parisienne",
+   "designer": "Astigmatic",
+   "license": "OFL",
+   "category": "HANDWRITING",
+   "dateAdded": "2012-01-25",
+   "fonts": [
+    {
+     "name": "Parisienne",
+     "style": "normal",
+     "weight": 400,
+     "filename": "Parisienne-Regular.ttf",
+     "postScript": "Parisienne-Regular",
+     "fullName": "Parisienne"
+    }
+   ],
+   "subsets": [
+    "menu",
+    "latin",
+    "latin-ext"
+   ],
+   "keys": [
+    "normal-400"
+   ],
+   "sourceRepo": "https://github.com/googlefonts/parisienne"
+  },
+  "files": [
+   {
+    "kind": "woff2",
+    "style": "normal",
+    "weight": "400",
+    "name": "parisienne-normal-400-latin-ext.woff2",
+    "bytes": 14232,
+    "range": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF",
+    "subset": "latin-ext"
+   },
+   {
+    "kind": "woff2",
+    "style": "normal",
+    "weight": "400",
+    "name": "parisienne-normal-400-latin.woff2",
+    "bytes": 22600,
+    "range": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD",
+    "subset": "latin"
+   }
+  ],
+  "ttfFiles": [
+   {
+    "kind": "ttf",
+    "style": "normal",
+    "weight": "400",
+    "name": "parisienne-normal-400.ttf",
+    "bytes": 43120
+   }
+  ]
+ },
+ {
+  "family": "Courgette",
+  "slug": "courgette",
+  "group": "classic",
+  "meta": {
+   "family": "Courgette",
+   "designer": "Karolina Lach",
+   "license": "OFL",
+   "category": "HANDWRITING",
+   "dateAdded": "2012-07-10",
+   "fonts": [
+    {
+     "name": "Courgette",
+     "style": "normal",
+     "weight": 400,
+     "filename": "Courgette-Regular.ttf",
+     "postScript": "Courgette-Regular",
+     "fullName": "Courgette Regular"
+    }
+   ],
+   "subsets": [
+    "menu",
+    "latin",
+    "latin-ext"
+   ],
+   "keys": [
+    "normal-400"
+   ],
+   "sourceRepo": "https://github.com/googlefonts/courgette"
+  },
+  "files": [
+   {
+    "kind": "woff2",
+    "style": "normal",
+    "weight": "400",
+    "name": "courgette-normal-400-latin-ext.woff2",
+    "bytes": 18148,
+    "range": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF",
+    "subset": "latin-ext"
+   },
+   {
+    "kind": "woff2",
+    "style": "normal",
+    "weight": "400",
+    "name": "courgette-normal-400-latin.woff2",
+    "bytes": 24964,
+    "range": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD",
+    "subset": "latin"
+   }
+  ],
+  "ttfFiles": [
+   {
+    "kind": "ttf",
+    "style": "normal",
+    "weight": "400",
+    "name": "courgette-normal-400.ttf",
+    "bytes": 58968
+   }
+  ]
+ },
+ {
+  "family": "Marck Script",
+  "slug": "marckscript",
+  "group": "classic",
+  "meta": {
+   "family": "Marck Script",
+   "designer": "Denis Masharov",
+   "license": "OFL",
+   "category": "HANDWRITING",
+   "dateAdded": "2011-10-12",
+   "fonts": [
+    {
+     "name": "Marck Script",
+     "style": "normal",
+     "weight": 400,
+     "filename": "MarckScript-Regular.ttf",
+     "postScript": "MarckScript-Regular",
+     "fullName": "Marck Script"
+    }
+   ],
+   "subsets": [
+    "menu",
+    "cyrillic",
+    "latin",
+    "latin-ext"
+   ],
+   "keys": [
+    "normal-400"
+   ],
+   "sourceRepo": "https://github.com/googlefonts/marckscript"
+  },
+  "files": [
+   {
+    "kind": "woff2",
+    "style": "normal",
+    "weight": "400",
+    "name": "marckscript-normal-400-latin-ext.woff2",
+    "bytes": 8740,
+    "range": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF",
+    "subset": "latin-ext"
+   },
+   {
+    "kind": "woff2",
+    "style": "normal",
+    "weight": "400",
+    "name": "marckscript-normal-400-latin.woff2",
+    "bytes": 13352,
+    "range": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD",
+    "subset": "latin"
+   }
+  ],
+  "ttfFiles": [
+   {
+    "kind": "ttf",
+    "style": "normal",
+    "weight": "400",
+    "name": "marckscript-normal-400.ttf",
+    "bytes": 31608
+   }
+  ]
+ },
+ {
+  "family": "Cedarville Cursive",
+  "slug": "cedarvillecursive",
+  "group": "classic",
+  "meta": {
+   "family": "Cedarville Cursive",
+   "designer": "Kimberly Geswein",
+   "license": "OFL",
+   "category": "HANDWRITING",
+   "dateAdded": "2011-06-08",
+   "fonts": [
+    {
+     "name": "Cedarville Cursive",
+     "style": "normal",
+     "weight": 400,
+     "filename": "Cedarville-Cursive.ttf",
+     "postScript": "Cedarville-Cursive",
+     "fullName": "Cedarville Cursive"
+    }
+   ],
+   "subsets": [
+    "menu",
+    "latin"
+   ],
+   "keys": [
+    "normal-400"
+   ],
+   "sourceRepo": "https://github.com/librefonts/cedarvillecursive"
+  },
+  "files": [
+   {
+    "kind": "woff2",
+    "style": "normal",
+    "weight": "400",
+    "name": "cedarvillecursive-normal-400-latin.woff2",
+    "bytes": 23144,
+    "range": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD",
+    "subset": "latin"
+   }
+  ],
+  "ttfFiles": [
+   {
+    "kind": "ttf",
+    "style": "normal",
+    "weight": "400",
+    "name": "cedarvillecursive-normal-400.ttf",
+    "bytes": 41104
+   }
+  ]
+ },
+ {
+  "family": "Mynerve",
+  "slug": "mynerve",
+  "group": "classic",
+  "meta": {
+   "family": "Mynerve",
+   "designer": "Carolina Short",
+   "license": "OFL",
+   "category": "HANDWRITING",
+   "dateAdded": "2023-01-04",
+   "fonts": [
+    {
+     "name": "Mynerve",
+     "style": "normal",
+     "weight": 400,
+     "filename": "Mynerve-Regular.ttf",
+     "postScript": "Mynerve-Regular",
+     "fullName": "Mynerve Regular"
+    }
+   ],
+   "subsets": [
+    "greek",
+    "latin",
+    "latin-ext",
+    "menu",
+    "vietnamese"
+   ],
+   "keys": [
+    "normal-400"
+   ],
+   "sourceRepo": "https://github.com/carolinashort/MyNerve"
+  },
+  "files": [
+   {
+    "kind": "woff2",
+    "style": "normal",
+    "weight": "400",
+    "name": "mynerve-normal-400-latin-ext.woff2",
+    "bytes": 41176,
+    "range": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF",
+    "subset": "latin-ext"
+   },
+   {
+    "kind": "woff2",
+    "style": "normal",
+    "weight": "400",
+    "name": "mynerve-normal-400-latin.woff2",
+    "bytes": 61244,
+    "range": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD",
+    "subset": "latin"
+   }
+  ],
+  "ttfFiles": [
+   {
+    "kind": "ttf",
+    "style": "normal",
+    "weight": "400",
+    "name": "mynerve-normal-400.ttf",
+    "bytes": 119628
+   }
+  ]
+ },
+ {
+  "family": "Tangerine",
+  "slug": "tangerine",
+  "group": "calligraphy",
+  "meta": {
+   "family": "Tangerine",
+   "designer": "Toshi Omagari",
+   "license": "OFL",
+   "category": "HANDWRITING",
+   "dateAdded": "2010-06-08",
+   "fonts": [
+    {
+     "name": "Tangerine",
+     "style": "normal",
+     "weight": 400,
+     "filename": "Tangerine-Regular.ttf",
+     "postScript": "Tangerine-Regular",
+     "fullName": "Tangerine Regular"
+    },
+    {
+     "name": "Tangerine",
+     "style": "normal",
+     "weight": 700,
+     "filename": "Tangerine-Bold.ttf",
+     "postScript": "Tangerine-Bold",
+     "fullName": "Tangerine Bold"
+    }
+   ],
+   "subsets": [
+    "latin",
+    "menu"
+   ],
+   "keys": [
+    "normal-400",
+    "normal-700"
+   ],
+   "sourceRepo": "https://github.com/googlefonts/TangerineFont"
+  },
+  "files": [
+   {
+    "kind": "woff2",
+    "style": "normal",
+    "weight": "400",
+    "name": "tangerine-normal-400-latin.woff2",
+    "bytes": 23304,
+    "range": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD",
+    "subset": "latin"
+   },
+   {
+    "kind": "woff2",
+    "style": "normal",
+    "weight": "700",
+    "name": "tangerine-normal-700-latin.woff2",
+    "bytes": 24804,
+    "range": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD",
+    "subset": "latin"
+   }
+  ],
+  "ttfFiles": [
+   {
+    "kind": "ttf",
+    "style": "normal",
+    "weight": "400",
+    "name": "tangerine-normal-400.ttf",
+    "bytes": 54656
+   }
+  ]
+ },
+ {
+  "family": "Italianno",
+  "slug": "italianno",
+  "group": "calligraphy",
+  "meta": {
+   "family": "Italianno",
+   "designer": "Robert Leuschke",
+   "license": "OFL",
+   "category": "HANDWRITING",
+   "dateAdded": "2011-12-19",
+   "fonts": [
+    {
+     "name": "Italianno",
+     "style": "normal",
+     "weight": 400,
+     "filename": "Italianno-Regular.ttf",
+     "postScript": "Italianno-Regular",
+     "fullName": "Italianno Regular"
+    }
+   ],
+   "subsets": [
+    "latin",
+    "latin-ext",
+    "menu",
+    "vietnamese"
+   ],
+   "keys": [
+    "normal-400"
+   ],
+   "sourceRepo": "https://github.com/googlefonts/italianno"
+  },
+  "files": [
+   {
+    "kind": "woff2",
+    "style": "normal",
+    "weight": "400",
+    "name": "italianno-normal-400-latin-ext.woff2",
+    "bytes": 17872,
+    "range": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF",
+    "subset": "latin-ext"
+   },
+   {
+    "kind": "woff2",
+    "style": "normal",
+    "weight": "400",
+    "name": "italianno-normal-400-latin.woff2",
+    "bytes": 36948,
+    "range": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD",
+    "subset": "latin"
+   }
+  ],
+  "ttfFiles": [
+   {
+    "kind": "ttf",
+    "style": "normal",
+    "weight": "400",
+    "name": "italianno-normal-400.ttf",
+    "bytes": 88440
+   }
+  ]
+ },
+ {
+  "family": "Mrs Saint Delafield",
+  "slug": "mrssaintdelafield",
+  "group": "calligraphy",
+  "meta": {
+   "family": "Mrs Saint Delafield",
+   "designer": "Sudtipos",
+   "license": "OFL",
+   "category": "HANDWRITING",
+   "dateAdded": "2012-01-11",
+   "fonts": [
+    {
+     "name": "Mrs Saint Delafield",
+     "style": "normal",
+     "weight": 400,
+     "filename": "MrsSaintDelafield-Regular.ttf",
+     "postScript": "MrsSaintDelafield-Regular",
+     "fullName": "Mrs Saint Delafield"
+    }
+   ],
+   "subsets": [
+    "menu",
+    "latin",
+    "latin-ext"
+   ],
+   "keys": [
+    "normal-400"
+   ],
+   "sourceRepo": "https://github.com/googlefonts/mrssaintdelafield"
+  },
+  "files": [
+   {
+    "kind": "woff2",
+    "style": "normal",
+    "weight": "400",
+    "name": "mrssaintdelafield-normal-400-latin-ext.woff2",
+    "bytes": 1968,
+    "range": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF",
+    "subset": "latin-ext"
+   },
+   {
+    "kind": "woff2",
+    "style": "normal",
+    "weight": "400",
+    "name": "mrssaintdelafield-normal-400-latin.woff2",
+    "bytes": 18812,
+    "range": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD",
+    "subset": "latin"
+   }
+  ],
+  "ttfFiles": [
+   {
+    "kind": "ttf",
+    "style": "normal",
+    "weight": "400",
+    "name": "mrssaintdelafield-normal-400.ttf",
+    "bytes": 42944
+   }
+  ]
+ },
+ {
+  "family": "Lovers Quarrel",
+  "slug": "loversquarrel",
+  "group": "calligraphy",
+  "meta": {
+   "family": "Lovers Quarrel",
+   "designer": "Robert Leuschke",
+   "license": "OFL",
+   "category": "HANDWRITING",
+   "dateAdded": "2012-03-29",
+   "fonts": [
+    {
+     "name": "Lovers Quarrel",
+     "style": "normal",
+     "weight": 400,
+     "filename": "LoversQuarrel-Regular.ttf",
+     "postScript": "LoversQuarrel-Regular",
+     "fullName": "Lovers Quarrel Regular"
+    }
+   ],
+   "subsets": [
+    "latin",
+    "latin-ext",
+    "menu",
+    "vietnamese"
+   ],
+   "keys": [
+    "normal-400"
+   ],
+   "sourceRepo": "https://github.com/googlefonts/lovers-quarrel"
+  },
+  "files": [
+   {
+    "kind": "woff2",
+    "style": "normal",
+    "weight": "400",
+    "name": "loversquarrel-normal-400-latin-ext.woff2",
+    "bytes": 23640,
+    "range": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF",
+    "subset": "latin-ext"
+   },
+   {
+    "kind": "woff2",
+    "style": "normal",
+    "weight": "400",
+    "name": "loversquarrel-normal-400-latin.woff2",
+    "bytes": 38016,
+    "range": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD",
+    "subset": "latin"
+   }
+  ],
+  "ttfFiles": [
+   {
+    "kind": "ttf",
+    "style": "normal",
+    "weight": "400",
+    "name": "loversquarrel-normal-400.ttf",
+    "bytes": 77044
+   }
+  ]
+ },
+ {
+  "family": "Petit Formal Script",
+  "slug": "petitformalscript",
+  "group": "calligraphy",
+  "meta": {
+   "family": "Petit Formal Script",
+   "designer": "Impallari Type",
+   "license": "OFL",
+   "category": "HANDWRITING",
+   "dateAdded": "2012-09-07",
+   "fonts": [
+    {
+     "name": "Petit Formal Script",
+     "style": "normal",
+     "weight": 400,
+     "filename": "PetitFormalScript-Regular.ttf",
+     "postScript": "PetitFormalScript-Regular",
+     "fullName": "Petit Formal Script"
+    }
+   ],
+   "subsets": [
+    "menu",
+    "latin",
+    "latin-ext"
+   ],
+   "keys": [
+    "normal-400"
+   ],
+   "sourceRepo": "https://github.com/googlefonts/petitformalscript"
+  },
+  "files": [
+   {
+    "kind": "woff2",
+    "style": "normal",
+    "weight": "400",
+    "name": "petitformalscript-normal-400-latin-ext.woff2",
+    "bytes": 23464,
+    "range": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF",
+    "subset": "latin-ext"
+   },
+   {
+    "kind": "woff2",
+    "style": "normal",
+    "weight": "400",
+    "name": "petitformalscript-normal-400-latin.woff2",
+    "bytes": 28124,
+    "range": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD",
+    "subset": "latin"
+   }
+  ],
+  "ttfFiles": [
+   {
+    "kind": "ttf",
+    "style": "normal",
+    "weight": "400",
+    "name": "petitformalscript-normal-400.ttf",
+    "bytes": 73752
+   }
+  ]
+ },
+ {
+  "family": "Herr Von Muellerhoff",
+  "slug": "herrvonmuellerhoff",
+  "group": "calligraphy",
+  "meta": {
+   "family": "Herr Von Muellerhoff",
+   "designer": "Sudtipos",
+   "license": "OFL",
+   "category": "HANDWRITING",
+   "dateAdded": "2011-11-30",
+   "fonts": [
+    {
+     "name": "Herr Von Muellerhoff",
+     "style": "normal",
+     "weight": 400,
+     "filename": "HerrVonMuellerhoff-Regular.ttf",
+     "postScript": "HerrVonMuellerhoff-Regular",
+     "fullName": "Herr Von Muellerhoff Regular"
+    }
+   ],
+   "subsets": [
+    "menu",
+    "latin",
+    "latin-ext"
+   ],
+   "keys": [
+    "normal-400"
+   ],
+   "sourceRepo": "https://github.com/googlefonts/herrvonmuellerhoff"
+  },
+  "files": [
+   {
+    "kind": "woff2",
+    "style": "normal",
+    "weight": "400",
+    "name": "herrvonmuellerhoff-normal-400-latin-ext.woff2",
+    "bytes": 1964,
+    "range": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF",
+    "subset": "latin-ext"
+   },
+   {
+    "kind": "woff2",
+    "style": "normal",
+    "weight": "400",
+    "name": "herrvonmuellerhoff-normal-400-latin.woff2",
+    "bytes": 17720,
+    "range": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD",
+    "subset": "latin"
+   }
+  ],
+  "ttfFiles": [
+   {
+    "kind": "ttf",
+    "style": "normal",
+    "weight": "400",
+    "name": "herrvonmuellerhoff-normal-400.ttf",
+    "bytes": 40864
+   }
+  ]
+ },
+ {
+  "family": "Grand Hotel",
+  "slug": "grandhotel",
+  "group": "calligraphy",
+  "meta": {
+   "family": "Grand Hotel",
+   "designer": "Astigmatic",
+   "license": "OFL",
+   "category": "HANDWRITING",
+   "dateAdded": "2012-11-30",
+   "fonts": [
+    {
+     "name": "Grand Hotel",
+     "style": "normal",
+     "weight": 400,
+     "filename": "GrandHotel-Regular.ttf",
+     "postScript": "GrandHotel-Regular",
+     "fullName": "Grand Hotel"
+    }
+   ],
+   "subsets": [
+    "menu",
+    "latin",
+    "latin-ext"
+   ],
+   "keys": [
+    "normal-400"
+   ],
+   "sourceRepo": "https://github.com/googlefonts/grandhotel"
+  },
+  "files": [
+   {
+    "kind": "woff2",
+    "style": "normal",
+    "weight": "400",
+    "name": "grandhotel-normal-400-latin-ext.woff2",
+    "bytes": 11188,
+    "range": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF",
+    "subset": "latin-ext"
+   },
+   {
+    "kind": "woff2",
+    "style": "normal",
+    "weight": "400",
+    "name": "grandhotel-normal-400-latin.woff2",
+    "bytes": 19188,
+    "range": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD",
+    "subset": "latin"
+   }
+  ],
+  "ttfFiles": [
+   {
+    "kind": "ttf",
+    "style": "normal",
+    "weight": "400",
+    "name": "grandhotel-normal-400.ttf",
+    "bytes": 46032
+   }
+  ]
+ },
+ {
+  "family": "Pacifico",
+  "slug": "pacifico",
+  "group": "modern",
+  "meta": {
+   "family": "Pacifico",
+   "designer": "Vernon Adams, Jacques Le Bailly, Botjo Nikoltchev, Ani Petrova",
+   "license": "OFL",
+   "category": "HANDWRITING",
+   "dateAdded": "2011-03-09",
+   "fonts": [
+    {
+     "name": "Pacifico",
+     "style": "normal",
+     "weight": 400,
+     "filename": "Pacifico-Regular.ttf",
+     "postScript": "Pacifico-Regular",
+     "fullName": "Pacifico Regular"
+    }
+   ],
+   "subsets": [
+    "cyrillic",
+    "cyrillic-ext",
+    "latin",
+    "latin-ext",
+    "menu",
+    "vietnamese"
+   ],
+   "keys": [
+    "normal-400"
+   ],
+   "sourceRepo": "https://github.com/googlefonts/Pacifico"
+  },
+  "files": [
+   {
+    "kind": "woff2",
+    "style": "normal",
+    "weight": "400",
+    "name": "pacifico-normal-400-latin-ext.woff2",
+    "bytes": 31080,
+    "range": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF",
+    "subset": "latin-ext"
+   },
+   {
+    "kind": "woff2",
+    "style": "normal",
+    "weight": "400",
+    "name": "pacifico-normal-400-latin.woff2",
+    "bytes": 32280,
+    "range": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD",
+    "subset": "latin"
+   }
+  ],
+  "ttfFiles": [
+   {
+    "kind": "ttf",
+    "style": "normal",
+    "weight": "400",
+    "name": "pacifico-normal-400.ttf",
+    "bytes": 77560
+   }
+  ]
+ },
+ {
+  "family": "Caveat",
+  "slug": "caveat",
+  "group": "modern",
+  "meta": {
+   "family": "Caveat",
+   "designer": "Impallari Type",
+   "license": "OFL",
+   "category": "HANDWRITING",
+   "dateAdded": "2015-09-23",
+   "fonts": [
+    {
+     "name": "Caveat",
+     "style": "normal",
+     "weight": 400,
+     "postScript": "Caveat-Regular",
+     "fullName": "Caveat Regular"
+    }
+   ],
+   "subsets": [
+    "cyrillic",
+    "cyrillic-ext",
+    "latin",
+    "latin-ext",
+    "menu"
+   ],
+   "keys": [
+    "normal-400"
+   ],
+   "sourceRepo": "https://github.com/googlefonts/caveat"
+  },
+  "files": [
+   {
+    "kind": "woff2",
+    "style": "normal",
+    "weight": "400",
+    "name": "caveat-normal-400-latin-ext.woff2",
+    "bytes": 18600,
+    "range": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF",
+    "subset": "latin-ext"
+   },
+   {
+    "kind": "woff2",
+    "style": "normal",
+    "weight": "400",
+    "name": "caveat-normal-400-latin.woff2",
+    "bytes": 48836,
+    "range": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD",
+    "subset": "latin"
+   },
+   {
+    "kind": "woff2",
+    "style": "normal",
+    "weight": "700",
+    "name": "caveat-normal-700-latin-ext.woff2",
+    "bytes": 19572,
+    "range": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF",
+    "subset": "latin-ext"
+   },
+   {
+    "kind": "woff2",
+    "style": "normal",
+    "weight": "700",
+    "name": "caveat-normal-700-latin.woff2",
+    "bytes": 51020,
+    "range": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD",
+    "subset": "latin"
+   }
+  ],
+  "ttfFiles": [
+   {
+    "kind": "ttf",
+    "style": "normal",
+    "weight": "400",
+    "name": "caveat-normal-400.ttf",
+    "bytes": 112736
+   }
+  ]
+ },
+ {
+  "family": "Permanent Marker",
+  "slug": "permanentmarker",
+  "group": "modern",
+  "meta": {
+   "family": "Permanent Marker",
+   "designer": "Font Diner",
+   "license": "APACHE2",
+   "category": "HANDWRITING",
+   "dateAdded": "2011-01-06",
+   "fonts": [
+    {
+     "name": "Permanent Marker",
+     "style": "normal",
+     "weight": 400,
+     "filename": "PermanentMarker-Regular.ttf",
+     "postScript": "PermanentMarker-Regular",
+     "fullName": "Permanent Marker Regular"
+    }
+   ],
+   "subsets": [
+    "latin",
+    "menu"
+   ],
+   "keys": [
+    "normal-400"
+   ],
+   "sourceRepo": "https://github.com/googlefonts/permanentmarker"
+  },
+  "files": [
+   {
+    "kind": "woff2",
+    "style": "normal",
+    "weight": "400",
+    "name": "permanentmarker-normal-400-latin.woff2",
+    "bytes": 29564,
+    "range": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD",
+    "subset": "latin"
+   }
+  ],
+  "ttfFiles": [
+   {
+    "kind": "ttf",
+    "style": "normal",
+    "weight": "400",
+    "name": "permanentmarker-normal-400.ttf",
+    "bytes": 70600
+   }
+  ]
+ },
+ {
+  "family": "Rock Salt",
+  "slug": "rocksalt",
+  "group": "modern",
+  "meta": {
+   "family": "Rock Salt",
+   "designer": "Sideshow",
+   "license": "APACHE2",
+   "category": "HANDWRITING",
+   "dateAdded": "2011-01-06",
+   "fonts": [
+    {
+     "name": "Rock Salt",
+     "style": "normal",
+     "weight": 400,
+     "filename": "RockSalt-Regular.ttf",
+     "postScript": "RockSalt-Regular",
+     "fullName": "Rock Salt Regular"
+    }
+   ],
+   "subsets": [
+    "latin",
+    "menu"
+   ],
+   "keys": [
+    "normal-400"
+   ],
+   "sourceRepo": "https://github.com/googlefonts/rocksalt"
+  },
+  "files": [
+   {
+    "kind": "woff2",
+    "style": "normal",
+    "weight": "400",
+    "name": "rocksalt-normal-400-latin.woff2",
+    "bytes": 58668,
+    "range": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD",
+    "subset": "latin"
+   }
+  ],
+  "ttfFiles": [
+   {
+    "kind": "ttf",
+    "style": "normal",
+    "weight": "400",
+    "name": "rocksalt-normal-400.ttf",
+    "bytes": 115160
+   }
+  ]
+ },
+ {
+  "family": "Kaushan Script",
+  "slug": "kaushanscript",
+  "group": "modern",
+  "meta": {
+   "family": "Kaushan Script",
+   "designer": "Impallari Type",
+   "license": "OFL",
+   "category": "HANDWRITING",
+   "dateAdded": "2012-01-25",
+   "fonts": [
+    {
+     "name": "Kaushan Script",
+     "style": "normal",
+     "weight": 400,
+     "filename": "KaushanScript-Regular.ttf",
+     "postScript": "KaushanScript-Regular",
+     "fullName": "Kaushan Script"
+    }
+   ],
+   "subsets": [
+    "menu",
+    "latin",
+    "latin-ext"
+   ],
+   "keys": [
+    "normal-400"
+   ],
+   "sourceRepo": "https://github.com/googlefonts/kaushanscript"
+  },
+  "files": [
+   {
+    "kind": "woff2",
+    "style": "normal",
+    "weight": "400",
+    "name": "kaushanscript-normal-400-latin-ext.woff2",
+    "bytes": 21828,
+    "range": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF",
+    "subset": "latin-ext"
+   },
+   {
+    "kind": "woff2",
+    "style": "normal",
+    "weight": "400",
+    "name": "kaushanscript-normal-400-latin.woff2",
+    "bytes": 34748,
+    "range": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD",
+    "subset": "latin"
+   }
+  ],
+  "ttfFiles": [
+   {
+    "kind": "ttf",
+    "style": "normal",
+    "weight": "400",
+    "name": "kaushanscript-normal-400.ttf",
+    "bytes": 103088
+   }
+  ]
+ },
+ {
+  "family": "Indie Flower",
+  "slug": "indieflower",
+  "group": "modern",
+  "meta": {
+   "family": "Indie Flower",
+   "designer": "Kimberly Geswein",
+   "license": "OFL",
+   "category": "HANDWRITING",
+   "dateAdded": "2011-03-09",
+   "fonts": [
+    {
+     "name": "Indie Flower",
+     "style": "normal",
+     "weight": 400,
+     "filename": "IndieFlower-Regular.ttf",
+     "postScript": "IndieFlower-Regular",
+     "fullName": "Indie Flower Regular"
+    }
+   ],
+   "subsets": [
+    "latin",
+    "latin-ext",
+    "menu",
+    "vietnamese"
+   ],
+   "keys": [
+    "normal-400"
+   ],
+   "sourceRepo": "https://github.com/googlefonts/indieflower"
+  },
+  "files": [
+   {
+    "kind": "woff2",
+    "style": "normal",
+    "weight": "400",
+    "name": "indieflower-normal-400-latin-ext.woff2",
+    "bytes": 10756,
+    "range": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF",
+    "subset": "latin-ext"
+   },
+   {
+    "kind": "woff2",
+    "style": "normal",
+    "weight": "400",
+    "name": "indieflower-normal-400-latin.woff2",
+    "bytes": 19508,
+    "range": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD",
+    "subset": "latin"
+   }
+  ],
+  "ttfFiles": [
+   {
+    "kind": "ttf",
+    "style": "normal",
+    "weight": "400",
+    "name": "indieflower-normal-400.ttf",
+    "bytes": 34844
+   }
+  ]
+ },
+ {
+  "family": "Cookie",
+  "slug": "cookie",
+  "group": "modern",
+  "meta": {
+   "family": "Cookie",
+   "designer": "Ania Kruk",
+   "license": "OFL",
+   "category": "HANDWRITING",
+   "dateAdded": "2011-10-12",
+   "fonts": [
+    {
+     "name": "Cookie",
+     "style": "normal",
+     "weight": 400,
+     "filename": "Cookie-Regular.ttf",
+     "postScript": "Cookie-Regular",
+     "fullName": "Cookie-Regular"
+    }
+   ],
+   "subsets": [
+    "menu",
+    "latin",
+    "latin-ext"
+   ],
+   "keys": [
+    "normal-400"
+   ],
+   "sourceRepo": "https://github.com/googlefonts/cookie"
+  },
+  "files": [
+   {
+    "kind": "woff2",
+    "style": "normal",
+    "weight": "400",
+    "name": "cookie-normal-400-latin.woff2",
+    "bytes": 14456,
+    "range": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD",
+    "subset": "latin"
+   }
+  ],
+  "ttfFiles": [
+   {
+    "kind": "ttf",
+    "style": "normal",
+    "weight": "400",
+    "name": "cookie-normal-400.ttf",
+    "bytes": 34220
+   }
+  ]
+ }
+]

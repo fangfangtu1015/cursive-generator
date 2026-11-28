@@ -1,0 +1,147 @@
+---
+import Page from '../components/Page.astro';
+import Compare from '../components/Compare.astro';
+import { ALL_FONTS, GROUPS, OVERHANG, LINE_BOX_MIN, LINE_BOX_MAX } from '../data/site.mjs';
+
+const xOf = (f) => (f.m.xHeight / f.m.capHeight) * 100;
+const byX = [...ALL_FONTS].sort((a, b) => xOf(b) - xOf(a));
+const xTop = byX[0];
+const xBottom = byX[byX.length - 1];
+const exitTop = ALL_FONTS.filter((f) => OVERHANG[f.slug].reach === 26);
+const exitBottom = [...ALL_FONTS].sort((a, b) => OVERHANG[a.slug].reach - OVERHANG[b.slug].reach)[0];
+const entryTop = ALL_FONTS.filter((f) => OVERHANG[f.slug].entry === 26);
+const entryBottom = [...ALL_FONTS].sort((a, b) => OVERHANG[a.slug].entry - OVERHANG[b.slug].entry)[0];
+const lineMin = [...ALL_FONTS].sort((a, b) => OVERHANG[a.slug].lineBox - OVERHANG[b.slug].lineBox)[0];
+const lineMax = [...ALL_FONTS].sort((a, b) => OVERHANG[b.slug].lineBox - OVERHANG[a.slug].lineBox)[0];
+const deepest = [...ALL_FONTS].sort((a, b) => OVERHANG[a.slug].worst - OVERHANG[b.slug].worst)[0];
+const joins = { full: [], partial: [], broken: [], none: [] };
+ALL_FONTS.forEach((f) => joins[f.join].push(f.family));
+const joinTable = [
+  { id: 'full', label: 'Full joins', blurb: 'Ink leaves one glyph and enters the next at the advance width, so pairs connect in normal setting.', use: 'Signatures, wordmarks, invitations' },
+  { id: 'partial', label: 'Partial joins', blurb: 'Some pairs connect and some stand apart — usually where a round letter ends.', use: 'Display lines, logos' },
+  { id: 'broken', label: 'Broken joins', blurb: 'Connections are interrupted on purpose; the word reads as an ornament rather than a continuous hand.', use: 'One-word decoration' },
+  { id: 'none', label: 'Unjoined', blurb: 'No connecting strokes at all: handwriting or printing, included because people search for it as cursive.', use: 'Notes, captions, classrooms' },
+];
+const letters = ['r', 'v', 'w', 'o', 'b', 's', 'e'].map((ch) => ({
+  ch,
+  n: ALL_FONTS.filter((f) => (f.m.sb[ch]?.rsb ?? 0) < 0.02).length,
+  strict: ALL_FONTS.filter((f) => (f.m.sb[ch]?.rsb ?? 0) < 0).length,
+}));
+
+const faq = [
+  {
+    "q": "What should I type into the comparator?",
+    "a": "<p>Whatever the lettering has to say: a name, a sign-off, a tagline. A pangram is useful only for spotting failures you would otherwise miss, because it forces the letters that break most often — r, v, w, o and b — into one line. A word like minimum is the opposite test: it exposes rhythm and spacing because every letter is the same kind of arch. The field accepts 60 characters, and the rows re-render as you type.</p>"
+  },
+  {
+    "q": "Why do some of these fonts not connect their letters?",
+    "a": "<p>Because they are script or handwriting styles rather than joined cursives, and the collection keeps them on purpose: people searching for cursive frequently want a neat pen hand. 16 fonts are fully joined, 6 are partly joined, 1 is deliberately broken, and 5 have no joins at all — Mynerve, Caveat, Permanent Marker, Rock Salt and Indie Flower. The tag under each sample states the category, and the Joins filter narrows the list to one of the four.</p>"
+  },
+  {
+    "q": "What is the difference between an entry and an exit stroke?",
+    "a": "<p>The entry is the thin stroke that arrives from the previous letter. The exit is the stroke that leaves toward the next one. A letter can receive a connection without offering one, which is why the two counts differ within a single font. A pair only joins when the first letter has an exit and the second has an entry.</p>"
+  },
+  {
+    "q": "Does a higher x-height always mean a more readable font?",
+    "a": "<p>No. Permanent Marker has the tallest lowercase letters relative to its capitals, but it is a heavy marker hand — the tall lowercase buys size and loses the air around each stroke. The fonts that stay readable at small sizes combine a moderate lowercase height with simple, clearly different letter shapes. Courgette is a cleaner example. Treat the sort as one fact about a font, not a verdict.</p>"
+  },
+  {
+    "q": "Why do the samples wrap at different points if they are all the same size?",
+    "a": "<p>Because the size is the same but the widths are not. Every row is set at the same pixel size and inside the same column, and each font has its own letter widths. A script with generous capitals can be a third wider than a compact pen hand for the same sentence. Wrapping is therefore a real comparison — it is what happens when that font has to fit your layout — not a fault. Reduce the sample size if you want every row on one line, or type a shorter phrase.</p>"
+  }
+];
+---
+<Page
+  path="/font-compare/"
+  title="Cursive Font Comparator: All 28 Fonts at One Size"
+  description="Type one sentence and compare all 28 cursive fonts at the same size and column width. Sort by x-height, entry or exit strokes, filter by joins, and see the measurements behind each row."
+  eyebrow={"Side-by-side proof"}
+  lede={"Most font galleries show each font at the size that makes it look best. This page does the opposite: one sentence, one size, one column width, all 28 fonts in a single list. The differences you see are the fonts themselves — not the layout. Type your own text, sort by what matters to you, and when a row looks right, open it in the studio."}
+  meta={["28 families","One sentence, one size","Measured from the font files","Sort, filter, expand"]}
+  crumbs={[{ name: 'Font Compare', href: '/font-compare/' }]}
+  faq={faq}
+  app={{ features: ['One sentence rendered in all 28 cursive fonts at one size', 'Sample size control from 22 to 72 pixels', 'Sort by name, x-height, entry strokes, exit strokes or line box', 'Filter by font group and by join behaviour', 'Expandable row with description, caution and measured values', 'Deep links into the font generator with the family preselected'] }}
+  related={[
+    { href: '/cursive-alphabet/', title: 'Cursive Alphabet', text: 'Every letter in every family, with the entry and exit points marked.' },
+    { href: '/cursive-font-finder/', title: 'Font Finder', text: 'Four questions about the job, a shortlist of fonts with reasons.' },
+    { href: '/cursive-font-generator/', title: 'Font Generator', text: 'Take a family from this page and export the lettering as PNG or SVG.' },
+  ]}
+  h1={"Cursive Font Comparator"}
+>
+  <Fragment slot="tool">
+    <Compare />
+  </Fragment>
+<h2 id="controls">How this comparison works</h2>
+<p>
+A comparison only works when everything except the font stays the same. Here that means four things are fixed: the words, the size, the column width, and the colour. Every row uses the same four, so the only variable is the font itself. This is the opposite of a font gallery, where each card is scaled to fit its box and a delicate script ends up shown much larger than a bold marker — which makes them look more alike than they really are.
+</p>
+<p>
+One thing this page cannot show is the final size. The sample is drawn by your browser at the size on the slider, which is what a website visitor would see — not what a printer or an engraver will produce. Judge the shapes here. Judge the final size on the surface it will live on. The <a href="/cursive-font-generator/">generator</a> is where a choice becomes a file.
+</p>
+
+<h2 id="joins">Four kinds of cursive</h2>
+<p>
+The word cursive is used loosely on the web. The fonts here are grouped by how their letters connect, not by name. The filter menu lets you narrow the list to any one of the four.
+</p>
+<div class="table-wrap">
+  <table class="compare-table">
+    <thead><tr><th>Behaviour</th><th class="num">Families</th><th>What the sample shows</th><th>Good for</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Full joins</strong></td><td class="num">16</td><td>Letters connect to each other in normal setting.</td><td>Signatures, wordmarks, invitations</td></tr>
+      <tr><td><strong>Partial joins</strong></td><td class="num">6</td><td>Some pairs connect and some stand apart — usually where a round letter ends.</td><td>Display lines, logos</td></tr>
+      <tr><td><strong>Broken joins</strong></td><td class="num">1</td><td>Connections are interrupted on purpose; the word reads as an ornament rather than a continuous hand.</td><td>One-word decoration</td></tr>
+      <tr><td><strong>Unjoined</strong></td><td class="num">5</td><td>No connecting strokes at all: handwriting or printing styles, included because people search for them as cursive.</td><td>Notes, captions, classrooms</td></tr>
+    </tbody>
+    <tfoot><tr><td colspan="4">Fully joined: Great Vibes, Alex Brush, Allura, Sacramento, Pinyon Script, Yellowtail, Dancing Script, Courgette, Marck Script, Cedarville Cursive, Tangerine, Italianno, Mrs Saint Delafield, Petit Formal Script, Grand Hotel, Kaushan Script. Partly joined: Mr Dafoe, Satisfy, Parisienne, Herr Von Muellerhoff, Pacifico, Cookie. Broken: Lovers Quarrel. Unjoined: Mynerve, Caveat, Permanent Marker, Rock Salt, Indie Flower.</td></tr></tfoot>
+  </table>
+</div>
+<p>
+The distinction matters when the lettering has a job to do. A signature in a fully joined font reads as a signature. The same name in an unjoined font reads as a label. For a single word on a poster, the broken and partial scripts are often the more interesting choice, because the gaps are part of the look. For anything longer than a line, the fully joined group is the only one that behaves like text.
+</p>
+
+<h2 id="measurements">What you can sort by</h2>
+<p>
+Each font has a row of numbers you can use to sort the list. Here is what they mean:
+</p>
+<div class="table-wrap">
+  <table class="compare-table">
+    <thead><tr><th>Measurement</th><th>What it is</th><th>The extremes in this set</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Lowercase size</strong></td><td>How tall the lowercase letters are compared to the capitals. A low number means long capitals over small lowercase letters.</td><td>Tallest: Permanent Marker. Shortest: Mrs Saint Delafield.</td></tr>
+      <tr><td><strong>Exit strokes</strong></td><td>How many lowercase letters can pass a connection on to the next letter.</td><td>16 fonts connect all 26 letters. Mynerve connects only 2.</td></tr>
+      <tr><td><strong>Entry strokes</strong></td><td>How many lowercase letters can receive a connection from the previous letter.</td><td>7 fonts receive all 26. Caveat receives only 2.</td></tr>
+      <tr><td><strong>Line height</strong></td><td>How much vertical room the font needs for a single line, before any extra spacing.</td><td>Tightest: Tangerine. Loosest: Rock Salt.</td></tr>
+      <tr><td><strong>Widest overhang</strong></td><td>How far the furthest letter reaches into the next letter&rsquo;s space.</td><td>Mrs Saint Delafield: the t reaches well past its own width.</td></tr>
+    </tbody>
+    <tfoot><tr><td colspan="3">The range of line heights here is large, which is why a block of these fonts needs different spacing per font rather than one global value.</td></tr></tfoot>
+  </table>
+</div>
+<p>
+Line height is the one most often overlooked. Rock Salt needs a lot of vertical room; set at the same spacing as Tangerine, its tall capitals crowd the line above. The opposite problem is quieter: a tight font that looks fine on one line will collide with the tails of the line above as soon as there are two.
+</p>
+
+<h2 id="reading">Where joins tend to break</h2>
+<p>
+Most disappointing font choices fail on the same few letter pairs. The comparator is built so you can find them in a sentence rather than discover them after a print run.
+</p>
+<p>
+The pairs that break most often are r, v, w, o, b and s followed by any letter. The r stops dead and the next letter starts with a gap. The v and w finish under their own stroke, so the join has to jump. The o and b close their round shape and the pen lifts. The s is cut on a diagonal that does not reach the next letter.
+</p>
+<p>
+The second thing to check is the capital. In most of these fonts a capital is drawn as a standalone shape with its own flourish, so a word like Emma starts with a capital that is not connected to the m at all. That is not a fault — it is how the alphabet works. Decide whether you want the capital to touch before you choose.
+</p>
+<p>
+The third check is the line spacing. Set a two-line sample with g, y and j in it, and watch how close the second line comes to the first. A font that needs a lot of room will look loose; a tight one will collide. Neither is wrong, but only one is right for your layout.
+</p>
+
+<h2 id="sentence">The default sentence, and when to type your own</h2>
+<p>
+The default text is a pangram — Sphinx of black quartz, judge my vow — because it contains the letters that break first. The S to p pair tests a capital-to-lowercase join. The r, t and z test endings that often stop short. The j, g and y test tails below the line. The qu and vo pairs test the two hardest joins in the alphabet.
+</p>
+<p>
+But a pangram cannot predict your actual word. The most common failure in a name is a wide capital overlapping the first lowercase letter, and that only exists for the specific pair in front of you. Type the name, then type the two-letter pair on its own at a larger size. If it holds there, it will hold in a signature.
+</p>
+<p class="note plain">
+<strong>Next step:</strong> once a row survives your sentence, open it in the studio — the link in the expanded row carries the font with it. If you would rather start from the job than from the lettering, <a href="/cursive-font-finder/">the font finder</a> asks four questions and returns a shortlist.
+</p>
+</Page>

@@ -1,0 +1,158 @@
+---
+import Page from '../components/Page.astro';
+import SignaturePad from '../components/SignaturePad.astro';
+
+const faq = [
+  {
+    "q": "Is a signature drawn in a browser legally binding?",
+    "a": "<p>Often it can be, but not because of the drawing alone. In the US, the ESIGN Act (<a href=\"https://www.law.cornell.edu/uscode/text/15/7001\">15 U.S.C. § 7001</a>) says a signature cannot be denied legal effect just because it is electronic, as long as the parties agreed to electronic records and the signature can be tied to the signer. In the EU, Article 25(1) of the eIDAS Regulation (<a href=\"https://eur-lex.europa.eu/eli/reg/2014/910/oj\">EU No 910/2014</a>) says an electronic signature cannot be denied legal effect just because it is not a qualified signature. Whether a drawn mark is enough depends on the transaction, the consent, and the evidence around it. This page is not legal advice.</p>"
+  },
+  {
+    "q": "Can I use the PNG in a contract or consent form?",
+    "a": "<p>Only if the other party accepts a drawn image. A PNG shows a mark, but it carries no proof of who made it, no timestamp, and no way to detect if the document was changed afterwards. Contracts handled by an e-signature platform usually need those things, and regulated or high-value deals may require a higher tier of signature. For internal forms, letters, and design mock-ups, an image is often exactly what you want.</p>"
+  },
+  {
+    "q": "Why does my signature look shaky with a mouse?",
+    "a": "<p>A mouse reports position less often than a stylus and has no pressure sensor, so every stroke stays the same width. The canvas smooths your line to round off corners, but it cannot invent movement that the mouse did not capture. A stylus, a finger on glass, or simply turning your phone sideways for more room will all give you a calmer line. Drawing a little slower helps more than any setting.</p>"
+  },
+  {
+    "q": "Is the exported PNG transparent?",
+    "a": "<p>Yes, by default. The image is cropped to your signature with a small margin, and the background is transparent. Choose the cream option if your signature will sit on a warm or off-white page — the background then becomes part of the image. The SVG follows the same rule, and its paths stay editable in a design program.</p>"
+  },
+  {
+    "q": "Does the tool save or upload my signature?",
+    "a": "<p>No. Your strokes exist only in this browser tab and are discarded when you close or reload it. There is no account, no upload, no saved data, and no tracking on this page. The only copy that survives is the file you download.</p>"
+  }
+];
+---
+<Page
+  path="/signature-pad/"
+  title="Signature Pad: Draw and Export a Signature Online"
+  description="Draw a signature with a mouse, finger or stylus, undo strokes, and export an ink-cropped PNG or SVG. What a drawn mark proves under ESIGN and eIDAS."
+  eyebrow={"The signing table"}
+  lede={"Sign your name with your mouse, trackpad, or stylus, then download it as an image you can drop into any document. The canvas picks up how hard you press, so a stylus gives you the thick-and-thin of a real pen. Export as a transparent PNG for Word and Google Docs, or as an SVG that stays crisp at any size. Nothing is saved and nothing leaves your browser."}
+  meta={["Canvas 1000 × 480","PNG at 2–4×, SVG paths","Nothing leaves the tab","ESIGN and eIDAS notes"]}
+  crumbs={[{ name: 'Signature Pad', href: '/signature-pad/' }]}
+  faq={faq}
+  app={{ features: ['Pressure-aware signature drawing on a 1000 × 480 canvas', 'Undo, two-step clear and a toggleable baseline guide', 'Ink-cropped PNG export at 2×, 3× or 4×', 'SVG export with one vector path per sampled segment', 'Transparent or cream export background', 'No upload, account, local storage or analytics'] }}
+  related={[
+    { href: '/cursive-font-generator/', title: 'Typed Signature', text: 'Set a name in a real script font and export lettering instead of handwriting.' },
+    { href: '/cursive-worksheet/', title: 'Practice Sheet', text: 'Print four-line rows of your name and trace it before signing.' },
+    { href: '/cursive-alphabet/', title: 'Cursive Alphabet', text: 'The letterforms behind the scripts, with entry and exit points marked.' },
+  ]}
+  h1="Draw a signature, export the ink"
+  h1={"Draw a signature, export the ink"}
+>
+  <Fragment slot="tool">
+    <SignaturePad />
+  </Fragment>
+<h2 id="record">What the pad records</h2>
+<p>
+Every line you draw is kept as a series of points — where your cursor went, how fast, and how hard you pressed. Nothing becomes an image until you hit export. Undo takes back the last stroke. Clear wipes everything, but asks you to confirm first. The dashed baseline and height guides are just visual aids — they never end up in your exported file.
+</p>
+<p>
+When you export, the tool finds the edges of your signature, adds a small margin, and draws just that part into a clean file. So if your signature fills only a third of the canvas, you get a tight image — not a wide strip of blank space. The PNG has a transparent background. The SVG is a set of paths that stay sharp no matter how large you scale them. Neither file contains your name as typed text.
+</p>
+<p class="note plain">
+<strong>Why a stylus looks better than a mouse.</strong> A pen or stylus tells the canvas how hard you are pressing, so your strokes get thicker and thinner like real ink. A mouse has no pressure sensor, so every stroke stays the same width. Touchscreens fall somewhere in between — some pick up pressure, most do not. If you want the look of a real signature, a stylus on a tablet is your best bet.
+</p>
+
+<h2 id="legal">A drawn mark is an electronic signature. It is not proof of identity</h2>
+<p>
+In the United States, a 2000 law called the ESIGN Act says a signature cannot be dismissed just because it is electronic instead of on paper. The EU goes further and sorts electronic signatures into three tiers. The line that matters is this:
+</p>
+<blockquote>
+&ldquo;An electronic signature shall not be denied legal effect and admissibility as evidence in legal proceedings solely on the grounds that it is in an electronic form or that it does not meet the requirements for qualified electronic signatures.&rdquo;
+</blockquote>
+<div class="table-wrap">
+  <table class="compare-table">
+    <thead><tr><th>Tier under eIDAS</th><th>What it adds</th><th>What this export is</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>Simple (SES)</strong></td>
+        <td>Any electronic mark used to sign. No identity check needed.</td>
+        <td>A drawn image works as a simple signature when a mark is all the other party needs.</td>
+      </tr>
+      <tr>
+        <td><strong>Advanced (AES)</strong></td>
+        <td>Linked to a specific person, created under their control, and tied to the document so changes are detectable.</td>
+        <td>A drawn PNG does not meet these bars on its own.</td>
+      </tr>
+      <tr>
+        <td><strong>Qualified (QES)</strong></td>
+        <td>An advanced signature backed by a verified certificate from a trusted provider.</td>
+        <td>Not what this tool makes. Use a qualified e-signature service when the law requires it.</td>
+      </tr>
+    </tbody>
+    <tfoot><tr><td colspan="3">These summaries follow the eIDAS Regulation (EU No 910/2014) and the US ESIGN Act. Neither is legal advice.</td></tr></tfoot>
+  </table>
+</div>
+<p>
+The practical point is evidence. A signature image proves that a mark exists. It does not prove who made it, when, or whether the document was changed afterwards. A full e-signature platform records the signer&rsquo;s email, the time, and a fingerprint of the document — that is a different job, and for anything that might be disputed, it is the job you want.
+</p>
+<p class="src">
+Sources: <a href="https://www.law.cornell.edu/uscode/text/15/7001">15 U.S.C. § 7001</a> (Legal Information Institute, Cornell Law School);
+<a href="https://eur-lex.europa.eu/eli/reg/2014/910/oj">Regulation (EU) No 910/2014</a> (EUR-Lex, official journal text). Both read November 2026.
+</p>
+
+<h2 id="device">Why the same hand looks different on every device</h2>
+<p>
+Your signature will look a little different depending on what you draw with. That is normal, and it comes down to hardware.
+</p>
+<p>
+A stylus samples your hand position very often and knows how hard you are pressing, so it captures the most detail. A mouse only reports position while it moves and has no sense of pressure. A trackpad reads a gesture, not a pen. A finger works fine for a large signature but hides the line under your fingertip — which is why the canvas suggests turning your phone sideways for more room. None of these is wrong. They just give the canvas different material to work with, and the canvas smooths the result so your line does not look jagged.
+</p>
+
+<h2 id="export">Three decisions before you export</h2>
+<p>
+The canvas has more settings than a signature usually needs, so it helps to decide in the order the file is built: crop, then resolution, then format. The background is a smaller fourth choice that matters most when your signature will sit on a non-white page.
+</p>
+<div class="table-wrap">
+  <table class="compare-table">
+    <thead><tr><th>Choice</th><th>What it changes</th><th>When it is the right answer</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>PNG</strong></td>
+        <td>A transparent image, cropped to your signature with a small margin.</td>
+        <td>Word, Google Docs, slides, web forms — anywhere you need an image with no background.</td>
+      </tr>
+      <tr>
+        <td><strong>SVG</strong></td>
+        <td>Paths that stay sharp at any size and can be edited in a design program.</td>
+        <td>Print, engraving, or handing to a designer who needs to adjust the mark.</td>
+      </tr>
+      <tr>
+        <td><strong>Cream background</strong></td>
+        <td>A warm off-white fill behind the ink instead of transparency.</td>
+        <td>Documents with cream or off-white paper, where a hard white rectangle would stand out.</td>
+      </tr>
+    </tbody>
+    <tfoot><tr><td colspan="3">The PNG is drawn fresh from your stroke data, not blown up from the screen. Higher scale settings add more pixels, not more detail.</td></tr></tfoot>
+  </table>
+</div>
+<p>
+For a document, place the PNG at about the size of a real handwritten signature — usually 1.5 to 2 inches wide on a letter. Keep the aspect ratio locked. A signature stretched across the full width of a contract page looks like a stamp, not a signature. If the page has a cream or off-white background, export with the cream fill so the image blends in instead of showing a white box.
+</p>
+
+<h2 id="cleaner">Getting a cleaner line</h2>
+<ul>
+  <li><strong>Draw big.</strong> A signature that fills most of the canvas keeps its detail when you shrink it to 1.5 inches in a document.</li>
+  <li><strong>Slow down on the long strokes.</strong> The canvas captures more detail when you move slower. Fast strokes cannot be fixed afterwards.</li>
+  <li><strong>Use the baseline, then hide it.</strong> The dashed line shows where a written signature would sit. It is just a guide — hiding it before export changes nothing in your file.</li>
+  <li><strong>Thin the pen for a pen, thicken it for a marker.</strong> The width setting is your base width. If you use a stylus, pressure can thin a stroke to about half that.</li>
+  <li><strong>Undo instead of erasing.</strong> There is no eraser. A stray line is removed whole with one undo, which is faster than trying to paint over it.</li>
+</ul>
+
+<h2 id="privacy">The canvas is the whole record</h2>
+<p>
+Nothing you draw on this page is sent anywhere. There is no upload, no account, no saved data, and no tracking. Your strokes exist only in this browser tab. Close the tab or reload the page and they are gone — the file you download is the only copy. On a shared or public computer, that also means the downloaded file stays in your Downloads folder after you leave. Delete it when you are done. And to be clear: the export is a picture of your signature, not a biometric record of your handwriting.
+</p>
+
+<h2 id="typed">When to type the signature instead</h2>
+<p>
+A drawn signature carries the shape of your hand — including the parts you do not love. A typed signature carries a font. The <a href="/cursive-font-generator/">font generator</a> sets your name in any of 28 script styles and exports it as a PNG or SVG. It is the better choice for placeholders, invitation artwork, monograms, and anything that needs to look identical every time. It is the wrong choice if the recipient expects your actual handwriting.
+</p>
+<p>
+If you are designing a signature rather than reproducing one, try the <a href="/cursive-worksheet/">printable worksheet</a> first. Set your name in a few styles, trace the model rows, then sign the blank row with a pen. The version you can repeat on paper is usually the version worth drawing on the canvas.
+</p>
+</Page>

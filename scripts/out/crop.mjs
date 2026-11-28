@@ -1,0 +1,21 @@
+import { chromium } from 'playwright-core';
+const EXE = 'C:/Users/admin/AppData/Local/ms-playwright/chromium_headless_shell-1208/chrome-headless-shell-win64/chrome-headless-shell.exe';
+const browser = await chromium.launch({ executablePath: EXE });
+const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
+await page.goto('http://localhost:4321/blog/cursive-writing-practice/', { waitUntil: 'networkidle' });
+await page.evaluate(() => document.fonts.ready);
+await page.locator('.page-hero').screenshot({ path: 'scripts/out/practice-hero.png' });
+await page.locator('.post-kit').screenshot({ path: 'scripts/out/practice-kit.png' });
+await page.locator('.table-wrap').first().screenshot({ path: 'scripts/out/practice-methods-table.png' });
+await page.locator('.hall').screenshot({ path: 'scripts/out/practice-hall.png' });
+await page.locator('.sources').screenshot({ path: 'scripts/out/practice-sources.png' });
+const r = await page.evaluate(() => {
+  const hero = document.querySelector('.page-hero').getBoundingClientRect();
+  const kit = document.querySelector('.post-kit').getBoundingClientRect();
+  const lede = document.querySelector('.page-lede').getBoundingClientRect();
+  const meta = document.querySelector('.page-hero .spec')?.getBoundingClientRect();
+  return { hero: {t:hero.top,b:hero.bottom,h:hero.height}, kit:{t:kit.top,b:kit.bottom}, lede:{t:lede.top,b:lede.bottom}, meta: meta?{t:meta.top,b:meta.bottom}:null };
+});
+console.log(JSON.stringify(r));
+await page.screenshot({ path: 'scripts/out/practice-top.png' });
+await browser.close();

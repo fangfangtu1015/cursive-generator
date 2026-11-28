@@ -1,0 +1,295 @@
+---
+import Page from '../../components/Page.astro';
+import { UNICODE, STYLE_BLOCK_BY_ID } from '../../data/site.mjs';
+
+const styleNames = ['bold-script', 'script', 'bold-script-lower', 'script-lower', 'fullwidth', 'circled', 'small-caps', 'inverted'];
+const styles = styleNames.map((id) => {
+  const s = UNICODE.find((u) => u.id === id);
+  const b = STYLE_BLOCK_BY_ID[id];
+  return { ...s, block: b };
+});
+
+const faq = [
+  {
+    "q": "Does Instagram have a cursive font setting?",
+    "a": "<p>No. Instagram&rsquo;s bio is a plain-text field with no font menu. The only way to make the letters look cursive is to replace them with special characters that are drawn in a script style. That is why the effect survives copy and paste but fails in search, in a screen reader, and on devices that cannot display those characters.</p>"
+  },
+  {
+    "q": "How many characters fit in an Instagram bio?",
+    "a": "<p>The field stops accepting input at 150 characters in the app as observed in November 2026. Instagram does not publish the number in its Help Centre, so treat 150 as observed behaviour rather than a guarantee. Styled letters may count as more than one character each, so a bio that looks short can still hit the limit. The <a href=\"/social-preview/\">bio preview</a> counts the characters as you type.</p>"
+  },
+  {
+    "q": "Why does my cursive bio show empty boxes?",
+    "a": "<p>The device or app cannot display the special characters. Modern phones usually can; older Android webviews, some desktop apps, and some game chat fields cannot. If you need a style that works everywhere, Fullwidth or Circled are safer — though neither looks like handwriting. Test on the device where the bio will be read, not only on the one where you typed it.</p>"
+  },
+  {
+    "q": "Does styled text hurt search?",
+    "a": "<p>Yes. The styled letters are different characters from the ordinary ones, so a plain-text search for your name does not match the styled version. Keep your name in ordinary letters somewhere in the bio and use the styled version as an accent, not as the only place the name appears.</p>"
+  },
+  {
+    "q": "Can I use styled letters in my name or handle?",
+    "a": "<p>Usually not. Most platforms accept styled letters in the bio but reject them in the account name or handle, because those fields are identifiers rather than display text. Even when a field accepts them, a styled handle is harder to type, harder to dictate, and may be rejected by other apps. Keep your handle plain and style the bio.</p>"
+  },
+  {
+    "q": "Is a cursive bio accessible to screen readers?",
+    "a": "<p>Not reliably. A screen reader may skip the styled letters, read them as symbols, or announce their technical names — and support varies by reader and language. If your bio carries information a person needs — a service, a location, a contact route — put that part in plain text. Styling a display name is a visual choice; styling the only copy of your contact details is a barrier.</p>"
+  }
+];
+---
+<Page
+  path="/blog/cursive-fonts-for-instagram-bio/"
+  title="Cursive Fonts for an Instagram Bio: What Actually Renders"
+  description="Why a cursive bio is a string of different code points rather than a font, how the 150-character budget behaves, which styles render on which devices, and what styled text costs."
+  eyebrow="Guide 04 · Social"
+  h1="Cursive Fonts for an Instagram Bio"
+  lede="Instagram has no font menu. A cursive bio is not formatted text; it is a different string of Unicode characters that happen to be drawn in a script style. That distinction explains both why the effect works and why it breaks in search, in a screen reader, and on the device you did not test."
+  meta={['Guide 04', 'Published 25 Nov 2026', 'Updated 26 Nov 2026', '12 min read']}
+  crumbs={[{ name: 'Guides', href: '/blog/' }, { name: 'Fonts for Instagram', href: '/blog/cursive-fonts-for-instagram-bio/' }]}
+  faq={faq}
+  article={{ published: '2026-11-25', updated: '2026-11-26' }}
+  related={[
+    { href: '/social-preview/', title: 'Social Bio Preview', text: 'Paste a bio into five profile layouts and count it against each field.' },
+    { href: '/cursive-copy-paste/', title: 'Cursive Copy and Paste', text: 'All 18 Unicode styles, with the plane cost of every letter.' },
+    { href: '/cursive-font-finder/', title: 'Cursive Font Finder', text: 'A shortlist for the job when an image is acceptable instead of text.' },
+  ]}
+>
+  <Fragment slot="tool">
+    <div class="post-kit">
+      <div class="post-kit-copy">
+        <p>Test before you paste</p>
+        <p class="post-kit-title">One bio, five fields</p>
+        <p>The preview sets the same string inside Instagram, TikTok, Discord, X and YouTube cards, counts it against each limit and keeps a plain copy one click away.</p>
+      </div>
+      <div class="post-kit-links">
+        <a class="post-kit-link" href="/social-preview/"><strong>Bio Preview</strong><span>Five layouts, live counter</span></a>
+        <a class="post-kit-link" href="/cursive-copy-paste/"><strong>Copy &amp; Paste</strong><span>18 styles, compatibility tags</span></a>
+        <a class="post-kit-link" href="/font-compare/"><strong>Compare</strong><span>Real fonts for an image</span></a>
+      </div>
+    </div>
+  </Fragment>
+<nav class="toc" aria-label="In this guide">
+        <p class="toc-title">In this guide</p>
+        <ol>
+          <li><a href="#text-field">Why there is no font menu</a></li>
+          <li><a href="#different-letter">How cursive bios work</a></li>
+          <li><a href="#budget">The 150-character limit</a></li>
+          <li><a href="#renders">Will it show on every phone?</a></li>
+          <li><a href="#cost">What you lose when you style text</a></li>
+          <li><a href="#pattern">A bio pattern that works</a></li>
+          <li><a href="#test">Test before you paste</a></li>
+        </ol>
+      </nav>
+
+      <p class="post-dek">Instagram has no font setting for your bio. The cursive letters you see in other people&rsquo;s bios are not a font at all — they are special characters that look like one, and that difference is why they sometimes show up as empty boxes, disappear in search, or count against your character limit in unexpected ways.</p>
+
+      <h2 id="text-field">Why there is no font menu</h2>
+      <p>
+        Instagram&rsquo;s bio is a plain text field. You cannot pick a font, apply bold or italic,
+        or change the typeface. The app uses its own font and you cannot override it. A font you
+        download to your phone will not help either, because the bio is stored as text, not as a
+        styled document — your reader&rsquo;s phone is what draws the characters, and it does not
+        have your font.
+      </p>
+      <p>
+        So how do people get cursive letters in their bios? They are not using a font. They are
+        using different characters that happen to look cursive. Every &ldquo;cursive font for
+        Instagram&rdquo; tool does the same thing: it replaces your ordinary letters with special
+        characters drawn in a script style. The result is still text, which is why it pastes into
+        the bio field. But those special characters are not the same as your ordinary letters, and
+        that is where the limitations come from.
+      </p>
+
+      <h2 id="different-letter">How cursive bios work</h2>
+      <p>
+        The ordinary letter <strong>a</strong> and the cursive-looking <strong>𝓪</strong> are not
+        the same letter in different fonts. They are entirely different characters. The cursive one
+        comes from a set of mathematical symbols that happen to look like handwriting.
+      </p>
+      <p>
+        This matters because the characters are not interchangeable. A search for your name in
+        ordinary letters will not find the styled version. A screen reader may skip the styled
+        letters or read them as symbols. And you cannot apply bold or italic to them, because they
+        are already a fixed shape. The effect works because the characters look cursive; it breaks
+        because they are not the letters people type, search for, or expect.
+      </p>
+
+      <h2 id="budget">The 150-character limit</h2>
+      <p>
+        Instagram&rsquo;s bio field holds 150 characters. Instagram does not publish this number in
+        its help centre, so treat it as observed behaviour rather than a guarantee. The field may
+        also count styled letters as more than one character each, because the special characters
+        are stored differently from ordinary letters.
+      </p>
+      <p>
+        A bio that says <em>Maya Ellis · ceramic artist</em> in plain text is 77 characters. Style
+        just the name and it may count as 86. Style every word and it may count as 99. On a
+        150-character field, that is the difference between having room for a description and not.
+        The lesson is not &ldquo;never style anything&rdquo; — it is &ldquo;do not style the whole
+        bio.&rdquo; The <a href="/social-preview/">bio preview</a> shows the character count as you
+        type.
+      </p>
+
+      <figure>
+        <div class="shot post-figure">
+          <img src="/images/social-preview.png" alt="The social bio preview with a line of styled text, a character counter, a plain-copy button and a grid of Unicode styles with compatibility indicators" width="1160" height="1027" loading="lazy">
+        </div>
+        <figcaption>The preview shows your bio inside real profile layouts and counts the characters before you commit. It also keeps a plain copy beside the styled one, so you have a fallback if a field rejects the special characters.</figcaption>
+      </figure>
+
+      <h2 id="renders">Will it show on every phone?</h2>
+      <p>
+        Not every device can display the cursive characters. Modern phones usually can. Older
+        Android phones, some desktop apps, and some game chat fields cannot — they show empty boxes
+        or plain letters instead. The table below shows the styles people most often use and where
+        each one works.
+      </p>
+      <div class="table-wrap">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Style</th>
+              <th>What it looks like</th>
+              <th>Where it works</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Bold Script</strong></td>
+              <td>Heavy cursive — the closest to joined handwriting.</td>
+              <td>Modern phones yes; older Android and some desktop apps no.</td>
+            </tr>
+            <tr>
+              <td><strong>Script</strong></td>
+              <td>Lighter cursive.</td>
+              <td>Same as above.</td>
+            </tr>
+            <tr>
+              <td><strong>Bold Script Lowercase</strong></td>
+              <td>Heavy cursive, lowercase only.</td>
+              <td>Same as above.</td>
+            </tr>
+            <tr>
+              <td><strong>Script Lowercase</strong></td>
+              <td>Lighter cursive, lowercase only.</td>
+              <td>Same as above.</td>
+            </tr>
+            <tr>
+              <td><strong>Fullwidth</strong></td>
+              <td>Wide, spaced-out letters.</td>
+              <td>Nearly everywhere — but does not look like handwriting.</td>
+            </tr>
+            <tr>
+              <td><strong>Circled</strong></td>
+              <td>Letters inside circles.</td>
+              <td>Nearly everywhere.</td>
+            </tr>
+            <tr>
+              <td><strong>Small Caps</strong></td>
+              <td>Small uppercase-style letters.</td>
+              <td>Mixed — not reliably cursive.</td>
+            </tr>
+            <tr>
+              <td><strong>Inverted</strong></td>
+              <td>Upside-down letters.</td>
+              <td>Mixed — a novelty, not a handwriting style.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        If your bio has to be readable on the widest range of devices, Fullwidth and Circled are
+        the safe choices — but neither looks like cursive. If the look matters more than the
+        fallback, Bold Script and Script are the closest to joined handwriting, and a short styled
+        name is less likely to hit a missing character than a whole styled sentence. Test on the
+        oldest phone you expect your audience to use, not the newest one in the house.
+      </p>
+
+      <h2 id="cost">What you lose when you style text</h2>
+      <div class="table-wrap">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>What you lose</th>
+              <th>What happens</th>
+              <th>What to do</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Search</strong></td>
+              <td>Styled letters do not match plain-text searches for your name.</td>
+              <td>Keep your name in plain letters somewhere in the bio; style a display line instead.</td>
+            </tr>
+            <tr>
+              <td><strong>Accessibility</strong></td>
+              <td>A screen reader may skip the styled letters or read them as symbols.</td>
+              <td>Put your service, location, and contact details in plain text.</td>
+            </tr>
+            <tr>
+              <td><strong>Editing</strong></td>
+              <td>Bold and italic do nothing; the app&rsquo;s font setting cannot change the shape.</td>
+              <td>Keep a plain copy in a notes app; edit that and restyle at the end.</td>
+            </tr>
+            <tr>
+              <td><strong>Character space</strong></td>
+              <td>Styled letters may count as more than one character each.</td>
+              <td>Style one line, not the whole bio; watch the counter.</td>
+            </tr>
+            <tr>
+              <td><strong>Fallback</strong></td>
+              <td>Older devices may show empty boxes instead of cursive letters.</td>
+              <td>Test on a second device; keep a plain version ready.</td>
+            </tr>
+            <tr>
+              <td><strong>Hashtags</strong></td>
+              <td>A styled hashtag is a different string from the plain one, so it does not join the real tag&rsquo;s results.</td>
+              <td>Use ordinary letters for hashtags and keywords.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="pattern">A bio pattern that works</h2>
+      <p>
+        The pattern that avoids all these problems is simple: one styled line, followed by plain
+        information. Use the styled text for your name or a single display word. Use ordinary
+        letters for what you do, where you are, and how to reach you.
+      </p>
+      <div class="note plain">
+        <p>
+          <span class="uni-sample">𝓜𝓪𝔂𝓪 𝓔𝓵𝓵𝓲𝓼</span>
+          <br>Ceramic artist · Lisbon
+          <br>Commissions open ↓
+        </p>
+        <p class="tiny faint">53 characters · 11 styled letters</p>
+      </div>
+      <p>
+        The styled name is the accent. The plain line carries the searchable words. The final line
+        carries the action. If the styled line has to be removed — because a field rejects it or a
+        reader cannot parse it — the bio still works. That is the test of a good pattern: it falls
+        back to a usable plain bio instead of collapsing into boxes.
+      </p>
+
+      <h2 id="test">Test before you paste</h2>
+      <ol>
+        <li><strong>Paste into the preview, not the app.</strong> The <a href="/social-preview/">bio preview</a> shows your text inside real profile layouts and counts the characters before you commit. It also keeps a plain copy beside the styled one.</li>
+        <li><strong>Check the compatibility tag.</strong> Bold Script and Script need a modern phone; Fullwidth and Circled work almost everywhere. Choose the level that matches the devices your audience actually uses.</li>
+        <li><strong>Watch the character count.</strong> Styled letters may count as more than one character each. A 77-character bio can become 99 once every word is styled.</li>
+        <li><strong>Test on a second device.</strong> Send the bio to yourself and open it on the oldest phone you have. A box on your own device is a warning, not an edge case.</li>
+        <li><strong>Keep the plain version.</strong> Save it in a note. If the field rejects the styled characters, you should not have to retype the bio from memory.</li>
+      </ol>
+      <p>
+        The same logic applies to other platforms: Discord&rsquo;s About Me holds 190 characters,
+        YouTube&rsquo;s channel description holds 1,000, TikTok&rsquo;s bio holds 80, and X&rsquo;s
+        bio holds 160. The <a href="/social-preview/">preview</a> shows the limit for each platform
+        and whether it is published or observed.
+      </p>
+
+      <section class="sources" aria-labelledby="sourcesTitle">
+        <h2 id="sourcesTitle">Sources</h2>
+        <ol>
+          <li>Unicode Consortium, <a href="https://www.unicode.org/reports/tr25/tr25-16.html" target="_blank" rel="noopener noreferrer">UTR #25: Unicode Support for Mathematics</a>, section 2.1: the characters used for cursive bios &ldquo;are intended for use only in mathematical or technical notation.&rdquo; Read November 2026.</li>
+          <li>This site&rsquo;s <a href="/social-preview/">social bio preview</a> for the observed Instagram 150-character field and the character counter. The field behaviour was observed in November 2026; Instagram does not publish the number in its Help Centre.</li>
+        </ol>
+      </section>
+</Page>

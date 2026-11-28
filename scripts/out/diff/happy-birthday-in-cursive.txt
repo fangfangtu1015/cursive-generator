@@ -1,0 +1,103 @@
+=== ONLY IN USER EDIT ===
+<p> You are making something for someone's birthday — a card, a cake topper, a shirt, an Instagram post — and you want the words to look special. Happy Birthday in a script font does that, but the two words are not the same width, and the font that looks great on a card can fall apart on a cake topper. This page sets the phrase in twelve fonts and helps you choose the one that fits the thing you are making.
+<h2> Two words, two different widths
+<p> A birthday card rarely puts Happy Birthday on one line. It sets Happy smaller and Birthday larger, or stacks them with a line between. The two words are different widths, and that difference is the whole layout decision. Birthday is longer than Happy in every font here — sometimes by a little, sometimes by a lot.
+<p> If you centre both words, Happy looks deliberately smaller. If you set them at the same size, Birthday decides how wide the design is and Happy floats inside it. Press Enter in the text box to try the two-line version with any font you are considering.
+<p> The widest font here is Permanent Marker. The narrowest is Cookie. The same phrase takes up nearly fifty percent more space in one than the other. That is why making the text bigger is not a solution — at a fixed card width, the wider font has to be set much smaller just to fit.
+<h2> Cards, cake toppers, and shirts need different fonts
+<p> A birthday phrase is read at very different sizes, and the right font changes with each one.
+<p> On a small card held in the hand, the phrase is usually 18 to 30 points. At that size, a font with very thin and very thick strokes loses its thin parts, so the simpler, more even fonts hold up better — Pacifico, Grand Hotel, Courgette. A two-line layout also needs more space between the lines than you might expect: Happy ends with a tail below the line and Birthday starts with a tall capital B, and those two shapes collide if the lines are too close.
+<p> A cake topper is the opposite. It is seen from across a room, so it can carry a thinner, fancier stroke. But it has to survive being cut from card, acrylic, or fondant. Cutting tools need vector outlines and bridges to hold the inside of letters in place. The SVG export gives the outlines; the cutting software has to add the bridges. The letters with closed shapes — a, p, B, d — are the ones to check first.
+<p> A shirt or banner is larger again, which lets a fancier font work, but the fabric texture can fill in a thin stroke that looked fine on screen. The rule is simple: choose the font at the size it will actually be seen, not at the preview size.
+<figcaption> Twelve fonts, one phrase. Pacifico wraps inside the preview at display size — the cards on the right show the same words at the smaller size where the two-line layout is usually judged.
+<h2> Happy Birthday in a caption or a bio
+<p> Instagram, TikTok, Discord and X do not let you pick a font for a caption or bio. The only way to style the text is to swap your letters for decorative characters that are still text. The studio has 18 styles, four of them script-styled. Each card shows whether the letters work on older phones or may turn into boxes.
+<p> The trade-off: a styled Happy Birthday will not match a search for the real words, and a screen reader will read it as symbols. Keep the plain phrase in the caption if the post should be findable or accessible, and use the styled version as the display line. The social bio preview shows the phrase inside a profile card and checks it against each limit before you paste.
+<h2> What to export and how big to make it
+<p> There are two export formats and they are not interchangeable. The PNG is a flat image with a transparent background, cropped to the text. It is right for a card, a social post, or a print shop that wants a picture. The SVG keeps the shapes as paths and stays sharp at any size. It is right for a cutting machine or a vector editor. If a printer asks for vector or high-resolution, the SVG answers the first and a high-resolution PNG answers the second.
+<p> Size the file from the finished object, not the other way round. A 6-inch cake topper is about 1,800 pixels wide at print resolution. The font that takes up more space has to be set smaller to fit that width; the font that takes up less space can be set larger. Change the font and the number changes with it — that is the whole point of measuring the phrase.
+<h2> Pick the font for the thing you are making
+<li> Warm and readable on a small card: Pacifico for a rounded, friendly look. Grand Hotel when the card is more grown-up. Courgette when the phrase has to stay readable at a small size.
+<li> Formal but still a celebration: Great Vibes for an engraved invitation feel. Satisfy for a looser, brushed rhythm.
+<li> Party-poster energy: Permanent Marker and Kaushan Script are the loud end. The marker font is also the widest in the set, so give it room.
+<li> A cake topper or a decal: stay with even strokes — Pacifico, Grand Hotel or Courgette — and export the SVG.
+<li> A caption or a text message: skip the font and use a copy-paste style , then check it in the social preview .
+<p> It depends on where the phrase will be seen. For a warm, readable card, Pacifico, Grand Hotel and Marck Script keep their strokes open at a small size. For an engraved or formal look, Great Vibes is the most legible of the fancier fonts. There is no universal answer: the same phrase takes up very different amounts of space in different fonts, and that decides whether it fits your card.
+<p> Use the copy-paste mode, copy the styled phrase, and paste it into the caption or bio. It is not a real font — the platform cannot change its size or colour. It is a set of decorative characters, and each card shows whether they work on older phones. Check the result in the social preview before posting, and keep the plain phrase in the caption if the post needs to be searchable.
+<p> Yes, with two adjustments. Export the SVG, not the PNG — a cutting machine needs vector outlines, not pixels. Then add bridges: letters with closed shapes like a, p, B, and d will drop out unless your cutting software joins them to the surrounding material. The simpler, even-stroke fonts survive a small cut better than the thin, fancy ones. Test the thinnest stroke at the real size before cutting the final sheet.
+<p> Because it has more letters. In the fonts here, Birthday is 12% to 50% wider than Happy at the same size. Stacking the phrase means the second line sets the width — either centre Happy above it, or set Happy smaller. The exception is Great Vibes, where the tall H and the tail on the y make Happy unusually wide, so the two lines are nearly equal.
+<p> Work back from the physical width. A 6-inch cake topper at print resolution is about 1,800 pixels wide. The font that takes up more space has to be set smaller to fit that width. Change the font and the size changes with it. The canvas crops to the text, so measure the file you get back rather than assuming the preview size is the final size.
+<p> Yes. Every font in the studio is under the SIL Open Font License or Apache 2.0, and both allow commercial use in a printed or cut product. What the licence does not give you is the right to resell the font file itself, or to claim the typeface as your own. If the phrase becomes part of a logo or brand mark, clear the trademark separately — a font licence never covers trademark rights.
+
+=== ONLY IN CURRENT SRC RENDER ===
+<p> “Happy Birthday” is two words doing two jobs: “Happy” is the greeting and “Birthday” is the occasion, and in almost every script the second line is wider than the first. This page sets the phrase in 12 faces chosen for cards, toppers and shirts, measures both lines so a two-line lockup can be planned, and gives you the copy-paste version for a caption that has no font menu.
+<h2> The phrase is two lines pretending to be one
+<p> A birthday card rarely sets “Happy Birthday” as a single line. It sets Happy small and Birthday large, or the reverse, or one word above the other with a rule between them. The two words are different widths, and the difference is not constant across typefaces: at the same font size, Birthday is between 12% and 50% wider than Happy in the six measured faces below.
+<p> That number is the whole layout decision. If you centre both lines, the first line looks deliberately smaller; if you justify them, the font size has to change between words; if you set them at one size, Birthday sets the width of the lockup and Happy floats inside it. Press Enter in the studio’s text box to try the two-line version with the font you are considering.
+<th> Face
+<th> “Happy”
+<th> “Birthday”
+<th> Birthday ÷ Happy
+<th> One line
+<th> Contrast
+<td> Pacifico
+<td> 2.78 em
+<td> 3.89 em
+<td> 1.40×
+<td> 6.94 em
+<td> low
+<td> Grand Hotel
+<td> 2.11 em
+<td> 2.69 em
+<td> 1.27×
+<td> 5.02 em
+<td> medium
+<td> Kaushan Script
+<td> 2.63 em
+<td> 3.62 em
+<td> 1.38×
+<td> 6.49 em
+<td> medium
+<td> Dancing Script
+<td> 2.22 em
+<td> 3.26 em
+<td> 1.46×
+<td> 5.74 em
+<td> low
+<td> Great Vibes
+<td> 2.81 em
+<td> 3.13 em
+<td> 1.12×
+<td> 6.11 em
+<td> medium
+<td> Permanent Marker
+<td> 2.72 em
+<td> 4.09 em
+<td> 1.50×
+<td> 7.18 em
+<td> low
+<p> Source: the WOFF2 files served by this site, measured with scripts/font-metrics.mjs from the advance widths in each font’s hmtx table and divided by unitsPerEm ; values recorded 2026-11-26. These are layout widths, not ink widths: the PNG export crops to the ink and is narrower than the number by the outer sidebearings. Use the ratios to plan a lockup, not to predict the exact pixel width of a download.
+<p> The widest phrase in the set is Permanent Marker at 7.18 em; the narrowest is Cookie at 4.84 em. A 1.48× range is normal for script faces because joins, entry strokes and swashes all add advance width. It is also why “make the text bigger” is not a layout strategy: at a fixed card width, the widest face has to be set 48% smaller than the narrowest just to fit.
+<h2> Card, cake topper, shirt: the surface changes the face
+<p> A birthday phrase is read at three very different sizes, and the right face changes with each one. On an A6 card held in the hand, the phrase is usually set between 18 and 30 pt; at that size a high-contrast script loses its hairlines, so the lower-contrast end — Pacifico, Grand Hotel, Courgette — holds up best. A two-line lockup also needs more leading than the preview suggests: Happy ends in a descender and Birthday begins with a capital B, and those two shapes are what collide when the lines are set tight.
+<p> A cake topper is the opposite problem. It is seen from across a room, so the phrase can carry a thinner stroke and a bigger flourish, but it has to survive being cut from card, acrylic or fondant. Cutting tools need vector outlines and bridges; the SVG export gives the outlines, and the cutting software has to add the bridges because none of these faces is a stencil font. The counters in a , p , B and d are the places to check first. A shirt or banner is larger again, which lets a high-contrast face work, but the fabric’s texture can close up a hairline that looked fine on screen.
+<p> The practical rule: choose the face at the final size, not at preview size. The studio’s size slider and the ink-cropped export are there to make that check possible before you cut anything.
+<figcaption> Twelve faces, one phrase. At 82 px, Pacifico wraps inside the preview — the cards on the right set the same words on one line at 22 px, which is the size the two-line layout is usually judged at.
+<h2> The caption version, where no font can reach
+<p> Instagram, TikTok, Discord and X do not let you apply a typeface to a caption or bio. The only text-side option is to substitute Unicode letters, which is the studio’s second mode. It gives you 18 styles, 4 of them script-styled; the compatibility badge on each card reports whether the letters are safe on older phones or sit in Plane 1 where a missing symbol font turns them into boxes.
+<p> Two costs come with the convenience. A styled “Happy Birthday” is no longer the string Happy Birthday to a search box, and a screen reader announces each decorative letter by its Unicode name. Keep the plain phrase in the caption if the post should be findable or accessible, and use the styled version as the display line. The social bio preview shows the phrase inside a profile card and counts it against each field before you paste.
+<h2> The file to send, and the size to ask for
+<p> There are two exports and they are not interchangeable. The PNG is a flattened image with a transparent background, cropped to the ink; it is right for a card, a social post or a print shop that asks for a picture. The SVG keeps the text and embeds the font outlines, so it stays sharp at any size and can be opened by a cutting machine or a vector editor. If a printer asks for “vector or 300 dpi”, the SVG answers the first half and a 3× or 4× PNG answers the second.
+<p> Size the file from the finished object, not the other way round. At 300 dpi, one inch is 300 px, so a 6-inch topper needs 1,800 px of final width. Divide that by the phrase width in em — 6.94 em for Pacifico — and the required font size is about 260 px before the export scale is applied. Change the face and the number changes with it; that is the measured width doing real work instead of describing itself.
+<h2> Which birthday face, in one line each
+<li> Warm and legible on a small card: Pacifico for a rounded, friendly look; Grand Hotel when the card is more grown-up; Courgette when the phrase has to stay readable at 14 pt.
+<li> Formal but still a celebration: Great Vibes for an engraved invitation feel, Satisfy for a looser brush rhythm.
+<li> Party-poster energy: Permanent Marker and Kaushan Script are the loud end; the marker face is also the widest phrase in the set, so give it room.
+<li> A topper or decal: stay with even strokes — Pacifico, Grand Hotel or Courgette — and export the SVG.
+<li> A caption or a text message: skip the font route and use a Unicode style , then check it in the social preview .
+<p> It depends on the size the phrase will be seen at. For a warm, readable card, Pacifico, Grand Hotel and Marck Script keep their strokes open at 18–24 pt. For an engraved or formal look, Great Vibes is the most legible of the high-contrast end. The measured table above shows why there is no universal answer: the same phrase runs from 4.84 em in Cookie to 7.18 em in Permanent Marker, a 1.48× difference that decides whether it fits the card.
+<p> Use the studio’s Unicode Copy-Paste mode, copy the styled phrase and paste it into the caption or bio. It is not a font and the platform cannot change its size or colour; it is a set of 18 decorative alphabets, and the compatibility badge on each card says whether its letters live in the safe Basic Multilingual Plane or in Plane 1. Check the result in the social preview before posting, and keep the plain phrase in the caption text if the post needs to be searchable.
+<p> Yes, with two adjustments. Export the SVG rather than the PNG, because a cutting machine needs vector outlines, not pixels. Then add bridges: none of these faces is a stencil font, so letters with closed counters — the a , p , B , d — will drop out unless your cutting software joins them to the surrounding material. The low-contrast faces (Pacifico, Grand Hotel, Courgette) survive a small cut better than the hairline scripts; test the thinnest stroke at the real size before cutting the final sheet.
+<p> Because it has more letters and a wider average advance. In the six measured faces, “Birthday” is 12% to 50% wider than “Happy” at the same size. Stacking the phrase therefore means the second line sets the width: either centre the first line above it, or set “Happy” smaller. The exception is Great Vibes, where the capital H and the swash on the y make “Happy” unusually wide, so the two lines are nearly equal.
+<p> Work back from the physical width. At 300 dpi, a 6-inch cake topper is 1,800 px wide. Divide that by the phrase width in em to get the font size: 260 px for Pacifico (6.94 em), before the export scale multiplies the pixels. If you export at 2×, halve the font size and the final image still has the 1,800 px. The canvas crops to the ink, so measure the file you get back rather than assuming the preview size.
+<p> The font licences allow it: every family in the studio is under the SIL Open Font License or Apache 2.0, and both permit commercial use in a printed or cut product. What the licence does not give you is the right to resell the font file itself, or to claim the typeface as your own. If the phrase becomes part of a logo or brand mark, clear the trademark separately; a font licence never covers trademark rights.

@@ -1,0 +1,514 @@
+---
+import Page from '../../components/Page.astro';
+import { FONT_BY_SLUG } from '../../data/site.mjs';
+
+const outputFaces = [
+  { face: FONT_BY_SLUG['cedarvillecursive'], sample: 'a running hand' },
+  { face: FONT_BY_SLUG['greatvibes'], sample: 'a formal hand' },
+  { face: FONT_BY_SLUG['mynerve'], sample: 'a printed hand' },
+  { face: FONT_BY_SLUG['caveat'], sample: 'a casual hand' },
+];
+
+const methods = [
+  {
+    name: 'Palmer',
+    anchor: '#palmer',
+    start: 'A writer who can already form letters',
+    join: 'Short, low joins; ornament removed',
+    paper: 'Four-line with slant guides',
+    best: 'Adults who want a fast, plain hand',
+  },
+  {
+    name: 'Zaner-Bloser',
+    anchor: '#zaner',
+    start: 'Vertical print, then a slanted cursive',
+    join: 'Letters change shape and slant at the transition',
+    paper: 'Four-line, often with a dotted midline',
+    best: 'Classroom use with a published sequence',
+  },
+  {
+    name: 'D’Nealian',
+    anchor: '#dnealian',
+    start: 'Slanted print with exit tails',
+    join: 'Most letters keep their skeleton; slant stays',
+    paper: 'Four-line or double-line',
+    best: 'Learners who struggle with the switch',
+  },
+  {
+    name: 'Handwriting Without Tears',
+    anchor: '#hwt',
+    start: 'Readiness, capitals, large movement',
+    join: 'Taught explicitly, later in the sequence',
+    paper: 'Double lines: size band and baseline',
+    best: 'Children who need motor support',
+  },
+];
+
+const faq = [
+  {
+    "q": "Which cursive method is best for adults?",
+    "a": "<p>There is no evidence that ranks them. The 2018 review of handwriting programs found improvements in legibility but &ldquo;no clear support&rdquo; for one program over another. For an adult who already prints fluently, Palmer and Zaner-Bloser are the most direct: both assume you can form letters and teach a joined hand on top. If the transition from print is the specific problem, D&rsquo;Nealian&rsquo;s one-shape logic is easier to carry over. Choose the one whose paper and daily routine you will actually keep for six weeks.</p>"
+  },
+  {
+    "q": "Is D&rsquo;Nealian easier than Zaner-Bloser?",
+    "a": "<p>It is easier at one specific step: the transition. D&rsquo;Nealian keeps a slanted print and a slanted cursive, and most letters keep their basic shape, so you are not relearning an alphabet. Zaner-Bloser separates an upright print from a slanted cursive, which is clearer at each stage but asks for a bigger change at the switch. The trade-off is that D&rsquo;Nealian print has exit tails, which add strokes to letters a beginner is still learning to recognise.</p>"
+  },
+  {
+    "q": "Does cursive practice improve reading?",
+    "a": "<p>Be careful with that claim. The research cited on this page measured handwriting legibility and speed, not reading. The defensible claim is narrower: fluent handwriting reduces the attention spent on forming letters, which leaves more for composing and spelling. That is a reason to practise, not a promise about intelligence.</p>"
+  },
+  {
+    "q": "What paper should I use for practice?",
+    "a": "<p>Use four-line ruling with the letter size matched to the model you are copying, and print at 100% rather than &ldquo;fit to page.&rdquo; Four lines mark the tall letters, the lowercase body, the baseline, and the loops below, so the joins have a fixed height to aim at. Double lines are calmer and work well for size and placement, but they do not mark loop depth. Avoid narrow college-ruled paper for joins: the letter size is usually too small for a beginner to keep the connector open.</p>"
+  },
+  {
+    "q": "How long does it take to see a change?",
+    "a": "<p>With fifteen minutes a day, five days a week, most adults see a visible change in two weeks and a stable hand in about six. The first change is usually consistency — joins leaving at the same height — rather than speed. Speed arrives last, after the joins stop being conscious decisions. Children take longer because they are also developing spelling and fine-motor control.</p>"
+  },
+  {
+    "q": "Can left-handers use these methods?",
+    "a": "<p>Yes. The mechanics change, not the alphabet. Angle the page so your forearm can travel along the line, keep the wrist straight rather than hooked, and choose a moderate slant rather than the steepest angle. Use a fast-drying gel or ballpoint to avoid smudging, and test the grip before blaming the method. None of the four systems requires a right hand.</p>"
+  }
+];
+---
+<Page
+  path="/blog/cursive-writing-practice/"
+  title="Cursive Writing Practice: Methods, Paper and a Schedule"
+  description="Palmer, Zaner-Bloser, D'Nealian and Handwriting Without Tears compared by starting point, join logic and paper, with a six-week schedule and an honest reading of the research."
+  eyebrow="Guide 05 · Practice"
+  h1="Cursive Writing Practice"
+  lede="A cursive method is not an alphabet. It is a package of decisions about when the pen may leave the page, how steep the slant is, what the paper asks the letters to do, and what gets practised first. Change the package halfway through and the hand never settles."
+  meta={['Guide 05', 'Published 25 Nov 2026', 'Updated 26 Nov 2026', '13 min read']}
+  crumbs={[{ name: 'Guides', href: '/blog/' }, { name: 'Cursive Writing Practice', href: '/blog/cursive-writing-practice/' }]}
+  faq={faq}
+  article={{ published: '2026-11-25', updated: '2026-11-26' }}
+  related={[
+    { href: '/cursive-worksheet/', title: 'Cursive Worksheet', text: 'Print a model, trace and blank row at the x-height you set.' },
+    { href: '/blog/how-to-write-in-cursive/', title: 'How to Write in Cursive', text: 'The stroke families and joins this schedule is built around.' },
+    { href: '/cursive-alphabet/', title: 'Cursive Alphabet', text: 'See where each letter in each face actually leaves a join.' },
+  ]}
+>
+  <Fragment slot="tool">
+    <div class="post-kit">
+      <div class="post-kit-copy">
+        <p>Put the method on paper</p>
+        <p class="post-kit-title">One model, one sheet, six weeks</p>
+        <p>The worksheet prints a model, a trace and a blank row at the x-height of a real face. The alphabet shows where the joins are. The comparator puts the same pair in every face, so the model can be judged before it is copied.</p>
+      </div>
+      <div class="post-kit-links">
+        <a class="post-kit-link" href="/cursive-worksheet/"><strong>Worksheet</strong><span>Four-line sheet, print at 100%</span></a>
+        <a class="post-kit-link" href="/cursive-alphabet/"><strong>Alphabet</strong><span>Join points, A&ndash;Z and a&ndash;z</span></a>
+        <a class="post-kit-link" href="/font-compare/"><strong>Compare</strong><span>One pair in 28 faces</span></a>
+      </div>
+    </div>
+  </Fragment>
+<nav class="toc" aria-label="In this guide">
+        <p class="toc-title">In this guide</p>
+        <ol>
+          <li><a href="#model">What a method actually is</a></li>
+          <li><a href="#palmer">Palmer: the business hand</a></li>
+          <li><a href="#zaner">Zaner-Bloser: print first, cursive second</a></li>
+          <li><a href="#dnealian">D&rsquo;Nealian: one shape, two speeds</a></li>
+          <li><a href="#hwt">Handwriting Without Tears: readiness first</a></li>
+          <li><a href="#paper">Choosing the right paper</a></li>
+          <li><a href="#schedule">A six-week schedule in fifteen minutes</a></li>
+          <li><a href="#research">What the research says</a></li>
+          <li><a href="#choose">Choosing a method for yourself</a></li>
+        </ol>
+      </nav>
+
+      <p class="post-dek">If you want to improve your cursive handwriting — or learn it from scratch — the method you pick matters less than the one you stick with. Fifteen minutes a day for six weeks will change your hand, if the paper, the slant, and the daily target all stay the same. This page compares the four methods you are most likely to encounter, and gives you a schedule that fits in a coffee break.</p>
+
+      <h2 id="model">What a method actually is</h2>
+      <p>
+        A handwriting method is a package of decisions: how the letters join, how steep the slant
+        is, what the paper looks like, and what you practise first. Palmer keeps the joins low and
+        the slant moderate. Zaner-Bloser teaches upright print first, then slanted cursive.
+        D&rsquo;Nealian keeps one slanted style throughout. Handwriting Without Tears starts with
+        large movements and capitals before small joined letters.
+      </p>
+      <p>
+        These are not just cosmetic differences. If you copy Palmer letters on paper ruled for a
+        different style, the joins collapse and the hand looks cramped. The method, the paper, and
+        the model have to agree. When they do not, you usually blame your own coordination — but
+        the real problem is the mismatch.
+      </p>
+      <div class="table-wrap">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Method</th>
+              <th>Starting point</th>
+              <th>What happens at the join</th>
+              <th>Paper it assumes</th>
+              <th>Best for</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong><a href="#palmer">Palmer</a></strong></td>
+              <td>A writer who can already form letters</td>
+              <td>Short, low joins; no ornament</td>
+              <td>Four-line with slant guides</td>
+              <td>Adults who want a fast, plain hand</td>
+            </tr>
+            <tr>
+              <td><strong><a href="#zaner">Zaner-Bloser</a></strong></td>
+              <td>Upright print, then slanted cursive</td>
+              <td>Letters change shape and slant at the transition</td>
+              <td>Four-line, often with a dotted midline</td>
+              <td>Classroom use with a published sequence</td>
+            </tr>
+            <tr>
+              <td><strong><a href="#dnealian">D&rsquo;Nealian</a></strong></td>
+              <td>Slanted print with exit tails</td>
+              <td>Most letters keep their shape; slant stays</td>
+              <td>Four-line or double-line</td>
+              <td>Learners who struggle with the switch</td>
+            </tr>
+            <tr>
+              <td><strong><a href="#hwt">Handwriting Without Tears</a></strong></td>
+              <td>Readiness, capitals, large movement</td>
+              <td>Taught explicitly, later in the sequence</td>
+              <td>Double lines: size band and baseline</td>
+              <td>Children who need motor support</td>
+            </tr>
+          </tbody>
+          <tfoot><tr><td colspan="5">The four systems are packages, not fonts. Mixing the paper of one with the letters of another is the usual reason a practice page feels wrong.</td></tr></tfoot>
+        </table>
+      </div>
+
+      <h2 id="palmer">Palmer: the business hand</h2>
+      <p>
+        Palmer&rsquo;s method, published between 1901 and 1915, was designed to make cursive a
+        workplace skill, not a drawing accomplishment. The full title describes &ldquo;rapid, plain,
+        unshaded, coarse-pen, muscular movement writing.&rdquo; The pen keeps moving, the
+        thick-and-thin shading of copperplate is gone, and the forearm does the travel while the
+        fingers mostly hold the pen.
+      </p>
+      <p>
+        The joins are short and low, because a low exit is the fastest route to the next letter and
+        the least likely to close up the gap inside a letter. The drills — ovals, push-pulls,
+        straight lines — exist to train the arm to move evenly before any word is attempted. The
+        method displaced Spencerian in American offices by the 1890s.
+      </p>
+      <p>
+        The cost is real. The drills are dull, the grip is specific, and the speed only comes if you
+        actually use the arm. Someone who writes with their fingers and copies only the letter
+        shapes gets a plain hand without the speed. But the central insight survives: handwriting is
+        a physical skill, and you train it by practising the movement, not by copying finished words.
+      </p>
+      <div class="note plain">
+        <p><strong>What to borrow:</strong> two minutes of ovals and push-pulls before the words. Not because the drills are sacred, but because they warm up the movement that the joins depend on. If the ovals wobble, the word will wobble more.</p>
+      </div>
+
+      <h2 id="zaner">Zaner-Bloser: print first, cursive second</h2>
+      <p>
+        Zaner-Bloser teaches in two stages: upright print first, then slanted cursive. The split has
+        an advantage. Print is easier to recognise and closer to the letters a child sees in books;
+        cursive can then be introduced as a distinct style with its own rhythm. The method dominated
+        American classrooms for decades.
+      </p>
+      <p>
+        The print is built from simple circles and straight lines; the cursive adds the loops and
+        joins. Because the two stages are separate, each can be taught and assessed on its own. A
+        teacher can say exactly what a good <em>a</em> looks like in print and what a good
+        <em>a</em> looks like in cursive, without pretending they are the same thing.
+      </p>
+      <p>
+        The cost is the transition. The slant changes, and many letters change shape at the same
+        time. A child who has just mastered upright print is asked to relearn the same alphabet at
+        an angle. For an adult who already prints upright, the same cost applies: starting
+        Zaner-Bloser cursive means adopting a new slant as a deliberate habit.
+      </p>
+
+      <h2 id="dnealian">D&rsquo;Nealian: one shape, two speeds</h2>
+      <p>
+        D&rsquo;Nealian, released in 1978, was designed to fix the transition problem. The print is
+        already slanted, and the letters already carry exit tails, so the cursive is an extension of
+        what the child knows rather than a second alphabet. Most letters keep their basic shape, and
+        the slant does not change at the switch.
+      </p>
+      <p>
+        That solves the transition at the cost of complicating the print. Exit tails are extra
+        strokes on letters that a beginner is still learning to recognise, and a slanted print is
+        less like the type in a reading book than an upright one. The trade-off is real: the method
+        makes the transition easier and the first stage harder.
+      </p>
+      <p>
+        For an adult, the useful part is the principle. If you use both print and cursive in the
+        same day, keep one slant and one letter shape between them. The moment the print is upright
+        and the cursive is steep, you are maintaining two habits and neither gets enough practice to
+        become automatic.
+      </p>
+
+      <h2 id="hwt">Handwriting Without Tears: readiness first</h2>
+      <p>
+        Handwriting Without Tears was built by an occupational therapist, and its design reflects
+        that origin. The program starts with readiness and motor development, not with an alphabet
+        chart. Capitals come first because their forms are simpler and because nearly half the
+        lowercase letters are similar in formation. Multisensory work — building letters with wood
+        pieces, tracing large forms, naming the strokes — comes before small pencil work.
+      </p>
+      <p>
+        The paper is the most transferable part. The program uses double lines: a middle line for
+        size and a base line for placement, with open space above and below. Compared with a
+        four-line grid, the page is quieter, and the writer judges size against a band rather than
+        against three separate lines. The cursive strand runs from roughly grade two to grade six,
+        so the joined hand arrives after print fluency, not alongside it.
+      </p>
+      <p>
+        An adult does not need the wood pieces or the child-centred sequence. But two ideas travel
+        well: use double lines when the problem is inconsistent letter size, and name the strokes
+        out loud when learning a new letter. Saying the stroke gives your hand a second channel of
+        feedback, which helps at the stage when the shape is still being assembled.
+      </p>
+
+      <h2 id="paper">Choosing the right paper</h2>
+      <p>
+        The paper you practise on is not just stationery — it is part of the method. Four-line
+        ruling fixes four heights: the tall letters, the lowercase body, the baseline, and the
+        loops below. Double-line ruling fixes a size band and a baseline, leaving the depth of loops
+        open. A single baseline fixes only alignment, which is enough for a fluent writer but almost
+        useless for a beginner: the letter size can drift from word to word without any line
+        objecting.
+      </p>
+      <div class="table-wrap">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Ruling</th>
+              <th>What it fixes</th>
+              <th>What it leaves open</th>
+              <th>Use it when</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Four-line</strong></td>
+              <td>Tall letters, lowercase body, baseline, loops below.</td>
+              <td>Nothing much; the page is busy.</td>
+              <td>Learning joins, or matching a font&rsquo;s proportions.</td>
+            </tr>
+            <tr>
+              <td><strong>Double-line</strong></td>
+              <td>Size band and baseline.</td>
+              <td>Loop depth, tall letter height.</td>
+              <td>Letter size is the main problem; a calmer page is needed.</td>
+            </tr>
+            <tr>
+              <td><strong>Dotted midline</strong></td>
+              <td>Baseline and a guide for the lowercase body.</td>
+              <td>Tall letter and loop limits.</td>
+              <td>A transition between four-line and plain paper.</td>
+            </tr>
+            <tr>
+              <td><strong>Single baseline</strong></td>
+              <td>Alignment only.</td>
+              <td>Letter size, slant, loop depth.</td>
+              <td>The hand is already consistent; everyday notes.</td>
+            </tr>
+          </tbody>
+          <tfoot><tr><td colspan="4">The <a href="/cursive-worksheet/">worksheet generator</a> on this site prints four-line ruling matched to the font you choose.</td></tr></tfoot>
+        </table>
+      </div>
+      <p>
+        Two practical rules matter more than the ruling style. First, match the letter size to the
+        model you are copying. Shrink the lines and the joins close up. Second, print at 100% and
+        check with a ruler. Printers love to scale a page to fit, which silently changes the letter
+        size and undoes your careful setup.
+      </p>
+      <p>
+        For slant, draw guide lines at the angle of your model — somewhere between 45 and 60 degrees
+        is the usual school range, and the exact angle matters less than keeping it constant. Rotate
+        the page so your forearm can travel along the writing line rather than around it. A smooth
+        sheet of 80–100&nbsp;gsm takes pencil and gel without feathering; a very rough sheet adds
+        feedback but wears out fine nibs.
+      </p>
+      <p>
+        One diagnostic word: <em>minimum</em>. It contains the two humps of <em>m</em> and
+        <em>n</em>, the narrow <em>i</em>, and the long join sequence that exposes an inconsistent
+        letter size. If <em>minimum</em> collapses into a row of bumps, the lines are too close or
+        the joins are being drawn rather than continued. Write it once at the start and once at the
+        end of each session; the difference is the session&rsquo;s real result.
+      </p>
+
+      <h2 id="schedule">A six-week schedule in fifteen minutes</h2>
+      <p>
+        The schedule assumes one model, one paper, and one daily slot. Fifteen minutes is enough
+        because the unit is a single target, not a page. Five days a week, with two days off, gives
+        the hand time to settle without turning practice into a test of endurance. The weekly test
+        is simple: a stranger should be able to read the words, and the joins should leave at the
+        height the model shows.
+      </p>
+      <div class="table-wrap">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Week</th>
+              <th>Target</th>
+              <th>Daily fifteen minutes</th>
+              <th>Friday test</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>One</strong></td>
+              <td>Baseline and exit height</td>
+              <td>3 min ovals and push-pulls; 7 min <em>a, c, d, g, o</em> with exits; 5 min <em>an, ad, ag</em>.</td>
+              <td>Every join leaves at the same height in two consecutive rows.</td>
+            </tr>
+            <tr>
+              <td><strong>Two</strong></td>
+              <td>Overcurves and spacing</td>
+              <td>3 min warm-up; 7 min <em>n, m, h, b, p</em>; 5 min <em>man, hand, minim</em>.</td>
+              <td>The humps are evenly spaced; <em>minimum</em> is readable.</td>
+            </tr>
+            <tr>
+              <td><strong>Three</strong></td>
+              <td>Downcurves and high exits</td>
+              <td>3 min warm-up; 7 min <em>i, u, w, l, t</em> and the <em>ou, ve, wi</em> pairs; 5 min short words.</td>
+              <td>The high joins descend without closing the first letter.</td>
+            </tr>
+            <tr>
+              <td><strong>Four</strong></td>
+              <td>Capitals and restarts</td>
+              <td>3 min warm-up; 7 min capitals with and without exits; 5 min names and sentence openings.</td>
+              <td>The lift after a capital is deliberate, and the capital still reads.</td>
+            </tr>
+            <tr>
+              <td><strong>Five</strong></td>
+              <td>Words and sentences</td>
+              <td>3 min warm-up; 7 min one failing pair inside real words; 5 min a two-line sentence.</td>
+              <td>A stranger reads the sentence without asking what it says.</td>
+            </tr>
+            <tr>
+              <td><strong>Six</strong></td>
+              <td>Speed and transfer</td>
+              <td>3 min warm-up; 7 min the same sentence at normal and fast speed; 5 min a note written for a real purpose.</td>
+              <td>Speed rises without the number of illegible words rising.</td>
+            </tr>
+          </tbody>
+          <tfoot><tr><td colspan="4">Stop while the hand is still fresh. Tired practice teaches tension, and tension is harder to unlearn than a wrong join.</td></tr></tfoot>
+        </table>
+      </div>
+      <p>
+        Photograph the Friday page so the change is visible rather than remembered. Count the words a
+        stranger can read without a prompt. Check the joins that leave at the wrong height, not the
+        letters that look pretty. Words per minute can wait until week five; timing a hand that has
+        not yet mastered the joins rewards speed at the expense of the thing you are practising.
+      </p>
+      <p>
+        The sequence inside each session is fixed: <strong>trace once, copy twice, write once from
+        memory</strong>. Tracing gives the path, copying tests whether the path survived without the
+        guide, and writing from memory exposes what was being copied rather than learned. If a pair
+        fails from memory, it goes back to tracing in the next session.
+      </p>
+
+      <h2 id="research">What the research says</h2>
+      <p>
+        The most relevant review is Engel, Lillie, Zurawski and Travers (2018), a systematic review
+        of handwriting programs published in the <em>American Journal of Occupational Therapy</em>.
+        It examined thirteen studies of named programs, including Handwriting Without Tears. The
+        result: a small-to-medium improvement in legibility, a mixed result for speed, and the
+        conclusion that &ldquo;no clear support was found for one handwriting program over
+        another.&rdquo;
+      </p>
+      <p>
+        That does not mean the method is irrelevant — it means the evidence does not rank the brands.
+        The general finding, that explicit instruction and practice improve legibility, is
+        compatible with any of the four systems on this page. What the research cannot support is a
+        claim that one of them is scientifically superior.
+      </p>
+      <p>
+        The practical consequence: consistency is the variable you control. A method you will
+        practise for six weeks beats a theoretically better one you abandon in ten days. That is why
+        the schedule above is built around one target per week, and why the paper is matched to the
+        model before the first session rather than after the tenth.
+      </p>
+
+      <h2 id="choose">Choosing a method for yourself</h2>
+      <ul>
+        <li><strong>You print fluently and want speed.</strong> Start with Palmer. The low joins and the movement drills are the shortest route to a plain, fast hand.</li>
+        <li><strong>You want a published school sequence with plenty of materials.</strong> Use Zaner-Bloser. The two-stage structure is clear, and the transition is explicit.</li>
+        <li><strong>The print-to-cursive switch is what defeated you before.</strong> Use D&rsquo;Nealian logic: one slant, one letter shape, exit tails on the print. The tails add strokes, but they remove a relearning step.</li>
+        <li><strong>Letter size and placement are the problem, or you are teaching a child.</strong> Borrow Handwriting Without Tears paper and its stroke vocabulary. Double lines make size visible without three competing rules.</li>
+        <li><strong>You want a display hand for a card, a logo, or a tattoo.</strong> That is a font decision, not a practice method. Choose from the <a href="/cursive-font-finder/">font finder</a>, then practise a schoolbook font for the joins; the display fonts are outputs, not models.</li>
+      </ul>
+      <p>
+        Pick one method, write the start date on the first sheet, and do not change the model for
+        six weeks. If the hand has not moved by then, change one variable — paper, letter size, or
+        practice time — rather than all three. The page is the curriculum, and the curriculum is
+        easier to fix than the hand.
+      </p>
+
+      <h2 id="outputs">A font is not a method</h2>
+      <p>
+        The four fonts below make the distinction visible. Cedarville Cursive is a schoolroom-style
+        font with full joins; Great Vibes is a formal display script that also joins; Mynerve and
+        Caveat are handwritten fonts with no joins at all. All four look like handwriting. Only the
+        joined fonts are plausible models for a joined hand, and even they cannot show the stroke
+        order or the pen lift. A font shows the finished shape; a method tells your hand what to do
+        next.
+      </p>
+      <div class="hall">
+        <div class="plate">
+          <p class="sample" style="font-family:'Cedarville Cursive'">a running hand</p>
+          <div class="meta">
+            <span class="fam">Cedarville Cursive</span>
+            <span class="sep">/</span>
+            <span>full joins</span>
+            <span class="sep">/</span>
+            <span>low contrast</span>
+          </div>
+        </div>
+        <div class="plate">
+          <p class="sample" style="font-family:'Great Vibes'">a formal hand</p>
+          <div class="meta">
+            <span class="fam">Great Vibes</span>
+            <span class="sep">/</span>
+            <span>full joins</span>
+            <span class="sep">/</span>
+            <span>medium contrast</span>
+          </div>
+        </div>
+        <div class="plate">
+          <p class="sample" style="font-family:'Mynerve'">a printed hand</p>
+          <div class="meta">
+            <span class="fam">Mynerve</span>
+            <span class="sep">/</span>
+            <span>no joins</span>
+            <span class="sep">/</span>
+            <span>low contrast</span>
+          </div>
+        </div>
+        <div class="plate">
+          <p class="sample" style="font-family:'Caveat'">a casual hand</p>
+          <div class="meta">
+            <span class="fam">Caveat</span>
+            <span class="sep">/</span>
+            <span>no joins</span>
+            <span class="sep">/</span>
+            <span>low contrast</span>
+          </div>
+        </div>
+      </div>
+      <p>
+        Use the <a href="/cursive-worksheet/">worksheet</a> to print the model you have chosen, and
+        the <a href="/cursive-alphabet/">alphabet</a> to check whether the letters in that font join
+        at all. If a font has no exit strokes, no amount of practice will make it a copybook; it is
+        a destination, not a route.
+      </p>
+
+      <section class="sources" aria-labelledby="sourcesTitle">
+        <h2 id="sourcesTitle">Sources</h2>
+        <ol>
+          <li>Engel, C., Lillie, K., Zurawski, S., &amp; Travers, B. G. (2018). Curriculum-Based Handwriting Programs: A Systematic Review With Effect Sizes. <em>American Journal of Occupational Therapy</em>, 72(3), 7203205010p1–7203205010p8. <a href="https://doi.org/10.5014/ajot.2018.027110" target="_blank" rel="noopener noreferrer">doi:10.5014/ajot.2018.027110</a>. Thirteen studies; no clear support was found for one program over another.</li>
+          <li>A. N. Palmer, <a href="https://www.gutenberg.org/ebooks/66476" target="_blank" rel="noopener noreferrer"><em>The Palmer Method of Business Writing</em></a>, Project Gutenberg eBook 66476. Editions 1901–1915.</li>
+          <li>The Henry Ford, <a href="https://www.thehenryford.org/explore/blog/handwriting-in-america" target="_blank" rel="noopener noreferrer">&ldquo;Handwriting in America&rdquo;</a>: Spencerian dominance from the 1860s and the Palmer method&rsquo;s displacement of it by the 1890s.</li>
+          <li>Typotheque, <a href="https://www.typotheque.com/articles/modern-handwriting-a-historical-survey-2" target="_blank" rel="noopener noreferrer">&ldquo;Modern handwriting: New Approaches in Great Britain&rdquo;</a>: Donald Thurber&rsquo;s 1978 D&rsquo;Nealian method. Read November 2026.</li>
+          <li>Study.com, <a href="https://study.com/learn/lesson/cursive-handwriting-types-styles-examples.html" target="_blank" rel="noopener noreferrer">&ldquo;Cursive Writing: Definition, Types &amp; Examples&rdquo;</a>: Zaner-Bloser print is upright while its cursive is slanted. Read November 2026.</li>
+          <li>Learning Without Tears, <a href="https://www.lwtears.com/solutions/writing/handwriting-without-tears" target="_blank" rel="noopener noreferrer">Handwriting Without Tears</a> for the double-line paper and the print and cursive grade bands. Read November 2026.</li>
+        </ol>
+      </section>
+</Page>

@@ -1,0 +1,308 @@
+---
+import Page from '../../components/Page.astro';
+import { FONT_BY_SLUG, widthOf } from '../../data/site.mjs';
+
+const faces = ['greatvibes', 'pinyonscript', 'italianno', 'petitformalscript', 'cedarvillecursive', 'kaushanscript', 'pacifico', 'mrssaintdelafield'].map((slug) => FONT_BY_SLUG[slug]);
+const rows = faces.map((f) => {
+  const em = widthOf(f, 'Stay Wild');
+  return {
+    f,
+    em,
+    x60: (60 / em) * f.m.xHeight,
+    x120: (120 / em) * f.m.xHeight,
+    cap60: (60 / em) * f.m.capHeight,
+  };
+});
+const byX = [...rows].sort((a, b) => b.x60 - a.x60);
+
+const verdict = {
+  greatvibes: 'Large work. The capitals hold, the connectors thin out first.',
+  pinyonscript: 'Display scale, or a redraw with heavier joins.',
+  italianno: 'Even stroke and a compact body; good for short words.',
+  petitformalscript: 'The largest lowercase body at a fixed width; tall capitals dominate.',
+  cedarvillecursive: 'Schoolbook evenness; the safest first tattoo of the eight.',
+  kaushanscript: 'High x-height and medium contrast; survives reduction well.',
+  pacifico: 'Heavy and low contrast, but the letters mostly stand apart.',
+  mrssaintdelafield: 'The smallest body at any width; a display face, not a small mark.',
+};
+
+const faq = [
+  {
+    "q": "What is the best cursive font for a tattoo?",
+    "a": "<p>There is no single best font — only a best fit for a width. At a fixed 60&nbsp;mm word, the lowercase body in this shortlist ranges from 4.2&nbsp;mm (Mrs Saint Delafield) to 6.9&nbsp;mm (Kaushan Script) — a 66% difference in the part that has to stay open. Choose the larger body for a small mark, and the fine script only when the design is large enough to carry it. The <a href=\"/cursive-tattoo-font-generator/\">tattoo studio</a> shows the thinnest stroke in millimetres at your chosen size.</p>"
+  },
+  {
+    "q": "How small can a cursive tattoo be?",
+    "a": "<p>There is no universal millimetre answer, because the limit is set by the artist&rsquo;s thinnest clean line, the placement, the skin, and the letter shapes. What you can control is the lowercase body: if the small letters are smaller than the line the needle can lay down, the gaps inside them will close. Set the design at the final physical width, print it, and ask the artist whether the smallest gap is achievable. A smaller word is not automatically a smaller tattoo — reducing the width also reduces the letter size.</p>"
+  },
+  {
+    "q": "Will a fine-line script blur over time?",
+    "a": "<p>All tattoos change as the skin ages and is exposed to sun; fine lines have less margin, so the change is visible sooner. The Mayo Clinic&rsquo;s tattoo guidance lists infection, allergic reaction, and other skin problems as risks of the process, and recommends choosing a licensed studio and following its aftercare. That is general health information, not a prediction about a particular design. The design decision is simpler: the thinner the connection, the more the finished letter depends on the artist and the healing, not on the font.</p>"
+  },
+  {
+    "q": "Should I send the artist a PNG or an SVG?",
+    "a": "<p>Send the SVG as the main file and a PNG only as a visual backup. The SVG keeps the lettering as editable outlines, so the artist can thicken a thin line, open a gap inside a letter, or adjust a connection without redrawing the word. Also send the font name and a link to its licence; all 28 fonts on this site are open-licensed, which permits the tattoo and allows the artist to modify the lettering.</p>"
+  },
+  {
+    "q": "Can I use a font I found online for a tattoo?",
+    "a": "<p>Check the licence before the appointment, not after. A desktop licence may allow you to install the font but not to send the file to a third party; an open licence usually allows both use and modification. If the licence is unclear, have the artist redraw the word from the printed reference instead of sending the file.</p>"
+  }
+];
+---
+<Page
+  path="/blog/best-cursive-fonts-for-tattoos/"
+  title="Best Cursive Fonts for Tattoos, and Where Fine Scripts Fail"
+  description="What happens to a hairline in ink, which of the 28 faces survives a fixed physical width, and how to hand a letterer an editable file."
+  eyebrow="Guide 03 · Lettering"
+  h1="Cursive Fonts for Tattoos"
+  lede="A tattoo preview is a proposal, not a print. The file can be perfect at 84 pixels and still fail at 60 millimetres, because the part that disappears first is not the capital or the flourish. It is the lowercase body and the connector between letters."
+  meta={['Guide 03', 'Published 25 Nov 2026', 'Updated 26 Nov 2026', '13 min read']}
+  crumbs={[{ name: 'Guides', href: '/blog/' }, { name: 'Fonts for Tattoos', href: '/blog/best-cursive-fonts-for-tattoos/' }]}
+  faq={faq}
+  article={{ published: '2026-11-25', updated: '2026-11-26' }}
+  related={[
+    { href: '/cursive-tattoo-font-generator/', title: 'Cursive Tattoo Font Generator', text: 'The ink gauge: thinnest stroke in millimetres at your chosen cap height.' },
+    { href: '/love-in-cursive/', title: 'Love in Cursive', text: 'Ring-to-wall scale data for the shortest word in the library.' },
+    { href: '/font-compare/', title: 'Font Compare', text: 'Widen the shortlist by setting the same phrase in all 28 faces.' },
+  ]}
+>
+  <Fragment slot="tool">
+    <div class="post-kit">
+      <div class="post-kit-copy">
+        <p>Before you book</p>
+        <p class="post-kit-title">Measure the line, not the look</p>
+        <p>The tattoo studio reports the thinnest horizontal stroke in millimetres at 15, 20, 30 or 40&nbsp;mm cap height, using the font files rather than a screenshot.</p>
+      </div>
+      <div class="post-kit-links">
+        <a class="post-kit-link" href="/cursive-tattoo-font-generator/"><strong>Tattoo Studio</strong><span>Ink gauge and SVG export</span></a>
+        <a class="post-kit-link" href="/font-compare/"><strong>Compare</strong><span>Same phrase, 28 faces</span></a>
+        <a class="post-kit-link" href="/cursive-alphabet/"><strong>Alphabet</strong><span>Single letters for initials</span></a>
+      </div>
+    </div>
+  </Fragment>
+<nav class="toc" aria-label="In this guide">
+        <p class="toc-title">In this guide</p>
+        <ol>
+          <li><a href="#not-print">Why a tattoo is not a print</a></li>
+          <li><a href="#width">Which fonts hold up at small sizes</a></li>
+          <li><a href="#faces">Picking a font by style</a></li>
+          <li><a href="#scale">How small is too small</a></li>
+          <li><a href="#handoff">What to send your artist</a></li>
+          <li><a href="#placement">Placement and healing</a></li>
+          <li><a href="#test">Test before you commit</a></li>
+        </ol>
+      </nav>
+
+      <p class="post-dek">A font that looks beautiful on your screen can still fail on your skin. The question is not which cursive font looks best in a preview, but which one will still be readable after the ink settles and the years pass.</p>
+
+      <h2 id="not-print">Why a tattoo is not a print</h2>
+      <p>
+        A tattoo is ink in skin, not ink on paper. Skin moves, stretches, heals, and changes over
+        time. The needle can only lay down a line so thin. The finished edge is softer than anything
+        you see on a screen. None of this means a fine cursive script is impossible — but it does
+        mean the preview flatters it. On screen, every thin line is crisp. On skin, those same lines
+        can blur together.
+      </p>
+      <p>
+        The part that fails first is the lowercase body — the <em>a, e, o, n, m</em> that make up
+        most of the word. The capitals survive because they have the most ink. The tall loops
+        survive because they are long. But the small letters close up, and the connections between
+        letters disappear. A design that looks elegant in preview can read as a row of bumps on
+        skin. The fix is a heavier font or a larger design — not a different preview setting.
+      </p>
+
+      <h2 id="width">Which fonts hold up at small sizes</h2>
+      <p>
+        Tattoo briefs usually specify a width: &ldquo;about six centimetres across the wrist,&rdquo;
+        &ldquo;the length of the collarbone.&rdquo; That is the right way to think, because the skin
+        has a fixed amount of room. But the same width produces a different letter size in every
+        font. A narrow script fits more letters into 60&nbsp;mm, so each letter is smaller. A wide
+        script is set larger, but its lowercase may still be small relative to its capitals.
+      </p>
+      <p>
+        The table below sets the phrase <strong>Stay Wild</strong> to a fixed 60&nbsp;mm and
+        120&nbsp;mm width in eight fonts. The numbers show the actual height of the lowercase
+        letters in millimetres at those widths. This is the number to compare — not the point size,
+        and not how it looks on a screen.
+      </p>
+      <div class="table-wrap">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Face</th>
+              <th class="num">Lowercase @60&nbsp;mm</th>
+              <th class="num">Lowercase @120&nbsp;mm</th>
+              <th>Style</th>
+              <th>Verdict</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span style="font-family:'Great Vibes';font-size:20px">Great Vibes</span></td>
+              <td class="num">5.2 mm</td>
+              <td class="num">10.3 mm</td>
+              <td>Medium weight, fully connected</td>
+              <td>Large work. Capitals hold; connections thin out first.</td>
+            </tr>
+            <tr>
+              <td><span style="font-family:'Pinyon Script';font-size:20px">Pinyon Script</span></td>
+              <td class="num">5.6 mm</td>
+              <td class="num">11.3 mm</td>
+              <td>Fine strokes, fully connected</td>
+              <td>Large scale only, or ask the artist to thicken the joins.</td>
+            </tr>
+            <tr>
+              <td><span style="font-family:'Italianno';font-size:20px">Italianno</span></td>
+              <td class="num">5.2 mm</td>
+              <td class="num">10.4 mm</td>
+              <td>Even stroke, fully connected</td>
+              <td>Good for short words at small sizes.</td>
+            </tr>
+            <tr>
+              <td><span style="font-family:'Petit Formal Script';font-size:20px">Petit Formal Script</span></td>
+              <td class="num">6.6 mm</td>
+              <td class="num">13.2 mm</td>
+              <td>Medium weight, fully connected</td>
+              <td>Largest lowercase body at a fixed width; tall capitals dominate.</td>
+            </tr>
+            <tr>
+              <td><span style="font-family:'Cedarville Cursive';font-size:20px">Cedarville Cursive</span></td>
+              <td class="num">5.5 mm</td>
+              <td class="num">11.0 mm</td>
+              <td>Even stroke, fully connected</td>
+              <td>Schoolbook evenness; the safest first tattoo of the eight.</td>
+            </tr>
+            <tr>
+              <td><span style="font-family:'Kaushan Script';font-size:20px">Kaushan Script</span></td>
+              <td class="num">6.9 mm</td>
+              <td class="num">13.9 mm</td>
+              <td>Medium weight, fully connected</td>
+              <td>Largest lowercase body; survives reduction well.</td>
+            </tr>
+            <tr>
+              <td><span style="font-family:'Pacifico';font-size:20px">Pacifico</span></td>
+              <td class="num">6.1 mm</td>
+              <td class="num">12.3 mm</td>
+              <td>Heavy, partially connected</td>
+              <td>Heavy and readable, but letters mostly stand apart.</td>
+            </tr>
+            <tr>
+              <td><span style="font-family:'Mrs Saint Delafield';font-size:20px">Mrs Saint Delafield</span></td>
+              <td class="num">4.2 mm</td>
+              <td class="num">8.4 mm</td>
+              <td>Fine strokes, fully connected</td>
+              <td>Smallest body at any width; for large display, not small marks.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        At 60&nbsp;mm, Kaushan Script gives the lowercase letters 6.9&nbsp;mm of height; Mrs Saint
+        Delafield gives 4.2&nbsp;mm. That is a 66% difference in the part that decides whether the
+        letters stay readable, before a needle touches the skin. The wider font is not
+        &ldquo;bigger&rdquo; — it is distributing the same 60&nbsp;mm differently.
+      </p>
+
+      <figure>
+        <div class="shot post-figure">
+          <img src="/images/tattoo-studio.png" alt="The tattoo font studio with a word set in Pacifico on an ink background, with size and colour controls and a gallery of script fonts on the right" width="1090" height="820" loading="lazy">
+        </div>
+        <figcaption>The studio opens on Pacifico because it is heavy and readable. A word that looks this solid at screen size can still lose its lowercase body when it is scaled to a physical width on skin.</figcaption>
+      </figure>
+
+      <h2 id="faces">Picking a font by style</h2>
+      <p>
+        <strong>Even-weight fonts</strong> are the safest starting point. Cedarville Cursive and
+        Kaushan Script keep a steady stroke width throughout — no part of the letter is much thinner
+        than the rest. Pacifico is heavier still, but its letters mostly stand apart rather than
+        connecting, which means fewer connections to lose. For a short word or a name, that can be
+        an advantage.
+      </p>
+      <p>
+        <strong>Formal scripts</strong> — Great Vibes, Italianno, Petit Formal Script — trade
+        readability for elegance. Italianno is the friendliest of the three at small sizes because
+        its stroke is even, not hairline-thin. Petit Formal keeps the largest lowercase body of the
+        three, but its capitals are tall, so the word takes up more vertical skin than the width
+        suggests. Great Vibes sits in the middle.
+      </p>
+      <p>
+        <strong>High-contrast scripts</strong> — Pinyon Script and Mrs Saint Delafield — are
+        beautiful at poster size and risky at wrist size. Mrs Saint Delafield has the smallest
+        lowercase body in the library, which is why it gives only 4.2&nbsp;mm at 60&nbsp;mm. That is
+        not a flaw in the font; it is a decision about what the font is for. If you need that
+        slenderness, make the word larger or ask the artist to thicken the connections.
+      </p>
+
+      <h2 id="scale">How small is too small</h2>
+      <p>
+        Sixty millimetres is a common width for a forearm phrase, a collarbone word, or a calf line.
+        At that width, the letter size in this shortlist ranges from about 11&nbsp;mm to 20&nbsp;mm
+        depending on the font, and the lowercase body from 4.2&nbsp;mm to 6.9&nbsp;mm. That is the
+        entire usable range for a small line, and it explains why two designs that look equally fine
+        on screen can behave completely differently in ink.
+      </p>
+      <p>
+        Doubling the width to 120&nbsp;mm doubles the letter size, but it also doubles the design.
+        A back piece has room for a fine script; a finger does not. The relevant comparison is
+        always the same: the smallest gap inside the letters versus the thinnest line the needle can
+        lay down. If the gap inside the <em>e</em> is narrower than the needle&rsquo;s line, no
+        amount of aftercare will keep it open. A tattooer who says the design is too small is making
+        a measurement, not a style judgement.
+      </p>
+
+      <h2 id="handoff">What to send your artist</h2>
+      <p>
+        The most useful file is not a screenshot. It is an SVG with the lettering as outlines, a
+        stated physical width, the font name, and the licence. The artist can then thicken a thin
+        line, open a gap inside a letter, or adjust a connection without redrawing the word from
+        scratch. If the studio asks for a PNG, send it as a visual reference and keep the SVG in the
+        same message.
+      </p>
+      <ul>
+        <li><strong>Export the SVG</strong> from the <a href="/cursive-tattoo-font-generator/">tattoo studio</a> with the background set to Clear. The SVG keeps the outlines editable.</li>
+        <li><strong>State the width in millimetres</strong>, not the point size. &ldquo;Sixty millimetres across&rdquo; is a brief the artist can place; &ldquo;84&nbsp;px&rdquo; is a screen measurement.</li>
+        <li><strong>Name the font and the licence.</strong> All 28 fonts on this site are open-licensed, which means the artist can use and modify the lettering. You cannot resell the font file itself.</li>
+        <li><strong>Print it at 100%</strong> and bring the paper. A paper cut-out is still the fastest way to see whether the placement works on the body.</li>
+        <li><strong>Ask for a stencil test</strong> before the needle. A stencil is line art at the artist&rsquo;s line weight, usually mirrored for transfer; it is not a printout of the preview.</li>
+      </ul>
+
+      <h2 id="placement">Placement and healing</h2>
+      <p>
+        Placement changes the brief more than most people expect. Skin on the inner wrist, the ribs,
+        and the fingers is thin and moves; a word that reads crisply on the forearm can distort on
+        the ribcage. Curved surfaces compress the ends of a long line, so a phrase that fills a flat
+        60&nbsp;mm may wrap differently on an arm. Joints flex, which is why lettering across the
+        inside of an elbow is usually shorter and more open than lettering on a flat plane.
+      </p>
+      <p>
+        Healing is the other variable. The Mayo Clinic&rsquo;s guidance on tattoos describes the
+        process as breaking the skin and lists infection, allergic reaction, and other skin problems
+        among the risks; it recommends a licensed studio and proper aftercare. That is general health
+        information, not a guarantee about a particular design. For the lettering, the practical
+        version is: a fine line has less margin for error at every stage, from the stencil to the
+        heal. If you want the word to still read in ten years, leave more ink, not less.
+      </p>
+
+      <h2 id="test">Test before you commit</h2>
+      <ol>
+        <li><strong>Print at final width.</strong> Export the SVG, set the physical width in your design tool, print at 100% and cut around the ink. Do not judge the design on a phone.</li>
+        <li><strong>Tape it on.</strong> Put it where the tattoo will go, stand in front of a mirror, and look from a metre away. If the word is unreadable at that distance, it will be unreadable on a moving body.</li>
+        <li><strong>Photograph it.</strong> A photo flattens the skin and shows the silhouette. Look for the gaps inside letters that disappear first; those are the letters to open up.</li>
+        <li><strong>Live with it for a week.</strong> Leave the paper on a noticeboard or your phone lock screen. A phrase that felt meaningful on Monday can feel crowded by Friday.</li>
+        <li><strong>Try a heavier font before changing the words.</strong> Most &ldquo;too small&rdquo; problems are weight problems. If the phrase still fails in a heavier font, shorten it rather than shrinking it further.</li>
+      </ol>
+      <p>
+        The shortlist is not a ranking. It is a set of eight behaviours: four that carry a small mark
+        and four that need room. The <a href="/cursive-tattoo-font-generator/">tattoo studio</a>
+        shows the thinnest stroke at your chosen size, and the <a href="/font-compare/">comparator</a>
+        shows the phrase in every font if none of the eight fits the brief.
+      </p>
+
+      <section class="sources" aria-labelledby="sourcesTitle">
+        <h2 id="sourcesTitle">Sources</h2>
+        <ol>
+          <li>Mayo Clinic, <a href="https://www.mayoclinic.org/healthy-lifestyle/adult-health/in-depth/tattoos-piercings/art-20045067" target="_blank" rel="noopener noreferrer">&ldquo;Tattoos: Understand risks and precautions&rdquo;</a>, updated 4 June 2026. General health information, not medical advice.</li>
+          <li>SIL Open Font License 1.1, <a href="https://openfontlicense.org/open-font-license-official-text/" target="_blank" rel="noopener noreferrer">official text</a>: permission to use, study, modify, and redistribute; the font may not be sold by itself.</li>
+        </ol>
+      </section>
+</Page>

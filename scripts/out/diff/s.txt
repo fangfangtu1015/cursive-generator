@@ -1,0 +1,353 @@
+Cursive Alphabet: A–Z in 28 Fonts, With Join Points
+Skip to content
+C
+Cursive
+Generator
+Generator
+Styles
+Alphabet
+FAQ
+Open the generator
+Generator
+Styles
+Alphabet
+FAQ
+Open the generator
+Cursive Generator
+Cursive Alphabet
+The reference view
+Cursive Alphabet
+Twenty-six capitals, twenty-six lowercase letters and ten figures, drawn by each of the 28 families in the collection. The lowercase grid marks where the ink can hand off to the next letter — measured from the files, not guessed from the style.
+28 typefaces
+A–Z · a–z · 0–9
+Entry and exit strokes marked
+Switch with one click
+Typeface
+Great Vibes
+Alex Brush
+Allura
+Mr Dafoe
+Sacramento
+Pinyon Script
+Yellowtail
+Dancing Script
+Satisfy
+Parisienne
+Courgette
+Marck Script
+Cedarville Cursive
+Mynerve
+Tangerine
+Italianno
+Mrs Saint Delafield
+Lovers Quarrel
+Petit Formal Script
+Herr Von Muellerhoff
+Grand Hotel
+Pacifico
+Caveat
+Permanent Marker
+Rock Salt
+Kaushan Script
+Indie Flower
+Cookie
+Use this font in the studio
+Entry stroke
+Exit stroke
+A dot marks ink that starts before, or reaches past, the glyph s own advance   the places the next letter can attach.
+Capitals
+A–Z
+A
+B
+C
+D
+E
+F
+G
+H
+I
+J
+K
+L
+M
+N
+O
+P
+Q
+R
+S
+T
+U
+V
+W
+X
+Y
+Z
+Lowercase
+a–z
+a
+b
+c
+d
+e
+f
+g
+h
+i
+j
+k
+l
+m
+n
+o
+p
+q
+r
+s
+t
+u
+v
+w
+x
+y
+z
+Figures
+0–9
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+Glyphs a given script does not include fall back to the browser default, which is why digits and punctuation can look unrelated in some of these hands.
+What the panel is showing
+Pick a typeface from the menu, or step through the collection with the arrows. The three grids swap together, so the capital
+A
+, the lowercase
+a
+and the figure
+0
+always belong to the same file. Nothing reloads and nothing is uploaded; the letters are ordinary HTML text set in
+the family, which is why the page is readable by a screen reader and searchable by the browser.
+The dots on the lowercase grid are the part worth pausing on. A gold dot on the left edge means the glyph s ink begins at or before its own origin
+— an entry stroke, the place a previous letter can arrive. A red dot on the right edge means the ink reaches the right side of the glyph s
+advance, which is where a next letter can attach. Both dots means the letter can receive and pass on a connection. No dots means it is drawn as a
+standalone shape, even inside a joined word.
+How the dots are measured:
+each TrueType glyph has an ink box and an advance width. A negative or zero right sidebearing means ink
+crosses or touches the edge of that advance; a left sidebearing at or below zero means ink starts before the origin. The threshold used here is
+0.02 em rather than a hard zero, so a stroke that stops a hair short still counts as reaching. The counts in the tables below use the same rule.
+A font is not a handwriting system
+A real cursive hand changes a letter depending on where it sits: a lowercase
+s
+at the start of a word is drawn differently from one in the
+middle, and a final
+e
+can finish with a flourish that a medial one never has. Those positional forms are what penmanship models teach. A
+font file is simpler. In the panel, each lowercase letter is one master shape, and the joins come from sidebearings that let neighbouring shapes
+overlap.
+That difference has a practical consequence. The alphabet can show you the
+vocabulary
+of shapes a family offers, but not every combination
+those shapes will make. A capital with a long swash may be beautiful on its own and collide with the first lowercase letter in a name; the
+comparator
+exists to catch exactly that, and the alphabet is where you look up the individual shape before testing the
+pair.
+It also explains why the figures sit apart from the rest. Digits are not designed to join, in these fonts or in almost any other; they are included
+because a price, a date or a score has to be set in the same voice as the letters. In the panel they appear in the same family, unconnected, and that
+is the honest picture.
+Where the joins actually are
+Counted across the whole collection, 16 families give all 26 lowercase letters an exit stroke, while the sparsest —
+Mynerve — gives just 2. The four working groups behave differently, which is the quickest way to predict what
+you will see in the grid:
+Group
+Families
+Avg. exits / 26
+Avg. entries / 26
+Avg. x-height / cap
+Avg. line box
+Signature Styles
+6
+26.0
+18.7
+45.3%
+1.36 em
+Classic Handwriting
+8
+21.4
+18.8
+55.1%
+1.38 em
+Calligraphy Fonts
+5
+23.8
+19.4
+49.9%
+1.17 em
+Modern   Bold
+9
+22.7
+16.7
+58.8%
+1.52 em
+Averages hide outliers: the Signature group s 26.0 exits is six families at the maximum, while the Modern group mixes fully joined brush scripts with unjoined marker hands.
+The same count run letter by letter finds the joins that fail most often. These are the five hardest letters to leave the pen:
+Letter
+Fonts with an exit
+Fonts with an entry
+What goes wrong
+p
+21 / 28
+24 / 28
+The bowl closes and the stem drops straight down; the exit has to restart at the baseline.
+o
+22 / 28
+18 / 28
+The round letter finishes under its own stroke, so the join jumps rather than flows.
+h
+23 / 28
+19 / 28
+The ascender loop returns to the stem and the pen lifts instead of carrying on.
+w
+23 / 28
+16 / 28
+The pointed letter ends under itself, so the next letter starts with a gap.
+b
+24 / 28
+17 / 28
+The ascender loop returns to the stem and the pen lifts instead of carrying on.
+The lowest entry counts belong to
+l
+,
+i
+and
+v
+(12, 14 and 14 of 28): their first stroke is the stem itself, so there is nothing arriving from the left to mark.
+Reading the two columns together is the useful part. A letter with a high exit count and a low entry count passes connections on but rarely receives
+them, which is why a pair can look uneven even in a fully joined font. The pair joins only when the first letter has an exit
+and
+the second
+has an entry.
+Capitals, figures and the fallback problem
+The uppercase grid is a different kind of reference. Most capitals in the collection are built to stand alone: they carry their own entry flourish,
+often a swash, and they do not depend on the previous letter. When a capital does reach into the next letter s space, it usually does so with
+ornament rather than a join — which is why the deepest overhang in the whole set belongs to a lowercase
+t
+in Mrs Saint Delafield, at
+0.48 em, and not to a capital.
+The figures are the safest part of the page. Every family here covers
+0
+–
+9
+in its latin subset, so a date or a price will
+render in the chosen hand rather than falling back. The same cannot be said for accented letters: 6 of the 28 families
+ship a latin subset only, so characters outside it —
+č
+,
+ł
+,
+đ
+, the Turkish dotless
+ı
+— are
+drawn by whatever font the browser falls back to. The letter will appear; it just will not be in the same hand.
+If a glyph looks wrong, it is probably missing.
+A substituted letter is not a bug in the page: it is the browser doing the only thing
+it can. Check the family s character coverage before you commit a name with accents, and preview the exact word rather than the alphabet.
+From a letter to a finished piece
+The button in the panel carries the current typeface into the studio, so a shape you like is one step from a file. From there the path depends on the
+job: a whole word or sentence belongs in
+the font generator
+, a single initial or monogram in
+the letters generator
+, and a line to practise in
+the worksheet
+. The
+alphabet itself is the quiet page in between — the one you come back to when a letter does not look the way you expected.
+Questions people ask
+Is there one cursive alphabet?
+Not in the sense the question implies.  Cursive  describes writing in which the letters of a word are joined, and the particular shapes come from a model — Palmer, Zaner-Bloser, D Nealian, the Copperplate tradition, or a modern designer s hand. Each of the 28 families in the panel is one such model, so there are 28 different lowercase
+f
+shapes on this page, not one with variations. For the historical models behind them, see
+the practice guide
+.
+Why are the join dots only on the lowercase letters?
+Because that is where joins are designed. A capital in these scripts is usually drawn as a standalone shape with its own entry flourish, and a figure is never expected to connect to anything. Marking capital or digit ink as a  join point  would imply a connection the typeface does not make. The dots on the lowercase grid show the two places a connection can exist: ink beginning before the glyph s origin (entry) and ink reaching the right edge of its advance (exit).
+Why does an accented letter look like it came from another font?
+That is the fallback stack doing its job. 6 of the 28 families ship only a latin subset, so characters such as č, ł or đ are not in the file at all; the browser draws them with the next font in the stack, which is why a single letter can arrive in a different hand. The panel s note at the bottom says the same thing, and
+the generator
+flags the specific characters a family is missing before you export.
+Can I copy the letters from this page into a bio?
+No — and that is a feature, not a limitation. The panel draws the letters with real font files, so the text underneath is still ordinary
+a
+,
+b
+,
+c
+. Copying it would paste ordinary letters. If you need the look inside a plain-text field, that is the other pipeline:
+the copy-paste page
+substitutes Unicode characters that look similar, with a compatibility tag on each style. If you need an image, export from the studio.
+How do I practise this alphabet on paper?
+Use the
+printable worksheet
+, which sets the same families on four-line guides at A4 or Letter size. The order that works is not A to Z: start with the letters built from the same stroke family —
+i
+,
+u
+,
+w
+, then
+e
+,
+l
+,
+b
+— because the joins repeat. The alphabet grid is a reference for recognising a shape, not a practice sequence.
+Keep Reading
+F
+Font Generator
+Take any family from the alphabet into a full sentence, then export it.
+L
+Letters Generator
+One letter or a monogram, rendered large and exported as PNG or SVG.
+C
+Cursive Worksheet
+The same alphabet on four-line guides you can print and trace.
+Cursive
+C
+Cursive
+Generator
+28 real cursive fonts and 18 Unicode copy-paste styles, generated in your browser.
+Nothing you type is uploaded
+Generators
+Cursive Generator
+Font Generator
+Copy   Paste
+Letters
+Personal
+Names
+Signatures
+Tattoos
+Alphabet
+Practice
+Worksheet
+Font Compare
+Signature Pad
+Social Preview
+Font Finder
+Learn
+How to Write in Cursive
+Cursive vs Calligraphy
+Fonts for Tattoos
+Fonts for Instagram
+All articles
+© 2026 Cursive Generator · open-licence fonts · set in Fraunces, Outfit and 28 typefaces.
+About
+Contact
+Privacy
+Terms
+All tools

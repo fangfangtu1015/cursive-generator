@@ -1,0 +1,212 @@
+---
+import Page from '../../components/Page.astro';
+import { FONT_BY_SLUG } from '../../data/site.mjs';
+
+const practiceFaces = ['cedarvillecursive', 'dancingscript', 'marckscript', 'petitformalscript'].map((slug) => FONT_BY_SLUG[slug]);
+const showFaces = ['greatvibes', 'pinyonscript'].map((slug) => FONT_BY_SLUG[slug]);
+
+const faq = [
+  {
+    q: 'Can an adult teach themselves cursive from scratch?',
+    a: `<p>Yes. The limiting factor is not age but whether the joins are practised as joins rather than as isolated letters. A workable routine is fifteen minutes a day, five days a week, for four to six weeks: two minutes of warm-up strokes, eight minutes on one letter family and its connections, five minutes writing real words. Adults usually see the first change in two weeks and a stable hand in six. Children take longer because they are also learning spelling and fine-motor control.</p>`,
+  },
+  {
+    q: 'Which letters are hardest to join?',
+    a: `<p>The high exits: <em>o, v, w</em> and <em>b</em>. Each leaves the letter above the baseline, so the next letter has to descend into it without closing the counter. <em>r</em> is awkward because its shoulder occupies the space where the join wants to travel, and <em>s</em> reverses direction at the bottom. Drill those five in pairs — <em>ou, ve, wi, be, re</em> — rather than in the alphabet, where the problem never appears.</p>`,
+  },
+  {
+    q: 'Should print come before cursive?',
+    a: `<p>For children, print usually comes first because it separates letter recognition from joining. For adults, the order matters less than the model: if the printed forms are already automatic, start directly with joined letters. The one thing not to do is learn print and cursive as two unrelated alphabets. Pick a model where the printed letter and the cursive letter share a skeleton, which is the design idea behind D&rsquo;Nealian.</p>`,
+  },
+  {
+    q: 'Is cursive actually faster than printing?',
+    a: `<p>Only once the joins are automatic. A joined word removes pen lifts, but a beginner who has to think about each connection writes more slowly than a fluent printer. The speed advantage appears when the motor pattern is chunked, which is why timed drills should come last, not first. Legibility usually falls before speed rises, so measure both: words per minute and the number of words a stranger can read without asking.</p>`,
+  },
+  {
+    q: 'Can I learn from a font instead of a copybook?',
+    a: `<p>A font shows finished outlines, not stroke order, direction or pen lifts. It is useful for judging shape and spacing, which is why the <a href="/cursive-worksheet/">worksheet maker</a> can print a model and tracing rows from a real font. It cannot tell you that the <em>o</em> exits high or that the pen lifts after a capital. Pair the sheet with an instruction source — the Palmer Method text is free on Project Gutenberg — and use a schoolbook face rather than a display script.</p>`,
+  },
+];
+---
+<Page
+  path="/blog/how-to-write-in-cursive/"
+  title="How to Write in Cursive: Formation, Joins and Rhythm"
+  description="A working guide to cursive mechanics: the four stroke families, how exit and entry strokes make a join, which capitals lift the pen, and a four-week practice routine."
+  eyebrow="Guide 01 · Handwriting"
+  h1="How to Write in Cursive"
+  lede="Most cursive practice fails at the join. The letters are learned one by one, then placed next to each other as if the connection were a decoration added afterwards. It is not: the join is the part that makes the writing cursive, and it has to be practised as deliberately as the letters."
+  meta={['Guide 01', 'Published 25 Nov 2026', 'Updated 26 Nov 2026', '14 min read']}
+  crumbs={[{ name: 'Guides', href: '/blog/' }, { name: 'How to Write in Cursive', href: '/blog/how-to-write-in-cursive/' }]}
+  faq={faq}
+  article={{ published: '2026-11-25', updated: '2026-11-26' }}
+  related={[
+    { href: '/cursive-worksheet/', title: 'Cursive Worksheet', text: 'Print four-line practice rows from a real font, with model, trace and blank lines.' },
+    { href: '/cursive-alphabet/', title: 'Cursive Alphabet', text: 'See which letters in each of the 28 hands actually connect, and where the joins fall.' },
+    { href: '/blog/cursive-writing-practice/', title: 'Cursive Writing Practice', text: 'The methods, paper and weekly schedule behind the routine in this guide.' },
+  ]}
+>
+  <Fragment slot="tool">
+    <div class="post-kit">
+      <div class="post-kit-copy">
+        <p>Practice alongside this guide</p>
+        <p class="post-kit-title">A sheet, an alphabet, a comparison</p>
+        <p>The worksheet prints the model, a dashed trace and a blank row. The alphabet page shows where each hand joins. The comparator puts the same pair in every face.</p>
+      </div>
+      <div class="post-kit-links">
+        <a class="post-kit-link" href="/cursive-worksheet/"><strong>Worksheet</strong><span>Four-line sheet from any font</span></a>
+        <a class="post-kit-link" href="/cursive-alphabet/"><strong>Alphabet</strong><span>Join points, A–Z and a–z</span></a>
+        <a class="post-kit-link" href="/font-compare/"><strong>Compare</strong><span>One join in 28 faces</span></a>
+      </div>
+    </div>
+  </Fragment>
+
+  <nav class="toc" aria-label="In this guide">
+    <p class="toc-title">In this guide</p>
+    <ol>
+      <li><a href="#cursive">What makes a hand cursive</a></li>
+      <li><a href="#strokes">The four stroke families</a></li>
+      <li><a href="#join">How a join is actually made</a></li>
+      <li><a href="#capitals">The capitals that lift the pen</a></li>
+      <li><a href="#rhythm">Rhythm, grip and arm movement</a></li>
+      <li><a href="#routine">A four-week routine</a></li>
+      <li><a href="#mistakes">Five mistakes that keep a hand slow</a></li>
+      <li><a href="#fonts">Fonts are not copybooks</a></li>
+    </ol>
+  </nav>
+
+  <p class="post-dek">Cursive is a path, not a picture. What separates it from print is not slope, loops or flourish; it is that the pen keeps travelling between letters. Cambridge defines cursive writing as writing &ldquo;with rounded letters that are joined together,&rdquo; and the word itself comes from Medieval Latin <em>cursivus</em>, &ldquo;running,&rdquo; from <em>currere</em>, to run. Both definitions describe motion. Neither mentions appearance.</p>
+
+  <h2 id="cursive">What makes a hand cursive</h2>
+  <p>Print is built from separate marks: each letter starts where the previous one stopped, or nearby, but the pen lifts. Cursive adds two things to that system. The first is an <strong>exit stroke</strong>, a short line leaving the last letter at a predictable height. The second is an <strong>entry stroke</strong>, a matching line entering the next letter at the same height. Put them together and you have a join. Everything else — the slant, the loops, the swash capitals — is style, and style varies enormously between hands that are all legitimately cursive.</p>
+  <p>This matters for practice because a join is not a third letter sitting between two others. It belongs to the letter before it, and its height is decided by where that letter ends. An <em>a</em> leaves at the baseline, so the join travels low. An <em>o</em> leaves near the x-height, so the join has to descend. A writer who learns only the letter shapes will draw a line between them; a writer who learns the exit will produce the join as a consequence. The difference is visible immediately in <em>ou</em> and <em>ve</em>.</p>
+  <p>The same logic explains why a clean cursive hand can look plain. Palmer&rsquo;s business writing, which dominated American instruction in the early twentieth century, was deliberately described as &ldquo;rapid, plain, unshaded&rdquo; in the title of the 1901–1915 textbook. It kept the joins and removed the ornament, because the point was speed and legibility in an office. Loops are optional; connection is not.</p>
+
+  <h2 id="strokes">The four stroke families</h2>
+  <p>Rather than memorising twenty-six unrelated shapes, most penmanship systems group the lowercase letters by the curve that dominates them. The names differ between publishers, but the four families are consistent: undercurves, overcurves, downcurves and overturns. A letter can combine more than one — <em>d</em> is an undercurve body with a downstroke ascender — which is why the family is a starting point, not a taxonomy of whole letters.</p>
+  <div class="table-wrap">
+    <table class="compare-table">
+      <thead><tr><th>Family</th><th>The motion</th><th>Letters it builds</th><th>What it trains</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>Undercurve</strong></td>
+          <td>A shallow cup that enters low, rises through the body and returns to the baseline.</td>
+          <td>The bodies of <em>a, c, d, g, o, q</em>; the first stroke of <em>e</em>.</td>
+          <td>Keeping the counter open while the pen keeps moving.</td>
+        </tr>
+        <tr>
+          <td><strong>Overcurve</strong></td>
+          <td>A hump that rises over the x-height and comes back down.</td>
+          <td><em>n, m, h, b, p</em>, and the shoulder of <em>r</em>.</td>
+          <td>Even spacing between the humps; the hump width becomes the word&rsquo;s rhythm.</td>
+        </tr>
+        <tr>
+          <td><strong>Downcurve</strong></td>
+          <td>A descending line that turns at the baseline and starts back up.</td>
+          <td><em>i, u, w, l, t</em>; the first stroke of <em>j</em> and <em>y</em>.</td>
+          <td>Stopping at the baseline instead of overshooting it.</td>
+        </tr>
+        <tr>
+          <td><strong>Overturn</strong></td>
+          <td>A loop or turn at the top of the letter, clockwise in most right-handed models.</td>
+          <td><em>b, o, v, w, f</em>, and the tops of the ascenders.</td>
+          <td>Loop width and the exit height that follows it.</td>
+        </tr>
+      </tbody>
+      <tfoot><tr><td colspan="4">Families describe the dominant stroke, not the whole letter. The joins between families are where most practice time belongs.</td></tr></tfoot>
+    </table>
+  </div>
+  <p>Work one family at a time, but never in isolation. The useful unit is a <strong>family plus its exits</strong>: write <em>a</em>, then <em>a</em> plus the exit, then <em>an</em>, <em>ad</em>, <em>ag</em>. If the exit is wrong, every pair built on it will be wrong, and the error will be much harder to see inside a whole word. The alphabet page on this site marks which letters in each face actually have an exit at all, because a display script can draw a beautiful <em>o</em> that refuses to connect to anything.</p>
+
+  <h2 id="join">How a join is actually made</h2>
+  <p>A join is a short line between two exit and entry points. Its shape is constrained by three things: the height of the first letter&rsquo;s exit, the height of the second letter&rsquo;s entry, and the space between them. Change any one and the join changes. That is why copying a whole word from a font specimen usually fails — the specimen does not show you which endpoint is doing the work.</p>
+  <div class="table-wrap">
+    <table class="compare-table">
+      <thead><tr><th>Pair</th><th>Where the join runs</th><th>Common failure</th><th>The correction</th></tr></thead>
+      <tbody>
+        <tr><td><strong>an</strong></td><td>Baseline to baseline, a shallow rise.</td><td>The join climbs too early and the <em>n</em> starts above the baseline.</td><td>Leave <em>a</em> at the baseline, then lift into the first hump of <em>n</em>.</td></tr>
+        <tr><td><strong>ou</strong></td><td>From the top of the <em>o</em> down to the baseline entry of <em>u</em>.</td><td>The descending join closes the <em>o</em> into an <em>a</em>.</td><td>Exit from the right shoulder, not from the inside of the bowl; keep the descent outside the counter.</td></tr>
+        <tr><td><strong>ve</strong></td><td>High exit, descending bridge, low entry.</td><td>The bridge flattens into a shelf and the <em>e</em> starts late.</td><td>Make the bridge a single curve, then begin the <em>e</em> loop immediately.</td></tr>
+        <tr><td><strong>be</strong></td><td>From the top of the <em>b</em> loop down to the <em>e</em>.</td><td>The loop is too wide, so the join has to travel backwards.</td><td>Narrow the loop; the exit should point forward, not back over the letter.</td></tr>
+        <tr><td><strong>wi</strong></td><td>High exit into a low entry, with a visible dip.</td><td>The join is drawn as a straight diagonal, making the <em>i</em> look like a <em>u</em>.</td><td>Dip below the x-height, then rise into the <em>i</em> stem.</td></tr>
+        <tr><td><strong>re</strong></td><td>Over the shoulder of the <em>r</em>, then down.</td><td>The shoulder collapses and the pair reads as <em>n</em> plus <em>e</em>.</td><td>Keep the shoulder at x-height; the join leaves from its right side.</td></tr>
+      </tbody>
+      <tfoot><tr><td colspan="4">The pattern: the first letter decides the height, the second decides the landing. Practise the pair, not the two letters separately.</td></tr></tfoot>
+    </table>
+  </div>
+  <p>There is no universal join height. A schoolbook hand keeps most joins at the baseline and uses a short diagonal bridge only after the high exits. A copperplate-derived script may join every letter at the x-height, which is elegant at display size and fragile at 11&nbsp;pt. The practical rule is consistency: within one word, joins of the same type should leave at the same height. If <em>an</em> leaves low and <em>ad</em> leaves high, the word will look assembled rather than written.</p>
+
+  <h2 id="capitals">The capitals that lift the pen</h2>
+  <p>Capitals are where most cursive models cheat. Many school hands teach a capital as a separate unit and lift the pen before the first lowercase letter. This is not a failure of the model; it is a deliberate simplification. A capital has to be recognisable on its own — at the start of a name, a sentence, a signature — and the extra strokes needed to bring it back to a joining point can distort it. The pen lift gives the writer a clean restart.</p>
+  <p>Some capitals do carry an exit. <em>C</em>, <em>G</em>, <em>O</em> and <em>S</em> can finish at or near the baseline in many hands, which makes a low join possible. Others finish above the baseline or in the air, and forcing a join produces the familiar tangle at the start of a name. The honest rule is: join a capital only if the model you are learning actually shows an exit. Do not invent one to make the writing look more &ldquo;cursive.&rdquo; A clean lift is better than a bridge that distorts the capital.</p>
+  <p>This is also why signatures are a special case. A signature is not a word written in a copybook; it is a legal mark that has to be reproducible and hard to forge. The capital often carries most of the identity, and the joins that follow can be compressed or abstracted. If you are designing one, start from the capital and the final letter, then decide how much of the middle needs to remain legible. The <a href="/cursive-signature-generator/">signature generator</a> and the <a href="/signature-pad/">drawing pad</a> serve different jobs: one sets a name in a finished style, the other records your hand.</p>
+
+  <h2 id="rhythm">Rhythm, grip and arm movement</h2>
+  <p>Penmanship manuals of the nineteenth and early twentieth centuries taught &ldquo;muscular movement&rdquo;: the arm moves, the fingers mostly hold the pen. Palmer&rsquo;s textbook calls it &ldquo;muscular movement writing&rdquo; in its full title, and the drills exist to make the forearm travel smoothly rather than to make the fingers draw. Modern handwriting instruction is less doctrinaire, but the underlying point survives: long, repeated strokes are easier to keep even when the arm does the travelling and the fingers do the detail.</p>
+  <p>For a beginner, the practical setup matters more than the theory. Sit with the writing surface at a comfortable angle, the forearm supported, the wrist straight rather than hooked, and the grip loose enough that the pen can be pulled out of the hand with modest effort. Write with the paper rotated so the forearm can move along the line rather than around it. Left-handed writers should mirror the setup rather than force a right-handed slant; an italic hand with a slight slope is usually easier than a steep copperplate angle.</p>
+  <p>Rhythm is the audible part of cursive. A fluent hand produces an even sequence of strokes, with a slight pause at the baseline and a faster rise through the loop. If the writing sounds jerky, the joins are probably being drawn as separate decisions. A metronome is overkill, but counting a steady beat while writing a row of <em>n</em>s or <em>u</em>s is a quick diagnostic: the letters should arrive at the same interval, not in bursts.</p>
+
+  <h2 id="routine">A four-week routine</h2>
+  <p>Fifteen minutes a day, five days a week, is enough to change a hand if the time is structured. The routine below assumes an adult who already prints fluently and wants a joined hand for notes, cards or a signature. A child needs the same structure with shorter stretches and more guidance; an adult recovering a childhood cursive can compress the first week.</p>
+  <div class="table-wrap">
+    <table class="compare-table">
+      <thead><tr><th>Week</th><th>Eight minutes of strokes</th><th>Five minutes of words</th><th>Success test</th></tr></thead>
+      <tbody>
+        <tr><td><strong>One</strong></td><td>Undercurves and overcurves; exits at the baseline; the bridge after <em>o</em> and <em>v</em>.</td><td><em>an, ad, ag, ou, ve, wi</em> — six pairs, repeated.</td><td>Every join leaves at the same height twice in a row.</td></tr>
+        <tr><td><strong>Two</strong></td><td>One family per session: <em>a–d–g–q</em>, then <em>n–m–h–b–p</em>, then <em>i–u–w–l–t</em>.</td><td>Short words built from the day&rsquo;s family: <em>and, hand, mind, wind</em>.</td><td>The word can be read by someone else without a prompt.</td></tr>
+        <tr><td><strong>Three</strong></td><td>Capitals with and without exits; the lift after a capital; entry strokes for <em>a, e, i, o, u</em>.</td><td>Names and sentence openings; two capital variants each.</td><td>The capital is recognisable and the lift is deliberate, not accidental.</td></tr>
+        <tr><td><strong>Four</strong></td><td>Two-minute timed rows; the same sentence at normal and fast speed.</td><td>A five-line paragraph, then a one-line summary of it.</td><td>Speed rises without the number of illegible words rising.</td></tr>
+      </tbody>
+      <tfoot><tr><td colspan="4">Ten minutes of strokes, five of words. Stop while the hand is still fresh; tired repetitions teach tension.</td></tr></tfoot>
+    </table>
+  </div>
+  <p>Each session follows the same sequence: <strong>trace once, copy twice, write once from memory</strong>. Tracing teaches the path, copying tests whether the path survived without the guide, and writing from memory exposes the parts that were being copied rather than learned. The <a href="/cursive-worksheet/">worksheet generator</a> can produce exactly those three row types from a real font, with the rules set to that font&rsquo;s own x-height and descender depth. Print one word per sheet rather than a whole alphabet; the repetition is the point.</p>
+
+  <h2 id="mistakes">Five mistakes that keep a hand slow</h2>
+  <ol>
+    <li><strong>Drawing the letters.</strong> If the pen stops at every corner, the hand is printing with extra steps. The join should be a continuation, not a drawn line added afterwards.</li>
+    <li><strong>Gripping harder when it gets difficult.</strong> A tight grip reduces the range of the fingers and makes long strokes wobble. Check the grip before blaming the pen.</li>
+    <li><strong>Practising words instead of joins.</strong> A page of <em>the quick brown fox</em> hides the same three mistakes in every word. Drill the pair that fails, then return to the sentence.</li>
+    <li><strong>Changing slant mid-word.</strong> The slant is a property of the whole hand, not of individual letters. Draw a few guide lines at the chosen angle and keep the ascenders parallel to them.</li>
+    <li><strong>Using a display script as a model.</strong> A wedding script with hairline joins and swash capitals is designed to be looked at, not written at speed. Learn from a schoolbook face; use the display faces for the finished piece.</li>
+  </ol>
+
+  <h2 id="fonts">Fonts are not copybooks</h2>
+  <p>A font file contains outlines, not instructions. It can show you the finished shape of an <em>o</em> and the exact width of a word, but it cannot show the order of the strokes, the direction of the loop or the moment the pen lifts. That is why a font is a good model for <em>appearance</em> and a poor model for <em>practice</em>. The worksheet on this site narrows the gap by printing a model and a dashed trace, but it is still a mechanical aid, not a handwriting curriculum.</p>
+  <p>The table below compares four faces that are plausible practice models, using measurements from the font files rather than impressions. The x-height ratio is the lowercase body as a share of the capital height: a larger ratio means a bigger, more open body at the same point size. Contrast is the difference between thick and thin strokes; high contrast is beautiful at display size and difficult to reproduce with a ballpoint.</p>
+  <div class="table-wrap">
+    <table class="compare-table">
+      <thead><tr><th>Face</th><th>x-height / cap</th><th>Contrast</th><th>Joins</th><th>Use it for</th></tr></thead>
+      <tbody>
+        {practiceFaces.map((f) => (
+          <tr>
+            <td><strong style={`font-family:${f.css}`}>{f.family}</strong></td>
+            <td class="num">{Math.round((f.m.xHeight / f.m.capHeight) * 100)}%</td>
+            <td>{f.contrast}</td>
+            <td>{f.join}</td>
+            <td>{f.slug === 'cedarvillecursive' ? 'A schoolroom model: open counters and even weight.' : f.slug === 'dancingscript' ? 'A relaxed adult hand for notes and cards.' : f.slug === 'marckscript' ? 'A marker-weight hand that survives pencil and gel pen.' : 'A high-bodied formal script for slow, deliberate practice.'}</td>
+          </tr>
+        ))}
+      </tbody>
+      <tfoot><tr><td colspan="5">Measurements from the vendored font tables; contrast and join labels are editorial, not calculated.</td></tr></tfoot>
+    </table>
+  </div>
+  <p>The two faces below are the opposite case: excellent for a finished card, poor for practice. Great Vibes and Pinyon Script both rely on a steep slant and a thin connector, and both reward a confident, fast hand rather than a careful one. They are in the library so that the finished piece can be set in them; they are not the faces to copy while learning the joins.</p>
+  <div class="hall">
+    {showFaces.map((f) => (
+      <div class="plate">
+        <p class="sample" style={`font-family:${f.css}`}>Handwriting is a running hand.</p>
+        <div class="meta"><span class="fam">{f.family}</span><span class="sep">/</span><span>{f.contrast} contrast</span><span class="sep">/</span><span>{Math.round((f.m.xHeight / f.m.capHeight) * 100)}% x-height</span></div>
+      </div>
+    ))}
+  </div>
+
+  <section class="sources" aria-labelledby="sourcesTitle">
+    <h2 id="sourcesTitle">Sources</h2>
+    <ol>
+      <li>Cambridge Dictionary, <a href="https://dictionary.cambridge.org/dictionary/english/cursive" target="_blank" rel="noopener noreferrer">cursive</a>: &ldquo;written with rounded letters that are joined together.&rdquo; Read November 2026.</li>
+      <li>A. N. Palmer, <a href="https://www.gutenberg.org/ebooks/66476" target="_blank" rel="noopener noreferrer"><em>The Palmer Method of Business Writing</em></a>, Project Gutenberg eBook 66476. Copyright editions 1901, 1908, 1913, 1915; the full title describes &ldquo;rapid, plain, unshaded, coarse-pen, muscular movement writing.&rdquo;</li>
+      <li>The Henry Ford, <a href="https://www.thehenryford.org/collections/explore/articles/handwriting-in-america" target="_blank" rel="noopener noreferrer">&ldquo;Handwriting in America&rdquo;</a>: Spencerian dominance from the 1860s, Palmer displacement by the 1890s, and the spread of &ldquo;Palmerized&rdquo; writers in the following decade.</li>
+      <li>Font metrics (x-height, capital height, contrast and join labels) from the font files vendored in this site and the editorial notes in <code>src/data/font-notes.mjs</code>; measured with <code>scripts/font-metrics.mjs</code>.</li>
+    </ol>
+  </section>
+</Page>

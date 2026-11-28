@@ -1,0 +1,12 @@
+---
+import { SITE } from '../data/site.mjs';
+const crumbs = Astro.props.crumbs;
+---
+{crumbs.length > 0 && (
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <ol>
+      <li><a href="/">{SITE.name}</a></li>
+      {crumbs.map((c) => <li><a href={c.href}>{c.name}</a></li>)}
+    </ol>
+  </nav>
+)}

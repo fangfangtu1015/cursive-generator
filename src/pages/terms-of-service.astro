@@ -1,0 +1,74 @@
+---
+import Page from '../components/Page.astro';
+import { SITE, ALL_FONTS } from '../data/site.mjs';
+
+const ofl = ALL_FONTS.filter((f) => f.license === 'OFL').length;
+const apache = ALL_FONTS.filter((f) => f.license === 'APACHE2');
+---
+<Page
+  path="/terms-of-service/"
+  title="Terms of Service"
+  description="The plain-language terms for using Cursive Generator: acceptable use, output ownership, the font licences, warranty and liability. Effective 26 November 2026."
+  eyebrow="Terms"
+  h1="Terms of use, without the fog"
+  lede="Cursive Generator is a free browser tool. These terms explain what you may do with it, what the font licences allow, and what the site does not promise. They are deliberately short."
+  meta={['Effective 26 Nov 2026', 'Free to use', 'Open-licence fonts']}
+  crumbs={[{ name: 'Terms of Service', href: '/terms-of-service/' }]}
+  related={[
+    { href: '/privacy-policy/', title: 'Privacy Policy', text: 'What the site stores and what it never receives.' },
+    { href: '/contact/', title: 'Contact', text: 'Ask about licensing, corrections or a broken page.' },
+    { href: '/about/', title: 'About', text: 'The font library, the measurements and the editorial rules.' },
+  ]}
+>
+  <Fragment slot="tool">
+    <div class="post-kit">
+      <div class="post-kit-copy">
+        <p>The short version</p>
+        <p class="post-kit-title">Free tool, open fonts, no warranty</p>
+        <p>Use the output for personal or commercial work, subject to the font licence. Do not resell the font files or use the site to break the law. The tool is provided as it is.</p>
+      </div>
+      <div class="post-kit-links">
+        <a class="post-kit-link" href="#output"><strong>Your output</strong><span>What you own</span></a>
+        <a class="post-kit-link" href="#fonts"><strong>Font licences</strong><span>OFL and Apache terms</span></a>
+        <a class="post-kit-link" href="#warranty"><strong>No warranty</strong><span>What the site does not promise</span></a>
+      </div>
+    </div>
+  </Fragment>
+
+  <p class="post-dek">These terms are a plain-language agreement between you and {SITE.name}. They are not legal advice, and they do not replace the actual licence text of a font. If a term here conflicts with an applicable font licence or with a right you have under mandatory law, the licence or the law wins.</p>
+
+  <h2 id="use">Using the site</h2>
+  <p>By using the site, you agree to these terms. If you do not agree, do not use the site. You do not need an account, and there is nothing to cancel. The tools are free to use for personal or commercial projects, with no export quota and no paid tier.</p>
+  <p>The site is provided on a best-effort basis. Pages, fonts and features may change, and the site may be taken offline at any time. There is no service-level agreement and no guarantee that a particular font, export format or Unicode style will remain available. If you need a permanent copy of an output, download it; the site does not keep one for you.</p>
+
+  <h2 id="output">Your content and output</h2>
+  <p>You keep whatever rights you have in the text and images you bring to the site. The images, SVGs, worksheets and styled strings you generate are yours to use, subject to the licence of the font involved and to any rights in the names, logos or other material you supply. The site does not claim ownership of your output and does not receive a copy of it.</p>
+  <p>A typeface licence is not a trademark licence. Setting a name in a script does not give you the right to use that name in commerce, and it does not make a logo registrable. If the output is for a brand, a product or a tattoo, clear the name and the design separately. The site cannot do that for you.</p>
+  <p>Unicode substitutions are ordinary characters from standard blocks. The site does not claim rights in the characters, and it does not guarantee that a platform will accept, display or index them. A styled string can be rejected by a field, rendered as boxes on an older device, or fail a plain-text search; those are properties of the platform, not defects in the output.</p>
+
+  <h2 id="fonts">Font licences</h2>
+  <p>{ofl} of the {ALL_FONTS.length} families are distributed under the SIL Open Font License 1.1. The other {apache.length} — {apache.map((f) => f.family).join(', ')} — are under the Apache License 2.0. Both licences allow commercial use of images set with the fonts, and both allow the font to be embedded or redistributed under their conditions. Neither licence transfers ownership of the typeface to you.</p>
+  <p>If you redistribute a font file rather than an image, follow the licence: keep the copyright and licence notices, include the licence text, and do not sell the font as a font by itself. The site serves the files unmodified; it does not grant a sublicence, sell the fonts, or offer a font-download service. The licence text that ships with each family is the authority, not this summary.</p>
+  <p>The site&rsquo;s own name, layout, editorial text and code are protected by the applicable copyright and database rights. You may quote a passage with attribution and a link, but you may not republish a guide wholesale or present the site&rsquo;s library as your own product. Linking to a tool page is always welcome.</p>
+
+  <h2 id="acceptable">Acceptable use</h2>
+  <p>You may not use the site to create or distribute material that is unlawful, infringing, defamatory, harassing or fraudulent, or to impersonate a person or organisation. You may not attempt to disrupt the site or its host, probe for vulnerabilities without permission, or run automated requests at a volume that degrades service for others. You may not remove licence notices from a font file or present a commercial typeface as if it were part of this library.</p>
+  <p>The tools are client-side, so most of these rules concern what you do with the output rather than what you do to a server. The site does not monitor output and has no way to review it. Responsibility for the text, the name and the use rests with the person who generates it.</p>
+
+  <h2 id="warranty">No warranty</h2>
+  <p>The site is provided &ldquo;as is&rdquo; and &ldquo;as available&rdquo;, without warranties of any kind, express or implied, including merchantability, fitness for a particular purpose and non-infringement. The site does not warrant that a font will render identically on every device, that an export will match a print proof, that a measurement is exact, or that a Unicode style will survive a particular platform.</p>
+  <p>The measurements on the site are estimates derived from font tables and are labelled as such. They are useful for choosing a face, setting a worksheet or judging a tattoo width; they are not a substitute for a stencil, a printer&rsquo;s proof or a professional letterer&rsquo;s judgement. The guides are editorial, not professional advice. Nothing on the site is legal, medical or financial advice.</p>
+
+  <h2 id="liability">Limitation of liability</h2>
+  <p>To the fullest extent permitted by law, {SITE.name} and the people who maintain it are not liable for indirect, incidental, special, consequential or punitive damages, or for lost profits, lost data, a rejected design, a failed print, a tattoo that heals differently from the screen, or any other loss arising from the use of the site or the output. The total liability for any claim relating to the site is limited to the amount you paid to use it, which is zero.</p>
+  <p>Nothing in these terms excludes or limits liability that cannot be excluded or limited by law, including rights you have as a consumer under mandatory rules in your jurisdiction. If a provision is found unenforceable, the rest of the terms remain in effect.</p>
+
+  <h2 id="links">External links</h2>
+  <p>The site links to third-party sources, licence texts and tools. Those sites are not under the site&rsquo;s control, and their content, availability and privacy practices are their own. A link is not an endorsement, and the site is not responsible for a third party&rsquo;s terms or for any loss caused by following a link.</p>
+
+  <h2 id="changes">Changes to these terms</h2>
+  <p>These terms are dated at the top of the page. If they change, the new version will be published here with a new effective date. Material changes will be described in plain language rather than hidden in a revision history. Continuing to use the site after a change means you accept the updated terms; if you do not, stop using the site.</p>
+
+  <h2 id="contact">Contact</h2>
+  <p>Questions about these terms, the font licences or a specific use go to <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. The <a href="/contact/">contact page</a> explains what to include, and the <a href="/privacy-policy/">privacy policy</a> explains what the site does with data — which, for the tools themselves, is nothing.</p>
+</Page>

@@ -1,0 +1,309 @@
+---
+import { ALL_FONTS, UNICODE, PLATFORMS, STYLE_BLOCK_BY_ID, GROUPS } from '../data/site.mjs';
+import { applyUnicode } from '../scripts/cursive.mjs';
+import Icon from './Icon.astro';
+
+const p = Astro.props;
+const fonts = p.fonts ?? ALL_FONTS;
+const styles = p.styles ?? UNICODE;
+const mode = p.mode ?? 'both';
+const text = p.defaultText ?? 'Emma Rose';
+const chips = p.chips ?? ['Emma Rose', 'Noah James', 'Studio Bloom', 'Always & Forever'];
+const platforms = (p.platforms ?? PLATFORMS.map((x) => x.id)).map((id) => PLATFORMS.find((x) => x.id === id)).filter(Boolean);
+const max = p.max ?? 120;
+const idn = p.id ?? 'main';
+const size0 = p.size ?? 72;
+const first = fonts[0];
+const firstStyle = styles[0];
+const kickerNo = p.kickerNo ?? '01';
+const kickerText = p.kickerText ?? 'The generator';
+const title = p.title ?? `Your text, in ${ALL_FONTS.length} real cursive fonts.`;
+const titleId = p.titleId;
+const bg0 = p.bg ?? 'transparent';
+const color0 = p.color ?? '#211B17';
+const isColor = (hex) => hex.toLowerCase() === color0.toLowerCase();
+const showModes = mode === 'both';
+const showCompat = mode !== 'font';
+const gridNote = p.fontNote
+  ?? 'Every card is a separate font file with its designer and open licence. Pick one to drive the live preview, the PNG download and the SVG export.';
+const inputLabel = p.label ?? 'Enter your text';
+
+const toneOf = (id) => {
+  const b = STYLE_BLOCK_BY_ID[id];
+  return b.outsideBmp === 0 ? 'bmp' : b.bmpShare > 0 ? 'mixed' : 'smp';
+};
+const planeOf = (id) => {
+  const b = STYLE_BLOCK_BY_ID[id];
+  return b.outsideBmp === 0 ? 'BMP safe' : b.bmpShare > 0 ? 'Mixed planes' : 'Plane 1';
+};
+const toneLabel = { bmp: 'Good for Instagram', mixed: 'Not supported everywhere', smp: 'May break on older devices' };
+const toneTitle = {
+  bmp: 'BMP characters render on almost every device, including older phones.',
+  mixed: 'Mixes Basic Multilingual Plane and Plane 1 characters — the least predictable across apps.',
+  smp: 'These characters sit in Plane 1; older Android builds, in-app webviews and game clients may show boxes.',
+};
+
+const presentGroups = Object.keys(GROUPS).filter((g) => fonts.some((f) => f.group === g));
+
+const fontData = fonts.map((f) => ({
+  slug: f.slug,
+  family: f.family,
+  designer: f.designer,
+  license: f.license === 'OFL' ? 'SIL OFL 1.1' : 'Apache 2.0',
+  ttf: f.ttf?.path ?? null,
+}));
+const styleData = styles.map((s) => ({
+  id: s.id,
+  name: s.name,
+  note: s.note,
+  plane: planeOf(s.id),
+  upper: s.upper,
+  lower: s.lower,
+  digits: s.digits,
+  reverse: !!s.reverse,
+}));
+---
+<div
+  class="studio-card"
+  data-studio
+  data-idn={idn}
+  data-max={max}
+  data-default={text}
+  data-bg0={bg0}
+  data-color0={color0}
+  data-fonts={JSON.stringify(fontData)}
+  data-unicode={JSON.stringify(styleData)}
+>
+  <div class="studio-top">
+    <div>
+      <p class="kicker"><i>{kickerNo}</i> {kickerText}</p>
+      <h2 id={titleId}>{title}</h2>
+    </div>
+    {showModes && (
+      <div class="mode-switch" role="tablist" aria-label="Output mode">
+        <button class="mode-btn" id={`mode-font-${idn}`} type="button" role="tab" aria-selected="true" aria-controls={`panel-font-${idn}`} data-mode="font">
+          <Icon name="type" />Font Render (PNG/SVG)
+        </button>
+        <button class="mode-btn" id={`mode-unicode-${idn}`} type="button" role="tab" aria-selected="false" aria-controls={`panel-unicode-${idn}`} data-mode="unicode" tabindex="-1">
+          <Icon name="text" />Unicode Copy-Paste
+        </button>
+      </div>
+    )}
+  </div>
+
+  {showCompat && (
+    <div class="compat-note" role="note">
+      <Icon name="warning" />
+      <p><strong>Heads up:</strong> Some platforms — older Instagram builds, old Android phones and some in-app browsers — may show certain Unicode cursive characters as empty boxes “□”. Font Render always displays correctly, so use it whenever the text must survive everywhere.</p>
+    </div>
+  )}
+
+  <div class="input-shell">
+    <div class="input-head">
+      <label for={`studio-text-${idn}`}>{inputLabel}</label>
+      <div class="input-tools">
+        <span class="char-count" data-char-count>{text.length} / {max}</span>
+        <button class="clear-btn" type="button" data-clear>Clear</button>
+      </div>
+    </div>
+    <textarea
+      class="studio-textarea"
+      id={`studio-text-${idn}`}
+      rows="2"
+      maxlength={max}
+      spellcheck="false"
+      aria-describedby={`studio-count-${idn}`}
+      data-studio-text>{text}</textarea>
+    <div class="input-foot">
+      <div class="examples" role="group" aria-label="Example text">
+        <span>Try</span>
+        {chips.map((c) => <button class="example-chip" type="button" data-example={c}>{c}</button>)}
+      </div>
+      <span class="input-privacy"><Icon name="lock" />Nothing leaves this tab</span>
+    </div>
+    <div class="limit-row" id={`studio-count-${idn}`} aria-label="Character limits by platform">
+      <span class="limit-label">Platform limits</span>
+      {platforms.map((pl) => (
+        <span
+          class="limit-chip"
+          data-limit={pl.id}
+          data-max={pl.limit}
+          title={pl.chipTitle}
+        >
+          <span>{pl.chip ?? `${pl.name} ${pl.field}`}</span>
+          <strong>{pl.limit.toLocaleString('en-US')}</strong>
+          <span class="lc-left" data-left>{(pl.limit - text.length).toLocaleString('en-US')} left</span>
+        </span>
+      ))}
+    </div>
+  </div>
+
+  {mode !== 'unicode' && (
+    <div class="workspace" id={`panel-font-${idn}`} role={showModes ? 'tabpanel' : undefined} aria-labelledby={showModes ? `mode-font-${idn}` : undefined} data-panel="font">
+      <aside class="preview-col">
+        <div class="preview-card">
+          <div class="preview-head"><span class="live-dot" aria-hidden="true"></span>Live preview<span class="pv-name" data-pv-name>{first.family}</span></div>
+          <div class="preview-canvas" data-preview-canvas data-bg={bg0}>
+            <div class="preview-text" data-preview-text style={`font-family:${first.css};font-size:${size0}px;color:${color0}`}>{text}</div>
+          </div>
+          <div class="preview-foot">
+            <div><strong data-pv-family>{first.family}</strong><span data-pv-by>by {first.designer}</span></div>
+            <span class="license-chip" data-pv-license>{first.license === 'OFL' ? 'SIL OFL 1.1' : 'Apache 2.0'}</span>
+          </div>
+        </div>
+        <div class="controls">
+          <div class="control">
+            <div class="control-head"><label for={`studio-size-${idn}`}>Size</label><output class="control-value" data-size-out for={`studio-size-${idn}`}>{size0} px</output></div>
+            <input type="range" id={`studio-size-${idn}`} min="24" max="140" step="1" value={size0} data-size />
+          </div>
+          <div class="control">
+            <div class="control-head"><span>Ink colour</span><span class="control-value" data-color-value>{color0.toUpperCase()}</span></div>
+            <div class="color-row">
+              <button class="swatch" type="button" data-color="#211B17" style="--sw:#211B17" aria-label="Ink" aria-pressed={isColor('#211B17') ? 'true' : 'false'}></button>
+              <button class="swatch" type="button" data-color="#A63C2B" style="--sw:#A63C2B" aria-label="Vermilion" aria-pressed={isColor('#A63C2B') ? 'true' : 'false'}></button>
+              <button class="swatch" type="button" data-color="#F7F2E9" style="--sw:#F7F2E9" aria-label="Cream" aria-pressed={isColor('#F7F2E9') ? 'true' : 'false'}></button>
+              <button class="swatch" type="button" data-color="#B3905F" style="--sw:#B3905F" aria-label="Antique gold" aria-pressed={isColor('#B3905F') ? 'true' : 'false'}></button>
+              <span class="color-input-wrap"><input type="color" value={color0} aria-label="Custom ink colour" data-color-input /></span>
+            </div>
+          </div>
+          <div class="control">
+            <div class="control-head"><span>Background</span></div>
+            <div class="bg-row">
+              <button class="bg-opt" type="button" data-bg="transparent" aria-pressed={bg0 === 'transparent' ? 'true' : 'false'}><span class="bg-dot checker"></span>Clear</button>
+              <button class="bg-opt" type="button" data-bg="paper" aria-pressed={bg0 === 'paper' ? 'true' : 'false'}><span class="bg-dot paper"></span>Paper</button>
+              <button class="bg-opt" type="button" data-bg="ink" aria-pressed={bg0 === 'ink' ? 'true' : 'false'}><span class="bg-dot ink"></span>Ink</button>
+            </div>
+          </div>
+          <div class="control">
+            <div class="control-head"><label for={`studio-scale-${idn}`}>PNG resolution</label></div>
+            <div class="select-wrap">
+              <select id={`studio-scale-${idn}`} data-scale>
+                <option value="2">2× — screen</option>
+                <option value="3">3× — print up to 60 mm</option>
+                <option value="4">4× — large format</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="export-row">
+          <button class="btn btn-primary" type="button" data-png><Icon name="download" />PNG</button>
+          <button class="btn btn-secondary" type="button" data-svg><Icon name="code" />SVG</button>
+          <button class="btn btn-secondary btn-icon" type="button" data-copy-name aria-label="Copy font name" title="Copy font name"><Icon name="copy" /></button>
+        </div>
+        <p class="export-note"><Icon name="lock" />Runs entirely in your browser. The fonts are served from this site; your text never leaves the tab.</p>
+      </aside>
+
+      <div class="gallery-col">
+        <div class="gallery-head">
+          <div><h3>All {fonts.length} cursive fonts</h3><p><span data-font-count>{fonts.length}</span> fonts · click any card to apply it</p></div>
+          <div class="gallery-actions">
+            <div class="search">
+              <Icon name="search" />
+              <input type="search" placeholder="Search a font or designer" aria-label="Search fonts" data-search />
+              <button class="search-clear" type="button" aria-label="Clear search" data-search-clear><Icon name="close" cls="icon-sm" /></button>
+            </div>
+            <button class="icon-btn" type="button" aria-label="Pick a random font" title="Pick a random font" data-random><Icon name="shuffle" /></button>
+          </div>
+        </div>
+        <div class="filter-row" role="group" aria-label="Filter fonts by temperament">
+          <button class="filter-chip" type="button" data-filter="all" aria-pressed="true">All <b>{fonts.length}</b></button>
+          {presentGroups.map((g) => (
+            <button class="filter-chip" type="button" data-filter={g} aria-pressed="false">{GROUPS[g].label.replace(' Styles', '').replace(' Fonts', '').replace('Classic Handwriting', 'Classic').replace('Modern & Bold', 'Modern')} <b>{fonts.filter((f) => f.group === g).length}</b></button>
+          ))}
+        </div>
+        <div class="font-grid" data-font-grid>
+          {fonts.map((f) => (
+            <button
+              class="font-card"
+              type="button"
+              data-font-card
+              data-slug={f.slug}
+              data-family={f.family}
+              data-designer={f.designer}
+              data-license={f.license === 'OFL' ? 'SIL OFL 1.1' : 'Apache 2.0'}
+              data-cat={f.group}
+              aria-pressed={f.slug === first.slug ? 'true' : 'false'}
+              aria-label={`Use ${f.family} by ${f.designer}`}
+            >
+              <span class="fc-sample" style={`font-family:${f.css};font-size:38px`}>{text}</span>
+              <span class="fc-meta">
+                <span class="fc-name"><strong>{f.family}</strong><span>{f.designer}</span></span>
+                <span class="fc-license">{f.license === 'OFL' ? 'OFL' : 'APACHE'}</span>
+              </span>
+            </button>
+          ))}
+        </div>
+        <div class="font-empty" data-font-empty>
+          <Icon name="search" />
+          <strong>No typeface matches that.</strong>
+          <p>Try a designer's name, or reset the filter to see all {ALL_FONTS.length}.</p>
+          <button class="btn btn-ghost btn-sm" type="button" data-reset-search>Show all fonts</button>
+        </div>
+        <p class="grid-note"><Icon name="spark" /><span set:html={gridNote} /></p>
+      </div>
+    </div>
+  )}
+
+  {mode !== 'font' && (
+    <div class="workspace" id={`panel-unicode-${idn}`} role={showModes ? 'tabpanel' : undefined} aria-labelledby={showModes ? `mode-unicode-${idn}` : undefined} data-panel="unicode" hidden={mode === 'font' ? true : undefined}>
+      <aside class="preview-col">
+        <div class="preview-card">
+          <div class="preview-head"><span class="live-dot" aria-hidden="true"></span>Unicode preview<span class="pv-name" data-uni-head>{firstStyle.name}</span></div>
+          <div class="preview-canvas" data-bg="paper">
+            <div class="unicode-preview-text" data-uni-preview>{applyUnicode(firstStyle, text)}</div>
+          </div>
+          <div class="preview-foot">
+            <div><strong data-uni-name>{firstStyle.name}</strong><span data-uni-note>{firstStyle.note}</span></div>
+            <span class="plane-chip" data-uni-plane>{planeOf(firstStyle.id)}</span>
+          </div>
+        </div>
+        <div>
+          <span class="context-label">As it reads in a bio</span>
+          <div class="bio-mock">
+            <span class="avatar" aria-hidden="true">ER</span>
+            <div><strong data-uni-bio>{applyUnicode(firstStyle, text)}</strong><span>@emma.rose</span></div>
+          </div>
+        </div>
+        <div class="export-row">
+          <button class="btn btn-primary" type="button" data-copy-style><Icon name="copy" />Copy style</button>
+          <button class="btn btn-secondary" type="button" data-copy-plain>Copy plain text</button>
+        </div>
+        <div class="note-box"><Icon name="warning" /><span><strong>Before you paste:</strong> these are real Unicode letters, not formatting. Each character counts against the bio limit, plain-text search cannot match it, and screen readers announce its technical name. Check the green, amber or red tag on a style before using it in a bio.</span></div>
+      </aside>
+      <div class="gallery-col">
+        <div class="gallery-head">
+          <div><h3>{styles.length} Unicode copy-paste styles</h3><p>Click any card to copy that style · check the compatibility tag first</p></div>
+          <div class="unicode-legend">
+            <span><i class="legend-dot"></i>Good for Instagram</span>
+            <span><i class="legend-dot warn"></i>May break on older devices</span>
+            <span><i class="legend-dot mixed"></i>Not supported everywhere</span>
+          </div>
+        </div>
+        <div class="unicode-grid" data-uni-grid>
+          {styles.map((s) => {
+            const tone = toneOf(s.id);
+            return (
+              <button
+                class="unicode-card"
+                type="button"
+                data-uni-card
+                data-style={s.id}
+                aria-pressed={s.id === firstStyle.id ? 'true' : 'false'}
+                aria-label={`Select and copy ${s.name}. ${toneLabel[tone]}.`}
+              >
+                <span class="uc-top">
+                  <span class="uc-name">{s.name}</span>
+                  <span class={`uc-badge ${tone === 'bmp' ? 'bmp' : tone === 'mixed' ? 'mixed' : ''}`} title={toneTitle[tone]}>{toneLabel[tone]}</span>
+                </span>
+                <span class="uc-sample">{applyUnicode(s, text)}</span>
+                <span class="uc-copy-hint"><Icon name="copy" />Click to copy</span>
+              </button>
+            );
+          })}
+        </div>
+        <p class="grid-note"><Icon name="info" />Copy-paste styles substitute real Unicode characters, so they work in plain-text fields — but they are not a font. Green styles are BMP-safe and render almost everywhere. Amber styles use Plane 1 characters that older devices may miss. Red styles mix planes and are the least predictable across apps.</p>
+      </div>
+    </div>
+  )}
+</div>
+<script src="../scripts/studio.js"></script>

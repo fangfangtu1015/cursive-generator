@@ -1,0 +1,166 @@
+---
+import Page from '../components/Page.astro';
+import Generator from '../components/Generator.astro';
+import { FONT_BY_SLUG, widthOf, UNICODE, SITE } from '../data/site.mjs';
+
+const faces = ['greatvibes', 'alexbrush', 'allura', 'italianno', 'parisienne', 'pinyonscript', 'mrssaintdelafield', 'tangerine', 'petitformalscript', 'sacramento', 'mrdafoe', 'loversquarrel'];
+const fonts = faces.map((slug) => FONT_BY_SLUG[slug]);
+const tableFaces = ['greatvibes', 'alexbrush', 'tangerine', 'mrssaintdelafield', 'parisienne', 'petitformalscript'].map((slug) => FONT_BY_SLUG[slug]);
+const rows = tableFaces.map((f) => {
+  const love = widthOf(f, 'Love');
+  const lower = widthOf(f, 'love');
+  return { f, love, lower, penalty: love / lower - 1, trio: widthOf(f, 'I love you'), forever: widthOf(f, 'Always & Forever') };
+});
+const allLove = fonts.map((f) => widthOf(f, 'Love'));
+const widest = [...fonts].sort((a, b) => widthOf(b, 'Love') - widthOf(a, 'Love'))[0];
+const narrowest = [...fonts].sort((a, b) => widthOf(a, 'Love') - widthOf(b, 'Love'))[0];
+const gv = FONT_BY_SLUG.greatvibes;
+const pf = FONT_BY_SLUG.petitformalscript;
+const lowerSaving = 1 - widthOf(gv, 'love') / widthOf(gv, 'Love');
+const scale = [
+  { where: 'Ring band, across', mm: 8 },
+  { where: 'Pendant or charm', mm: 20 },
+  { where: 'Forearm tattoo', mm: 60 },
+  { where: 'Greeting card', mm: 120 },
+  { where: 'Wall decal', mm: 600 },
+].map((r) => ({
+  ...r,
+  gvSize: r.mm / widthOf(gv, 'Love'),
+  gvCap: (r.mm / widthOf(gv, 'Love')) * gv.m.capHeight,
+  pfSize: r.mm / widthOf(pf, 'Love'),
+  pfCap: (r.mm / widthOf(pf, 'Love')) * pf.m.capHeight,
+}));
+const scriptStyles = UNICODE.filter((s) => s.group.startsWith('script'));
+
+const faq = [
+  {
+    "q": "What is the best cursive font for the word &ldquo;Love&rdquo;?",
+    "a": "<p>Great Vibes is the safest first choice because its capital L has a full loop without the word becoming a flourish. Alex Brush is softer and slightly narrower. Tangerine and Mrs Saint Delafield suit fine engraving. Petit Formal Script is the widest of the set — a poor fit for a ring but a good one for a card where the word can be large.</p>"
+  },
+  {
+    "q": "Should it be &ldquo;Love&rdquo; or &ldquo;love&rdquo;?",
+    "a": "<p>Capitalise it when the word is a title, a card front, or a single-object design. Use lowercase when it sits inside a sentence or needs to feel handwritten rather than inscribed. The width difference is real: across the fonts here, the capital adds 25% to 63% to the word. In Great Vibes the lowercase version is about a third narrower, so at a fixed pendant width the letters can be that much larger.</p>"
+  },
+  {
+    "q": "Can I use the lettering for a tattoo or an engraving?",
+    "a": "<p>Yes, but send the artist a vector file, not a screenshot. Export the SVG, set the word at the finished physical width, and print it at that width for the stencil. For a ring, ask the engraver for their minimum stroke width before choosing a fine, high-contrast font — a thin line that looks beautiful on screen may be too fine to cut.</p>"
+  },
+  {
+    "q": "How do I get &ldquo;Love&rdquo; in cursive for Instagram or TikTok?",
+    "a": "<p>Switch to the copy-paste mode and use one of the four script styles: Bold Script, Script, Bold Script Lowercase, or Script Lowercase. The capital L is kept in the mixed-case styles and lost in the lowercase ones, so pick by the look you want. Keep in mind that the styled word will not match a search for Love. The <a href=\"/social-preview/\">social bio preview</a> pastes it into five profile layouts and checks it against each limit.</p>"
+  },
+  {
+    "q": "Can I cut &ldquo;Love&rdquo; as a vinyl decal or wall sticker?",
+    "a": "<p>Use the SVG, because a cutter needs outlines. The inside of the o and the e will drop out unless the cutting software adds a bridge to hold them in place. At wall-decal size the thin joins become long, fragile bridges — check the narrowest point of the SVG at the final width, not at preview size. A two-colour decal needs a second copy offset behind the lettering, which the SVG makes easy to produce.</p>"
+  }
+];
+---
+
+<Page
+  path="/love-in-cursive/"
+  title="Love in Cursive: 12 Romantic Fonts, Widths and Copy-Paste"
+  description="Write Love in cursive with 12 romantic fonts, see measured widths for Love, love and longer phrases, plan ring-to-wall sizes, and copy the word in 18 Unicode styles."
+  eyebrow={"Four letters, one capital"}
+  lede={"Four letters, but they end up on very different things — a ring at 8 millimetres, a tattoo at 60, a card at 120, a wall at 600. The font that looks perfect on screen can fail on the object, because a wide capital L shrinks the rest of the word, and a thin stroke disappears on metal. This page sets Love in twelve romantic fonts and helps you pick the one that fits the thing you are making, not just the one that looks nice in a preview."}
+  meta={["12 romantic faces","Ring-to-wall scale data","18 copy-paste styles","PNG + SVG"]}
+  crumbs={[{ name: 'Love in Cursive', href: '/love-in-cursive/' }]}
+  faq={faq}
+  app={{ features: ['Love set in 12 romantic fonts', 'Measured widths for Love, love and longer phrases', 'A scale ladder from an 8 mm ring to a 600 mm decal', 'PNG and SVG export at the finished size', '18 Unicode copy-paste styles for captions', 'Platform character counters while you type'] }}
+  related={[
+    { href: '/cursive-tattoo-font-generator/', title: 'Cursive Tattoo Font Generator', text: 'The tattoo-specific studio: fine-line faces, stencil notes and scale checks.' },
+    { href: '/font-compare/', title: 'Font Compare', text: 'Put “Love” or a whole phrase in all 28 faces and read the joins side by side.' },
+    { href: '/cursive-copy-paste/', title: 'Cursive Copy and Paste', text: 'The Unicode styles in detail, with the plane cost of every letter.' },
+  ]}
+  h1="Love in Cursive"
+  h1={"Love in Cursive"}
+>
+  <Fragment slot="tool">
+    <Generator
+      id="love"
+      mode="both"
+      titleId="loveTitle"
+      kickerNo="01"
+      kickerText="The love studio"
+      title="Four letters, every hand."
+      defaultText="Love"
+      label="The word or line"
+      chips={['Love', 'love', 'I love you', 'Always & Forever']}
+      size={140}
+      max={60}
+      fonts={fonts}
+      fontNote={`A romantic shortlist, not the whole library: ${fonts.length} faces chosen because their capitals and joins survive being enlarged. The <a href="/cursive-font-generator/">full generator</a> has all 28 if you need a plainer hand.`}
+    />
+  </Fragment>
+<h2 id="capital">Capital L or lowercase l?</h2>
+<p>
+In a sentence, the capital L is just the first letter. On its own — on a ring, a card, a forearm — it becomes the whole design. Script capitals are drawn with extra strokes that add width. In most fonts here, the capital L is two to three times wider than the lowercase l. That means Love with a capital takes up noticeably more space than love in lowercase.
+</p>
+<p>
+This is the decision most Love projects get wrong. On a ring, the width is fixed. Every bit of space the capital takes comes from the lowercase letters — the word does not overflow, it shrinks. Lowercase is the quieter option and lets the letters be larger. Capital reads as a title. Choose based on where the word is going, not on habit.
+</p>
+
+<h2 id="measured">Twelve fonts, very different widths</h2>
+<p>
+The same four letters look very different across the twelve fonts here. Some are compact and fit a tight space. Others are wide and expressive, with a capital L that spreads across the design. The difference between the narrowest and the widest is more than double — the same word, the same letters, just drawn by different hands.
+</p>
+<p>
+When you add more words — I love you, Always &amp; Forever — the differences even out a little. The spaces and lowercase letters dilute the capital&rsquo;s share. But for the word on its own, the choice of font is the choice of width.
+</p>
+
+<h2 id="scale">How big will the letters be?</h2>
+<p>
+When you are making a physical object, start from the finished width and work backwards. The font decides how large the letters can be within that width. A wide font means smaller letters. A narrow font means larger ones. The table below shows two fonts at five common sizes, so you can see the trade-off.
+</p>
+<div class="table-wrap">
+  <table class="compare-table">
+    <thead>
+      <tr><th>Where it goes</th><th class="num">Finished width</th><th class="num">Great Vibes letter size</th><th class="num">Petit Formal letter size</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Ring band, across</strong></td><td class="num">8 mm</td><td class="num">4.9 mm</td><td class="num">3.2 mm</td></tr>
+      <tr><td><strong>Pendant or charm</strong></td><td class="num">20 mm</td><td class="num">12.4 mm</td><td class="num">7.9 mm</td></tr>
+      <tr><td><strong>Forearm tattoo</strong></td><td class="num">60 mm</td><td class="num">37.1 mm</td><td class="num">23.7 mm</td></tr>
+      <tr><td><strong>Greeting card</strong></td><td class="num">120 mm</td><td class="num">74.1 mm</td><td class="num">47.4 mm</td></tr>
+      <tr><td><strong>Wall decal</strong></td><td class="num">600 mm</td><td class="num">370.6 mm</td><td class="num">237.2 mm</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>
+The ring row is where a design that looked fine on screen falls apart. At 8 mm, the letters are tiny and the thinnest part of the stroke may be too fine to cut or engrave. Before you commit, ask your engraver or tattoo artist for their minimum line width, and compare it with the thinnest stroke in the exported file — not with what you see in the preview. This is also where the simpler, even-stroke fonts earn their place: Italianno, Sacramento and Allura keep a more consistent line, so they lose less when the word is small.
+</p>
+<figure>
+  <div class="shot"><img src="/images/love-studio.png" alt="The love studio with Love set in Great Vibes at display size, with a gallery of the other eleven romantic faces below" width="1090" height="820" loading="lazy"></div>
+  <figcaption>The word at display size in all twelve faces. Great Vibes is first because its capital L holds the frame; the narrower hands below it are the ones to keep for a ring or a small tattoo.</figcaption>
+</figure>
+
+<h2 id="surfaces">Skin, metal, paper: three different surfaces</h2>
+<p>
+The same file does not work for all three.
+</p>
+<p>
+<strong>On skin,</strong> the artist usually re-draws the lettering for a stencil, so the SVG is a starting point, not a finished file. Give them the vector and the finished width, and let them adjust. A tattoo is seen at arm&rsquo;s length, which forgives a flourish but not a stroke that is too thin. High-contrast fonts belong on larger pieces. Even-stroke fonts belong on smaller ones. Healing can change a line, and a small opening can close up — if the design depends on the inside of the o, make the word larger or pick a font with a more open shape.
+</p>
+<p>
+<strong>On metal,</strong> the rules reverse. An engraver cuts into the material, so a very thin line can vanish where ink would have spread. The SVG is the right file here too. At a 20 mm pendant, a wide font gives you smaller letters and a finer stroke — if the engraver&rsquo;s minimum is wider than the font&rsquo;s thinnest point, the word will look lighter than the proof, not broken.
+</p>
+<p>
+<strong>On paper,</strong> the widest fonts make sense. A card can hold a wide, elegant font at a size where its generous proportions are an advantage. A wall decal can be 600 mm wide, where the thin stroke that failed on a ring becomes a long, clean cut. The file format changes too: a card or print shop usually wants a PNG at high resolution, while a decal cutter wants the SVG.
+</p>
+
+<h2 id="text">Love in a caption or a bio</h2>
+<p>
+A caption or a bio has no font menu. The only way to style the word is to swap your letters for decorative characters that are still text. The studio has 18 styles, four of them script-labelled. Each card shows whether the letters work on older phones or may turn into boxes.
+</p>
+<p>
+For a four-letter word the character cost is small, but the capital matters: the mixed-case styles keep the L, the lowercase styles lose it, and the two look like different designs. The styled word will not match a search for Love, and a screen reader will read it as symbols. Keep the plain word in the caption if the post should be found or read aloud, and use the styled version as the display line. The <a href="/social-preview/">social preview</a> shows the result inside five profile cards, and the <a href="/cursive-copy-paste/">copy-paste reference</a> explains which styles are safest on older devices.
+</p>
+
+<h2 id="picking">Pick the font for the thing you are making</h2>
+<ul>
+  <li><strong>A ring or a small pendant:</strong> start with the even-stroke fonts — Italianno, Sacramento, Allura — and use lowercase if the width is tight.</li>
+  <li><strong>A tattoo:</strong> Great Vibes or Pinyon Script when the piece is large enough; Tangerine when it is not, because it is the narrowest of the fine fonts here.</li>
+  <li><strong>A card or a print:</strong> Alex Brush for a warm, brushed look, Parisienne for a thin, elegant line, and Petit Formal Script when the word is the whole design and can be wide.</li>
+  <li><strong>A wall decal:</strong> Great Vibes or Alex Brush, exported as SVG. Add bridges in the cutting software for the inside of the o and the e.</li>
+  <li><strong>A bio or a caption:</strong> skip the font and use Bold Script from the copy-paste mode, then check it in the <a href="/social-preview/">social preview</a> before posting.</li>
+</ul>
+</Page>

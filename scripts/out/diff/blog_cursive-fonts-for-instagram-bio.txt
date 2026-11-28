@@ -1,0 +1,180 @@
+=== ONLY IN USER EDIT ===
+<p> Instagram has no font setting for your bio. The cursive letters you see in other people’s bios are not a font at all — they are special characters that look like one, and that difference is why they sometimes show up as empty boxes, disappear in search, or count against your character limit in unexpected ways.
+<h2> Why there is no font menu
+<p> Instagram’s bio is a plain text field. You cannot pick a font, apply bold or italic, or change the typeface. The app uses its own font and you cannot override it. A font you download to your phone will not help either, because the bio is stored as text, not as a styled document — your reader’s phone is what draws the characters, and it does not have your font.
+<p> So how do people get cursive letters in their bios? They are not using a font. They are using different characters that happen to look cursive. Every “cursive font for Instagram” tool does the same thing: it replaces your ordinary letters with special characters drawn in a script style. The result is still text, which is why it pastes into the bio field. But those special characters are not the same as your ordinary letters, and that is where the limitations come from.
+<h2> How cursive bios work
+<p> The ordinary letter a and the cursive-looking 𝓪 are not the same letter in different fonts. They are entirely different characters. The cursive one comes from a set of mathematical symbols that happen to look like handwriting.
+<p> This matters because the characters are not interchangeable. A search for your name in ordinary letters will not find the styled version. A screen reader may skip the styled letters or read them as symbols. And you cannot apply bold or italic to them, because they are already a fixed shape. The effect works because the characters look cursive; it breaks because they are not the letters people type, search for, or expect.
+<h2> The 150-character limit
+<p> Instagram’s bio field holds 150 characters. Instagram does not publish this number in its help centre, so treat it as observed behaviour rather than a guarantee. The field may also count styled letters as more than one character each, because the special characters are stored differently from ordinary letters.
+<p> A bio that says Maya Ellis · ceramic artist in plain text is 77 characters. Style just the name and it may count as 86. Style every word and it may count as 99. On a 150-character field, that is the difference between having room for a description and not. The lesson is not “never style anything” — it is “do not style the whole bio.” The bio preview shows the character count as you type.
+<figcaption> The preview shows your bio inside real profile layouts and counts the characters before you commit. It also keeps a plain copy beside the styled one, so you have a fallback if a field rejects the special characters.
+<h2> Will it show on every phone?
+<p> Not every device can display the cursive characters. Modern phones usually can. Older Android phones, some desktop apps, and some game chat fields cannot — they show empty boxes or plain letters instead. The table below shows the styles people most often use and where each one works.
+<th> What it looks like
+<th> Where it works
+<td> Heavy cursive — the closest to joined handwriting.
+<td> Modern phones yes; older Android and some desktop apps no.
+<td> Lighter cursive.
+<td> Same as above.
+<td> Heavy cursive, lowercase only.
+<td> Same as above.
+<td> Lighter cursive, lowercase only.
+<td> Same as above.
+<td> Wide, spaced-out letters.
+<td> Nearly everywhere — but does not look like handwriting.
+<td> Letters inside circles.
+<td> Nearly everywhere.
+<td> Small uppercase-style letters.
+<td> Mixed — not reliably cursive.
+<td> Upside-down letters.
+<td> Mixed — a novelty, not a handwriting style.
+<p> If your bio has to be readable on the widest range of devices, Fullwidth and Circled are the safe choices — but neither looks like cursive. If the look matters more than the fallback, Bold Script and Script are the closest to joined handwriting, and a short styled name is less likely to hit a missing character than a whole styled sentence. Test on the oldest phone you expect your audience to use, not the newest one in the house.
+<h2> What you lose when you style text
+<th> What you lose
+<th> What to do
+<td> Styled letters do not match plain-text searches for your name.
+<td> Keep your name in plain letters somewhere in the bio; style a display line instead.
+<td> A screen reader may skip the styled letters or read them as symbols.
+<td> Put your service, location, and contact details in plain text.
+<td> Keep a plain copy in a notes app; edit that and restyle at the end.
+<td> Character space
+<td> Styled letters may count as more than one character each.
+<td> Older devices may show empty boxes instead of cursive letters.
+<td> Test on a second device; keep a plain version ready.
+<td> A styled hashtag is a different string from the plain one, so it does not join the real tag’s results.
+<h2> A bio pattern that works
+<p> The pattern that avoids all these problems is simple: one styled line, followed by plain information. Use the styled text for your name or a single display word. Use ordinary letters for what you do, where you are, and how to reach you.
+<p> 53 characters · 11 styled letters
+<p> The styled name is the accent. The plain line carries the searchable words. The final line carries the action. If the styled line has to be removed — because a field rejects it or a reader cannot parse it — the bio still works. That is the test of a good pattern: it falls back to a usable plain bio instead of collapsing into boxes.
+<li> Paste into the preview, not the app. The bio preview shows your text inside real profile layouts and counts the characters before you commit. It also keeps a plain copy beside the styled one.
+<li> Check the compatibility tag. Bold Script and Script need a modern phone; Fullwidth and Circled work almost everywhere. Choose the level that matches the devices your audience actually uses.
+<li> Watch the character count. Styled letters may count as more than one character each. A 77-character bio can become 99 once every word is styled.
+<p> The same logic applies to other platforms: Discord’s About Me holds 190 characters, YouTube’s channel description holds 1,000, TikTok’s bio holds 80, and X’s bio holds 160. The preview shows the limit for each platform and whether it is published or observed.
+<li> Unicode Consortium, UTR #25: Unicode Support for Mathematics , section 2.1: the characters used for cursive bios “are intended for use only in mathematical or technical notation.” Read November 2026.
+<li> This site’s social bio preview for the observed Instagram 150-character field and the character counter. The field behaviour was observed in November 2026; Instagram does not publish the number in its Help Centre.
+<p> No. Instagram’s bio is a plain-text field with no font menu. The only way to make the letters look cursive is to replace them with special characters that are drawn in a script style. That is why the effect survives copy and paste but fails in search, in a screen reader, and on devices that cannot display those characters.
+<p> The field stops accepting input at 150 characters in the app as observed in November 2026. Instagram does not publish the number in its Help Centre, so treat 150 as observed behaviour rather than a guarantee. Styled letters may count as more than one character each, so a bio that looks short can still hit the limit. The bio preview counts the characters as you type.
+<p> The device or app cannot display the special characters. Modern phones usually can; older Android webviews, some desktop apps, and some game chat fields cannot. If you need a style that works everywhere, Fullwidth or Circled are safer — though neither looks like handwriting. Test on the device where the bio will be read, not only on the one where you typed it.
+<p> Yes. The styled letters are different characters from the ordinary ones, so a plain-text search for your name does not match the styled version. Keep your name in ordinary letters somewhere in the bio and use the styled version as an accent, not as the only place the name appears.
+<summary> Can I use styled letters in my name or handle?
+<p> Usually not. Most platforms accept styled letters in the bio but reject them in the account name or handle, because those fields are identifiers rather than display text. Even when a field accepts them, a styled handle is harder to type, harder to dictate, and may be rejected by other apps. Keep your handle plain and style the bio.
+<summary> Is a cursive bio accessible to screen readers?
+<p> Not reliably. A screen reader may skip the styled letters, read them as symbols, or announce their technical names — and support varies by reader and language. If your bio carries information a person needs — a service, a location, a contact route — put that part in plain text. Styling a display name is a visual choice; styling the only copy of your contact details is a barrier.
+
+=== ONLY IN CURRENT SRC RENDER ===
+<p> The useful mental model is blunt: an Instagram bio is a database field with a character limit, not a small poster. The field stores characters. A font changes how characters are drawn on a particular device; Unicode substitution changes which characters they are. Instagram gives you no control over the first, so the only route to cursive-looking text is the second.
+<h2> The bio is a text field
+<p> When you set a bio in Instagram, you are typing into a plain-text field. The app applies its own interface font, which the user cannot change, and it may accept line breaks and a link, but it offers no bold, italic or typeface control. A web font cannot help, because the field does not render your CSS. A downloaded font cannot help either, because the reader’s phone does not have it and the bio is stored as characters, not as a styled document.
+<p> That is why every “cursive font for Instagram” tool does the same thing under different branding: it maps ordinary letters to Unicode characters that look like a script. The output is text. It pastes because it is text. It also stops being the ordinary letters, which is the source of every limitation in this guide.
+<h2> Why “𝓪” is a different letter
+<p> The ordinary a is U+0061, LATIN SMALL LETTER A. The bold script 𝓪 is U+1D4EA, MATHEMATICAL BOLD SCRIPT SMALL A. They are both characters; they are not the same character in a different font. The second one belongs to the Mathematical Alphanumeric Symbols block, U+1D400–U+1D7FF, and the Unicode standard is explicit about what that block is for. UTR #25, section 2.1, says the characters “are intended for use only in mathematical or technical notation; they are not intended for use in non-technical text.”
+<p> The consequences follow from that definition. A search for the ordinary spelling does not match the styled string character for character. A screen reader may announce the code point’s technical name or skip it. The app’s bold or italic control has nothing to apply, because the letter is already a distinct glyph. And because the character lives above U+FFFF, it is encoded in UTF-16 as a surrogate pair — two code units for one visible letter.
+<th> You see
+<th> What it is
+<th> Renders as text
+<th> Cost
+<td> a
+<td> U+0061, Basic Latin
+<td> Everywhere; bold and italic still apply.
+<td> None.
+<td> 𝓪
+<td> U+1D4EA, Mathematical Bold Script Small A, Plane 1
+<td> In fields that accept non-BMP characters and can reach a symbol font.
+<td> Two UTF-16 code units; not searchable as “a”; not boldable; may be announced by name.
+<td> ａ
+<td> U+FF41, Fullwidth Latin Small Letter A, BMP
+<td> Very widely; it is a fullwidth compatibility character.
+<td> Occupies a full-width cell; looks spaced out rather than handwritten.
+<td> The styled letter is not “a with a cursive font.” It is a different code point that has a cursive shape.
+<h2> The 150-character budget
+<p> Instagram’s bio field stops accepting input at 150 characters in the app as observed in November 2026. Instagram does not publish that number in its Help Centre, so the honest description is “enforced by the field, not published” — the same wording used on the social preview page . The more important question is what the field counts. A code point is one Unicode character; a UTF-16 code unit is the storage unit, and a Plane-1 letter uses two of them. A counter that counts code points will show 77 for a string that a counter counting code units shows as 99.
+<th> Bio
+<th> Code points
+<th> UTF-16 units
+<th> What changed
+<td> Plain name and plain line: Maya Ellis · ceramic artist
+<td> 77
+<td> 77
+<td> Nothing; every character is BMP.
+<td> Styled name, plain body: 𝓜𝓪𝔂𝓪 𝓔𝓵𝓵𝓲𝓼 · ceramic artist
+<td> 77
+<td> 86
+<td> Nine BMP letters became Plane-1 letters; nine extra UTF-16 units.
+<td> Every word styled: 𝓜𝓪𝔂𝓪 𝓔𝓵𝓵𝓲𝓼 · 𝓬𝓮𝓻𝓪𝓶𝓲𝓬 𝓪𝓻𝓽𝓲𝓼𝓽
+<td> 77
+<td> 99
+<td> Twenty-two extra units; the visible length is unchanged.
+<td> Long plain bio (a full sentence)
+<td> 138
+<td> 138
+<td> Twelve code points of headroom, no styled letters.
+<td> Counts measured with code-point and UTF-16 lengths; line breaks are included. Instagram’s internal counting method is not documented, so test the exact string in the field.
+<p> The practical lesson is not “never style anything.” It is “do not style the whole bio.” A styled name costs nine extra storage units in the example above; a fully styled bio costs twenty-two. On a 150-unit field, that is the difference between an extra line of plain description and no room for it. The bio preview shows the code-point count and the remaining budget as you type.
+<figcaption> The preview counts code points, not UTF-16 units — 44 of 150 in this example — and says so beneath the meter. It also keeps a plain copy beside the styled one, because the same string has to survive a field that rejects non-BMP characters.
+<h2> Which styles render where
+<p> The four script styles are the ones people mean by “cursive.” Three of them live almost entirely in Plane 1; one is mixed. The distinction matters because a device that renders capitals may still fail on lowercase, and a device that renders a short word may fail on a long one when the field starts trimming.
+<th> Letters / block
+<th> Compatibility
+<th> What to expect
+<td> 52 letters; 52 in Plane 1, 0 in the BMP (Mathematical Alphanumeric Symbols)
+<td> Needs a symbol font
+<td> The heaviest script; all 52 letters are Plane 1.
+<td> 52 letters; 41 in Plane 1, 11 in the BMP (Mathematical Alphanumeric Symbols)
+<td> Needs a symbol font
+<td> A lighter script with 11 BMP letters, mostly capitals and a few lowercase.
+<td> 26 letters; 26 in Plane 1, 0 in the BMP (Mathematical Alphanumeric Symbols)
+<td> Needs a symbol font
+<td> Lowercase only; all 26 letters are Plane 1.
+<td> 26 letters; 23 in Plane 1, 3 in the BMP (Mathematical Alphanumeric Symbols)
+<td> Needs a symbol font
+<td> Lowercase only; 23 Plane 1, 3 BMP.
+<td> 62 letters; all BMP (Halfwidth and Fullwidth Forms)
+<td> Widely supported
+<td> Renders nearly everywhere, but reads as spaced-out capitals rather than handwriting.
+<td> 62 letters; all BMP (Enclosed Alphanumerics)
+<td> Widely supported
+<td> Letters and digits inside circles; BMP and widely available.
+<td> 27 letters; all BMP (Phonetic Extensions)
+<td> Mixed support
+<td> Built from phonetic letters; not a true small cap and not reliably script-like.
+<td> 60 letters; 1 in Plane 1, 59 in the BMP (Basic Latin)
+<td> Needs a symbol font
+<td> A novelty reversal; mixed blocks and mixed support.
+<td> Plane 1 = above U+FFFF; each character is a surrogate pair in UTF-16. Compatibility labels follow the tiers used across this site: widely supported, needs a symbol font, mixed support.
+<p> If the bio has to be readable on the widest range of devices, Fullwidth and Circled are the safe choices — but neither looks like cursive. If the look matters more than the fallback, Bold Script and Script are the closest to a joined hand, and a short styled name is less likely to hit a missing glyph than a whole styled sentence. Test on the oldest phone you expect your audience to use, not the newest one in the house.
+<h2> What styled text costs
+<th> Cost
+<th> Mitigation
+<td> The styled letters are different characters, so a plain-text search does not match them.
+<td> Keep the searchable name in plain letters; style a display line instead.
+<td> A screen reader may read the technical name or skip the character.
+<td> Put service, location and contact details in plain text.
+<td> Keep a plain copy in a note; edit the plain version, restyle at the end.
+<td> Length
+<td> Plane-1 letters can use two UTF-16 units each.
+<td> Older devices may show boxes or plain letters.
+<td> Test on a second device; keep a plain variant ready.
+<td> A styled hashtag is a different string from the plain one, so it does not join the plain tag’s results.
+<td> None of these costs is visible in a screenshot, which is why a bio that looks right can still fail the job it was written for.
+<h2> A better bio pattern
+<p> The pattern that survives all six costs is one styled line, followed by plain information. Use the styled text for the name or a single display word; use ordinary letters for what you do, where you are and how to reach you. The example below is 53 code points and 62 UTF-16 units, which leaves most of the field free for a description:
+<p> 53 code points · 62 UTF-16 units · 11 styled letters
+<p> The styled name is the accent. The plain line carries the searchable words. The final line carries the action. If the styled line has to be removed — because a field rejects it or a reader cannot parse it — the bio still works. That is the test of a good pattern: it degrades to a usable plain bio instead of collapsing into boxes.
+<li> Paste into the preview, not the app. The bio preview shows the string inside five profile layouts and counts it before you commit. It also keeps a plain copy beside the styled one.
+<li> Read the compatibility tag. Bold Script and Script are Plane 1; Fullwidth and Circled are BMP. Choose the tier that matches the devices your audience actually uses.
+<li> Check the count twice. The preview counts code points; a platform field may count UTF-16 units. A 77-code-point bio can be 99 units once the letters are styled.
+<p> The same logic applies to the other fields: Discord’s 190-character About Me is published in its Custom Profiles help article, YouTube’s 1,000-character channel description is published in the Data API reference, while the TikTok 80 and X 160 limits are enforced by the fields without a published number. The preview labels each one as published or observed so the number is not mistaken for a promise.
+<li> Unicode Consortium, UTR #25: Unicode Support for Mathematics , section 2.1: Mathematical Alphanumeric Symbols “are intended for use only in mathematical or technical notation; they are not intended for use in non-technical text.” Read November 2026.
+<li> Unicode Consortium, code chart U1D400 , Mathematical Alphanumeric Symbols (U+1D400–U+1D7FF). Read November 2026.
+<li> This site’s social bio preview for the observed Instagram 150-character field, the code-point counter and the published/observed labels on the other platforms. The field behaviour was observed in November 2026; Instagram does not publish the number in its Help Centre.
+<li> Character counts for the sample bios were measured with JavaScript [...string].length (code points) and string.length (UTF-16 code units), including line breaks.
+<p> No. Instagram’s bio is a plain-text field with no font menu. The only way to make the letters look cursive is to replace them with different Unicode characters that are drawn in a script style. That is why the effect survives copy and paste but fails in a font menu, a search box or a screen reader.
+<p> The field stops accepting input at 150 characters in the app as observed in November 2026; Instagram does not publish the number in its Help Centre, so treat 150 as a product behaviour rather than a contract. Styled letters may consume more than one slot if the field counts UTF-16 code units, because most script characters sit above U+FFFF and are encoded as surrogate pairs. The bio preview counts code points and shows the remaining budget.
+<p> The style probably uses characters from the Mathematical Alphanumeric Symbols block in Plane 1, and the device or app cannot reach a font that covers them. Modern phones usually can; older Android webviews, some desktop apps and some game chat fields cannot. A BMP style such as Fullwidth or Circled is safer, at the cost of a wider, more obviously substituted look. Test on the device where the bio will be read, not only on the one where you typed it.
+<p> Yes, if the search is matching characters. “𝓜𝓪𝔂𝓪” and “Maya” are different sequences of code points, so a plain-text search for the ordinary spelling does not match the styled string character for character. Keep the searchable part of the name in ordinary letters and use the styled version as an accent, not as the only place the name appears.
+<summary> Can I use styled letters in the name or handle field?
+<p> Usually not. Many networks accept substituted letters in the bio but reject them in the account name or handle, because those fields are identifiers rather than display text. Even when a field accepts them, a styled handle is harder to type, harder to dictate and may be rejected by integrations. Keep identifiers plain and style the bio.
+<summary> Is a Unicode cursive bio accessible?
+<p> Not reliably. A screen reader may announce the technical name of each code point, skip it, or read it as an unrelated symbol; support varies by reader and language. If the bio carries information a person needs — a service, a location, a contact route — put that part in plain text. Styling a display name is a visual choice; styling the only copy of your contact details is a barrier.

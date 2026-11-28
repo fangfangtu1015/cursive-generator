@@ -1,0 +1,73 @@
+---
+import Page from '../components/Page.astro';
+import { SITE } from '../data/site.mjs';
+
+const mailto = `mailto:${SITE.email}?subject=Cursive%20Generator`;
+---
+<Page
+  path="/contact/"
+  title="Contact Cursive Generator"
+  description="How to report a bug, request a font, correct a guide, or ask about licensing. Email only; no form, no tracking, no support queue."
+  eyebrow="Contact"
+  h1="Send a note to the desk"
+  lede="The site is a static tool, not a company with a support queue. There is no contact form and no chat widget; email is the only channel, and it reaches a person."
+  meta={['Static site', 'Email only', 'No tracking']}
+  crumbs={[{ name: 'Contact', href: '/contact/' }]}
+  related={[
+    { href: '/about/', title: 'About', text: 'How the library, the measurements and the guides are put together.' },
+    { href: '/privacy-policy/', title: 'Privacy Policy', text: 'What the site stores — and the two places data exists outside the tab.' },
+    { href: '/terms-of-service/', title: 'Terms of Service', text: 'Acceptable use, output ownership and the font licences.' },
+  ]}
+>
+  <Fragment slot="tool">
+    <div class="post-kit">
+      <div class="post-kit-copy">
+        <p>Before you write</p>
+        <p class="post-kit-title">A URL and a screenshot save a day</p>
+        <p>Most reports can be answered from the page address, the browser, the font or style you chose, and what you expected to see instead. The checklist below is the short version.</p>
+      </div>
+      <div class="post-kit-links">
+        <a class="post-kit-link" href={mailto}><strong>Email</strong><span>{SITE.email}</span></a>
+        <a class="post-kit-link" href="#include"><strong>Checklist</strong><span>What to include</span></a>
+        <a class="post-kit-link" href="/privacy-policy/"><strong>Privacy</strong><span>What happens to your mail</span></a>
+      </div>
+    </div>
+  </Fragment>
+
+  <h2 id="address">The address</h2>
+  <p>Write to <a href={mailto}>{SITE.email}</a>. It is a plain mailbox, not a ticketing system: there is no autoresponder, no ticket number and no satisfaction survey. Replies are manual and usually take a few days. If your message is about a page that is currently broken, say so in the subject line; those get read first.</p>
+  <div class="note plain">
+    <p><strong>One address, several jobs.</strong> Bug reports, source corrections, font suggestions and licensing questions all go to the same place. Put the category in the subject — <em>Bug</em>, <em>Correction</em>, <em>Font</em> or <em>Licence</em> — and the message will be easier to route.</p>
+  </div>
+
+  <h2 id="include">What to include</h2>
+  <p>A useful report is reproducible. The exact page address matters because the site has sixteen tool pages and five guides, and the same symptom can have different causes on each. The browser and device matter because font fallback, canvas export and clipboard behaviour are all browser-specific. The font or Unicode style matters because a missing glyph and a broken join are not the same bug.</p>
+  <div class="table-wrap">
+    <table class="compare-table">
+      <thead><tr><th>Report</th><th>Include</th><th>Helpful extra</th></tr></thead>
+      <tbody>
+        <tr><td><strong>A visual bug</strong></td><td>Page URL, browser and version, operating system, the font or style selected.</td><td>A screenshot with the whole window, not only the broken corner.</td></tr>
+        <tr><td><strong>An export problem</strong></td><td>PNG or SVG, the export size and background, and whether the preview looked correct.</td><td>The downloaded file, if it is small enough to attach.</td></tr>
+        <tr><td><strong>A rendering problem</strong></td><td>The exact string, the app or device where it failed, and what appeared instead (box, blank, different letter).</td><td>A photo of the second device, since the bug may not reproduce on yours.</td></tr>
+        <tr><td><strong>A source correction</strong></td><td>The page, the sentence, and a link to the source that contradicts it.</td><td>The year and the relevant passage, so the correction can be checked quickly.</td></tr>
+      </tbody>
+      <tfoot><tr><td colspan="3">Do not send passwords, private documents or anything you would not put in an ordinary email. The tool never needs them.</td></tr></tfoot>
+    </table>
+  </div>
+
+  <h2 id="corrections">Corrections and sources</h2>
+  <p>The guides cite their sources, date their claims and label numbers as published or observed. If a sentence overstates what a source says, that is a bug in the editorial layer and worth reporting. The most useful correction names the page, quotes the sentence and links to a primary source — a standards document, a licence, a publisher&rsquo;s own page or a peer-reviewed paper — rather than a secondary summary of it.</p>
+  <p>Corrections that change a factual claim are applied to the article and noted in its updated date. Corrections of tone or preference are read but not always acted on; a guide written for a general reader will not sound like every reader&rsquo;s internal voice.</p>
+
+  <h2 id="fonts">Font requests</h2>
+  <p>Suggestions are welcome if the face is available under an open licence that permits self-hosting and commercial use. Send the family name, the source (Google Fonts or the designer&rsquo;s repository), the licence, and one example of the lowercase alphabet. A screenshot is not enough to judge whether the joins are real; a font file or a specimen with the full alphabet is.</p>
+  <p>Commercial fonts cannot be added, even as a preview. The site does not accept pirated files, &ldquo;free for personal use&rdquo; fonts that forbid commercial output, or fonts whose licence is unclear. If a foundry wants a face included, the licence terms need to allow the site to serve the WOFF2 files itself.</p>
+
+  <h2 id="licensing">Licensing questions</h2>
+  <p>The short answer is in the <a href="/terms-of-service/">terms</a>: the {SITE.name} fonts are open-licence families, and images you set with them may be used commercially, subject to the font&rsquo;s licence and to any rights in the names or logos you supply. The site cannot give legal advice or clear a trademark for you. For a logo, a product label or a tattoo, check the font&rsquo;s licence text and, where the stakes justify it, ask a lawyer.</p>
+  <p>If the question is about redistributing a font file rather than an image, say which family and what you intend to do with it. The answer depends on the licence: the SIL Open Font License and the Apache License both allow redistribution under conditions, and neither allows the typeface to be sold as a typeface by itself.</p>
+
+  <h2 id="privacy">What happens to your email</h2>
+  <p>Your message is read by a person and kept only as long as needed to answer the thread. It is not added to a mailing list, sold, or fed into a customer database. The site itself does not log the message; your email provider and the mailbox provider handle it under their own policies. The <a href="/privacy-policy/">privacy policy</a> covers the rest of the site, including the fact that the tools never upload the text you type.</p>
+  <p>If you are reporting a problem with a child&rsquo;s use of the site, say so and avoid sending the child&rsquo;s name or contact details. A page URL and a description of the problem are enough.</p>
+</Page>

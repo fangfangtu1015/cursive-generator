@@ -1,0 +1,214 @@
+---
+import Page from '../components/Page.astro';
+import Generator from '../components/Generator.astro';
+import { FONT_BY_SLUG, MEASURED, OVERHANG, SITE, ALL_FONTS } from '../data/site.mjs';
+
+const order = [
+  'pacifico', 'permanentmarker', 'rocksalt', 'kaushanscript', 'yellowtail', 'grandhotel',
+  'courgette', 'satisfy', 'marckscript', 'caveat', 'greatvibes', 'italianno',
+];
+const fonts = order.map((slug) => FONT_BY_SLUG[slug]);
+const rows = fonts.map((f) => ({ f, m: MEASURED[f.slug], o: OVERHANG[f.slug] }));
+const by = Object.fromEntries(rows.map((r) => [r.f.slug, r]));
+const gauge = rows.map((r) => ({ slug: r.f.slug, family: r.f.family, cap: r.m.capHeight, xh: r.m.xHeight }));
+
+const inkSpanMax = [...rows].sort((a, b) => b.o.inkSpan - a.o.inkSpan)[0];
+const inkSpanMin = [...rows].sort((a, b) => a.o.inkSpan - b.o.inkSpan)[0];
+const xMax = [...rows].sort((a, b) => b.m.ratio - a.m.ratio)[0];
+const xMin = [...rows].sort((a, b) => a.m.ratio - b.m.ratio)[0];
+const lineMax = [...rows].sort((a, b) => b.o.lineBox - a.o.lineBox)[0];
+
+const note = {
+  permanentmarker: 'Felt-tip weight with almost no contrast, and the shortest ink span here. The set’s least fragile outline.',
+  pacifico: 'Rounded brush, thick joins, widest ink span of any face on the site. Familiar to the point of being a default.',
+  rocksalt: 'Scratchy printing rather than a joined hand; the texture is the look and the first thing to clog at small sizes.',
+  kaushanscript: 'Upright brush with a pointed entry. High x-height for a script, so it survives reduction better than most.',
+  yellowtail: 'Flat-brush sign painter. Medium contrast, 26 of 26 letters carry an exit stroke.',
+  grandhotel: 'Retro flat brush with a compact body; 25 of 26 lowercase letters reach the next one.',
+  courgette: 'Schoolbook-modern hybrid: the steadiest lowercase here after Permanent Marker, with 20 of 26 exit strokes.',
+  satisfy: 'Soft brush script with a generous x-height and 24 of 26 exits. Reads as handwriting rather than engraving.',
+  marckscript: 'Gentle connected hand, low contrast, 24 of 26 exits. A quieter choice than Pacifico at the same weight.',
+  caveat: 'Fast handwriting: 26 letters cross their advance, but only 2 start their ink at the origin, so the joins are implied.',
+  greatvibes: 'Formal engraved script with long ascenders. The hairlines thin out below roughly 40 px on screen.',
+  italianno: 'Fine copperplate with the smallest body of the twelve. Elegant at display size, the first to fail as a small mark.',
+};
+
+const faq = [
+  {
+    "q": "Is it legal to use a Google Font in a tattoo?",
+    "a": "<p>Yes. All 28 fonts on this site are under the SIL Open Font License 1.1 or the Apache License 2.0, and both allow commercial use of the lettering, including a tattoo you pay for. The licence restricts selling or redistributing the font <em>file</em> as a font — it doesn't restrict a tattoo of words set in it. Your artist may still redraw the letters to suit the placement, which is normal and doesn't require anyone's permission. This is a summary of the licences, not legal advice.</p>"
+  },
+  {
+    "q": "Which cursive font is best for a small tattoo?",
+    "a": "<p>A small tattoo needs a font with large, even lowercase letters and low contrast between thick and thin strokes — both decide how much ink survives when the design is shrunk. In this set, Permanent Marker is the safest pick: it has the largest lowercase and almost no contrast, so nothing fragile disappears at small sizes. Great Vibes and Italianno sit at the other end — beautiful on a certificate, risky at two centimetres. Run the ink gauge at the size you actually want before deciding.</p>"
+  },
+  {
+    "q": "How do I preview a tattoo at its real size?",
+    "a": "<p>A screen can't be trusted for physical size — screen pixels don't map to millimetres. Export the word as a PNG at 4&times;, print it at 100&nbsp;% on paper, cut it out, and hold it against the skin. The sizing section above tells you where to put the slider for a given printed height.</p>"
+  },
+  {
+    "q": "Can I give the generated PNG to my artist as a stencil?",
+    "a": "<p>Give it as a <em>reference</em>, not as a finished stencil. A stencil is line art at the artist's own line weight, usually mirrored for transfer, produced from a clean black-on-white drawing. The transparent PNG shows the lettering; the SVG keeps it editable so the artist can adjust joins, spacing and thin strokes without redrawing from scratch. Tell them the font name and show the licence in the studio footer if they ask.</p>"
+  },
+  {
+    "q": "Why does this page open on a dark background?",
+    "a": "<p>Because ink on skin is a dark mark on a mid-tone surface, not a black word on white paper. The studio loads with the Ink background and cream ink so you judge the joins and thin strokes the way they'll read on a body. Switch the background to <strong>Clear</strong> before exporting a file you'll place in a document, or to <strong>Paper</strong> for a print reference.</p>"
+  }
+];
+---
+<Page
+  path="/cursive-tattoo-font-generator/"
+  title="Cursive Tattoo Font Generator: Preview Scripts at Ink Weight"
+  description="Preview 12 tattoo-ready cursive fonts on an ink background, measure the thinnest stroke at your chosen tattoo height in millimetres, and export a transparent PNG or an editable SVG."
+  eyebrow={"The stencil table"}
+  lede={"Twelve fonts chosen because they stand a chance of surviving ink, shown dark-on-light the way a stencil reads. The gauge below measures the thinnest stroke in each font and tells you how wide it will be in millimetres at the tattoo height you choose — so \"fine line\" becomes a number you can show your artist, not just an adjective."}
+  meta={["12 script faces","Ink gauge in millimetres","Transparent PNG + SVG","Nothing uploaded"]}
+  crumbs={[{ name: 'Cursive Tattoo Font Generator', href: '/cursive-tattoo-font-generator/' }]}
+  faq={faq}
+  app={{ features: ['12 tattoo-suited scripts with a dark ink default preview', 'Live ink gauge measuring the thinnest horizontal stroke of each face', 'Hairline reported in millimetres at 15, 20, 30 or 40 mm cap height', 'Transparent PNG at 2x, 3x or 4x and SVG with outlines embedded', 'Cap height, x-height and exit-stroke counts read from the font files', 'Click any gauge row to load that face in the studio'] }}
+  related={[
+    { href: '/font-compare/', title: 'Font Comparator', text: 'The same word in all 28 faces at one size, if you want to widen the shortlist.' },
+    { href: '/cursive-alphabet/', title: 'Cursive Alphabet', text: 'Single letters and full alphabets, useful for initials and placement tests.' },
+    { href: '/cursive-worksheet/', title: 'Cursive Worksheet', text: 'Four-line practice sheets if you want to draw the lettering yourself first.' },
+  ]}
+  h1={"Cursive Tattoo Font Generator"}
+>
+  <Fragment slot="tool">
+    <Generator
+      id="tattoo"
+      mode="font"
+      titleId="tattooTitle"
+      kickerNo="01"
+      kickerText="The stencil table"
+      title="Twelve faces, judged as ink."
+      defaultText="Luna"
+      label="Word or name for the tattoo"
+      chips={['Luna', 'Stay Wild', 'Serenity', 'Memento']}
+      fonts={fonts}
+      bg="ink"
+      color="#F7F2E9"
+      size={84}
+      max={40}
+      fontNote={`These are ${fonts.length} of the ${ALL_FONTS.length} families on the site, filtered to faces with a plausible ink build. The dark canvas is a preview choice, not an export: switch the background to Clear for a transparent PNG or SVG.`}
+    />
+  </Fragment>
+<h2 id="hairline">The thinnest line decides whether your tattoo survives</h2>
+<p>
+Every font on this page is drawn with a thick stroke and a thin one. The thick stroke is the body of the letter; the thin one — the hairline — is what connects into the next letter, enters a curve, or finishes a tail. On a screen at 80&nbsp;px that hairline is a crisp line. In skin it is a channel of ink that the body will blur at the edges, and the finer it is, the more of the finished tattoo depends on how your artist works rather than on the font you chose.
+</p>
+<p>
+That is the whole problem with picking a tattoo font from a preview: the preview shows the ideal drawing, at a size where every hairline is visible. A tattoo is smaller than the preview, on a surface that moves and heals, laid down by a needle that has a minimum line it can draw cleanly. The font can't solve that — but it can make it better or worse, and three things decide which way it goes:
+</p>
+<ul>
+<li><strong>Lowercase size</strong> — how much of the word is readable body text rather than flourish. Permanent Marker keeps its lowercase large (a ratio of 0.80), so the letters stay readable when the whole design is shrunk. Great Vibes sits at 0.44, and its lowercase turns into a row of fine bumps first.</li>
+<li><strong>Stroke contrast</strong> — the gap between the thick and thin strokes. Low-contrast fonts lose little when the needle thickens the thin stroke; high-contrast pointed-pen fonts lose their whole character.</li>
+<li><strong>Vertical span</strong> — how tall the font stands from the highest capital to the lowest descender. It runs from 0.76&nbsp;em in Permanent Marker to 1.40&nbsp;em in Pacifico, which is why two fonts at the same point size occupy very different amounts of skin.</li>
+</ul>
+<p>
+The gauge below measures the second of those directly — rather than guessing at "fine" and "heavy", it draws the letters and measures the narrowest stroke.
+</p>
+<h2 id="faces">The twelve fonts, and what each is for</h2>
+<p>
+Twelve is still a lot to choose from, so here is what actually separates them — written for the tattoo, not for the font catalogue.
+</p>
+<div class="table-wrap">
+<table class="compare-table">
+<thead>
+<tr><th>Font</th><th>What it does as a tattoo</th></tr>
+</thead>
+<tbody>
+<tr>
+<td><span style="font-family:'Pacifico';font-size:21px">Pacifico</span></td>
+<td>Rounded brush with thick joins. Easy to read, holds up well at small sizes — but so widely used that it may not feel uniquely yours.</td>
+</tr>
+<tr>
+<td><span style="font-family:'Permanent Marker';font-size:21px">Permanent Marker</span></td>
+<td>Felt-tip weight with almost no contrast between thick and thin. The least fragile font here, and the safest pick for a small tattoo.</td>
+</tr>
+<tr>
+<td><span style="font-family:'Rock Salt';font-size:21px">Rock Salt</span></td>
+<td>Scratchy hand-printing rather than a joined hand. The texture is the look — and the first thing to clog when the design gets small.</td>
+</tr>
+<tr>
+<td><span style="font-family:'Kaushan Script';font-size:21px">Kaushan Script</span></td>
+<td>Upright brush with a pointed entry. Survives being shrunk better than most scripts, so it works for a tattoo that has to stay legible at a small size.</td>
+</tr>
+<tr>
+<td><span style="font-family:'Yellowtail';font-size:21px">Yellowtail</span></td>
+<td>Flat-brush sign-painter hand, medium contrast, every letter joining the next. A balanced middle choice.</td>
+</tr>
+<tr>
+<td><span style="font-family:'Grand Hotel';font-size:21px">Grand Hotel</span></td>
+<td>Retro flat brush with a compact body and near-full joins. Reads as vintage signage.</td>
+</tr>
+<tr>
+<td><span style="font-family:'Courgette';font-size:21px">Courgette</span></td>
+<td>Modern schoolbook hand. The steadiest lowercase after Permanent Marker — a quiet, readable choice.</td>
+</tr>
+<tr>
+<td><span style="font-family:'Satisfy';font-size:21px">Satisfy</span></td>
+<td>Soft brush script that reads as handwriting rather than engraving. Generous lowercase keeps it legible.</td>
+</tr>
+<tr>
+<td><span style="font-family:'Marck Script';font-size:21px">Marck Script</span></td>
+<td>Gentle connected hand, low contrast. A quieter alternative to Pacifico at a similar weight.</td>
+</tr>
+<tr>
+<td><span style="font-family:'Caveat';font-size:21px">Caveat</span></td>
+<td>Fast handwriting look, but the letters don't truly join — the connections are implied, not drawn. Fine for a word, weaker for a joined script tattoo.</td>
+</tr>
+<tr>
+<td><span style="font-family:'Great Vibes';font-size:21px">Great Vibes</span></td>
+<td>Formal engraved script with long ascenders. Beautiful at large size, but the hairlines thin out and disappear below roughly 40&nbsp;px — risky for a small tattoo.</td>
+</tr>
+<tr>
+<td><span style="font-family:'Italianno';font-size:21px">Italianno</span></td>
+<td>Fine copperplate with the smallest body of the twelve. Elegant at display size, and the first to fail as a small mark — keep it large.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="sizing">Sizing the preview so it matches your tattoo</h2>
+<p>
+The size slider in the studio is a font size, not a tattoo size — a 20&nbsp;mm capital in the design is not "20&nbsp;mm of PNG". The table below tells you where to put the slider for a given printed height, so you can match the preview to the real tattoo before you export.
+</p>
+<div class="table-wrap">
+<table class="compare-table">
+<thead>
+<tr><th>Printed cap height</th><th class="num">Permanent Marker</th><th class="num">Pacifico</th><th class="num">Italianno</th></tr>
+</thead>
+<tbody>
+<tr><td>15 mm</td><td class="num">60 px</td><td class="num">50 px</td><td class="num">77 px</td></tr>
+<tr><td>20 mm</td><td class="num">80 px</td><td class="num">67 px</td><td class="num">102 px</td></tr>
+<tr><td>25 mm</td><td class="num">100 px</td><td class="num">84 px</td><td class="num">128 px</td></tr>
+</tbody>
+</table>
+</div>
+<p class="src">
+Values assume a 4&times; PNG export at 300&nbsp;dpi. Round the slider up rather than down — a slightly larger print is easier to judge than a clipped one. For fonts not shown here, pick the closest match by weight: a heavy font behaves like Permanent Marker, a fine one like Italianno.
+</p>
+<p>
+The slider stops at 140&nbsp;px, which is roughly 42&nbsp;mm of cap height in Pacifico and 27&nbsp;mm in Italianno. For anything larger, export the SVG instead and set the width in your layout program — vector strokes don't pixelate. The PNG ceiling exists because a 4&times; raster of a long phrase is already a large file; it's not a limit on how big the tattoo can be.
+</p>
+<p>
+Leave vertical room in the document as well. Some of these fonts have capitals and descenders that run well past the line — Rock Salt is the tallest — so if the PNG sits in a fixed-height cell, the flourish can collide with whatever is above or below it.
+</p>
+<figure> <div class="shot"><img src="/images/tattoo-studio.png" alt="The tattoo font studio with Luna set in Pacifico in cream ink on a dark canvas, the size and ink controls below it, and a gallery of twelve faces showing the same word" width="1090" height="820" loading="lazy"></div> <figcaption>The studio opens on ink, not paper: the same word in Pacifico at 84&nbsp;px, with the twelve-font gallery beneath it. The hairline figures for each face are measured in the gauge below rather than asserted in the copy.</figcaption> </figure> 
+<h2 id="handoff">What to hand the artist</h2>
+<p>
+The useful artefact is not a screenshot of this page. It's a file with no background, no drop shadow and no compression artefacts, plus the name of the font and the word spelled exactly as it should be tattooed. Press <strong>PNG</strong> for that file at 3&times; or 4&times;. Press <strong>SVG</strong> if the artist wants to edit the joins or the spacing — the SVG keeps the word as text with the outlines embedded, and opens in Illustrator, Affinity or Inkscape without the font installed.
+</p>
+<ul>
+<li><strong>Spelling and case.</strong> Set the name in the case you want tattooed. Script capitals aren't interchangeable with the lowercase forms, and a font can't fix a missing letter after the fact.</li>
+<li><strong>Mirroring.</strong> A stencil is usually transferred in reverse. That's the artist's step, not yours — don't flip the PNG before sending it, or the two of you will be working from different references.</li>
+<li><strong>Placement.</strong> A flat preview can't show how the word will curve around a collarbone or an ankle. Take a printed cut-out to the consultation and let the artist redraw the baseline if the placement needs it.</li>
+<li><strong>Licence.</strong> The studio footer names the designer and the licence for the selected font. The OFL and Apache licences both permit commercial tattoo work, and having the name ready saves the artist a search.</li>
+</ul>
+<h2 id="limits">What this page can't decide for you</h2>
+<p>
+It can't tell you whether the word will still mean the same thing in ten years, and it can't measure a needle. What it can do is replace one vague conversation ("I want something delicate") with two specific ones: the font, by name, and the hairline, in millimetres at your chosen height. If the number is smaller than the line your artist is comfortable laying down, the answer isn't a different preview setting — it's a heavier font or a bigger design.
+</p>
+<p>
+If what you want is a <em>signature</em> rather than a tattoo, the <a href="/cursive-signature-generator/">signature generator</a> narrows the same library to document-grade scripts. If you want to draw the letters yourself and use the font only as a model, the <a href="/cursive-worksheet/">worksheet maker</a> prints four-line practice sheets derived from the same measurements.
+</p>
+</Page>

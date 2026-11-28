@@ -1,0 +1,15 @@
+import { chromium } from 'playwright-core';
+const EXE = 'C:/Users/admin/AppData/Local/ms-playwright/chromium_headless_shell-1208/chrome-headless-shell-win64/chrome-headless-shell.exe';
+const browser = await chromium.launch({ executablePath: EXE });
+const page = await browser.newPage({ viewport: { width: 1440, height: 1200 }, deviceScaleFactor: 2 });
+await page.goto('http://localhost:4321/cursive-font-finder/', { waitUntil: 'networkidle' });
+await page.evaluate(() => document.fonts.ready);
+await page.waitForTimeout(500);
+const card = page.locator('[data-finder]');
+await card.scrollIntoViewIfNeeded();
+await page.waitForTimeout(300);
+const box = await card.boundingBox();
+console.log('box', JSON.stringify(box));
+await card.screenshot({ path: 'public/images/font-finder.png' });
+console.log('saved');
+await browser.close();

@@ -1,0 +1,97 @@
+---
+import Page from '../components/Page.astro';
+import AlphabetPanel from '../components/AlphabetPanel.astro';
+import { ALL_FONTS, GROUPS, OVERHANG } from '../data/site.mjs';
+
+const letters = 'abcdefghijklmnopqrstuvwxyz'.split('');
+const letterStats = letters.map((ch) => ({
+  ch,
+  exit: ALL_FONTS.filter((f) => (f.m.sb[ch]?.rsb ?? 0) < 0.02).length,
+  entry: ALL_FONTS.filter((f) => (f.m.sb[ch]?.lsb ?? 0) < 0.02).length,
+}));
+const hardestExits = [...letterStats].sort((a, b) => a.exit - b.exit).slice(0, 5);
+const hardestEntries = [...letterStats].sort((a, b) => a.entry - b.entry).slice(0, 5);
+const exitTop = ALL_FONTS.filter((f) => OVERHANG[f.slug].reach === 26);
+const exitLow = [...ALL_FONTS].sort((a, b) => OVERHANG[a.slug].reach - OVERHANG[b.slug].reach)[0];
+const latinOnly = ALL_FONTS.filter((f) => !f.ext.length);
+const groupRows = Object.keys(GROUPS).map((g) => {
+  const fs = ALL_FONTS.filter((f) => f.group === g);
+  const avg = (get) => fs.reduce((a, f) => a + get(f), 0) / fs.length;
+  return {
+    id: g,
+    label: GROUPS[g].label,
+    n: fs.length,
+    exit: avg((f) => OVERHANG[f.slug].reach).toFixed(1),
+    entry: avg((f) => OVERHANG[f.slug].entry).toFixed(1),
+    x: (avg((f) => f.m.xHeight / f.m.capHeight) * 100).toFixed(1),
+    line: avg((f) => OVERHANG[f.slug].lineBox).toFixed(2),
+  };
+});
+
+const faq = [
+  {
+    "q": "Is there one cursive alphabet?",
+    "a": "<p>No. Cursive just means the letters are joined — the actual shapes come from different writing models like Palmer, Zaner-Bloser, D&rsquo;Nealian, or Copperplate. Each of the 28 fonts in the panel is one such model, so there are 28 different lowercase f shapes on this page, not one with variations. For the history behind these models, see <a href=\"/blog/cursive-writing-practice/\">the practice guide</a>.</p>"
+  },
+  {
+    "q": "Why are the join dots only on the lowercase letters?",
+    "a": "<p>Because that is where joins happen. A capital is usually drawn as a standalone shape with its own flourish, and a digit is never expected to connect to anything. The dots on the lowercase grid show the two places a connection can exist: the left edge, where a previous letter can arrive, and the right edge, where the next letter can attach.</p>"
+  },
+  {
+    "q": "Why does an accented letter look like it came from another font?",
+    "a": "<p>Because it did. A few fonts only cover basic Latin letters, so characters like č, ł or đ are not in the file at all. The browser draws them with the next available font, which is why a single letter can look different from the rest. The <a href=\"/cursive-font-generator/\">generator</a> flags the specific characters a font is missing before you export.</p>"
+  },
+  {
+    "q": "Can I copy the letters from this page into a bio?",
+    "a": "<p>No — and that is on purpose. The panel draws the letters with real font files, so the text underneath is still ordinary a, b, c. Copying it would paste ordinary letters. If you need styled text in a plain-text field, use <a href=\"/cursive-copy-paste/\">the copy-paste page</a>, which swaps in decorative characters that look similar. If you need an image, export from the studio.</p>"
+  },
+  {
+    "q": "How do I practise this alphabet on paper?",
+    "a": "<p>Use the <a href=\"/cursive-worksheet/\">printable worksheet</a>, which sets the same fonts on four-line guides at A4 or Letter size. The order that works is not A to Z: start with letters built from the same stroke — i, u, w, then e, l, b — because the joins repeat. The alphabet grid is a reference for recognising a shape, not a practice sequence.</p>"
+  }
+];
+---
+<Page
+  path="/cursive-alphabet/"
+  title="Cursive Alphabet: A–Z in 28 Fonts, With Join Points"
+  description="Every capital, lowercase letter and figure in 28 real cursive fonts, with entry and exit strokes marked from the font files. Switch typeface, inspect the joins, then take the family to the generator."
+  eyebrow={"The reference view"}
+  lede={"Every font draws the alphabet a little differently — the shape of a lowercase f, the loop on a capital L, the tail on a y. This page shows all 26 capitals, 26 lowercase letters, and 10 digits in each of 28 cursive fonts, side by side. Use it to find a font whose letters you like, then take it to the generator to set your own text."}
+  meta={["28 typefaces","A–Z · a–z · 0–9","Entry and exit strokes marked","Switch with one click"]}
+  crumbs={[{ name: 'Cursive Alphabet', href: '/cursive-alphabet/' }]}
+  faq={faq}
+  app={{ features: ['A–Z, a–z and 0–9 in every one of the 28 cursive families', 'Entry and exit stroke markers measured from each font file', 'Typeface selector with previous and next controls', 'Deep link that carries the chosen family into the generator', 'Figures and capitals shown alongside the lowercase set', 'No page reload: glyph grids swap font family in place'] }}
+  related={[
+    { href: '/cursive-font-generator/', title: 'Font Generator', text: 'Take any family from the alphabet into a full sentence, then export it.' },
+    { href: '/cursive-letters-generator/', title: 'Letters Generator', text: 'One letter or a monogram, rendered large and exported as PNG or SVG.' },
+    { href: '/cursive-worksheet/', title: 'Cursive Worksheet', text: 'The same alphabet on four-line guides you can print and trace.' },
+  ]}
+  h1="Cursive Alphabet"
+  h1={"Cursive Alphabet"}
+>
+  <Fragment slot="tool">
+    <AlphabetPanel def="greatvibes" joins useHref="/cursive-font-generator/#studio" />
+  </Fragment>
+<h2 id="panel">How to use the panel</h2>
+<p>
+Pick a font from the menu, or use the arrows to step through the collection. The three grids — capitals, lowercase, and digits — always belong to the same font. Nothing reloads, and the letters are real text, so you can search the page and a screen reader can read it.
+</p>
+<p>
+The dots on the lowercase grid show how letters connect. A dot on the left side means the letter can receive a join from the previous letter. A dot on the right side means it can pass the join on to the next one. Both dots means the letter connects on both sides. No dots means it stands alone, even inside a word. Some fonts join every letter to the next; others join only a few. The dots tell you which is which.
+</p>
+
+<h2 id="handwriting">A font is not a handwriting system</h2>
+<p>
+In real handwriting, a letter changes depending on where it sits — an s at the start of a word is drawn differently from one in the middle. A font is simpler: each letter is one shape, and the connections come from letting neighbouring shapes overlap. That means the alphabet can show you the shapes a font offers, but not every combination those shapes will make. A capital that looks beautiful on its own may collide with the first letter of a word. The <a href="/font-compare/">comparator</a> is where you test pairs; the alphabet is where you look up a single shape.
+</p>
+
+<h2 id="capitals">Accents and missing letters</h2>
+<p>
+Most fonts here cover the basic letters and digits, so a date or a price will render in the chosen font. Accented letters are the risk: a few fonts only cover basic Latin letters, so characters like č, ł or đ will appear in a different font — the letter shows up, but it does not match the hand. If a letter looks wrong, it is probably missing from the font, not a bug in the page. Check the font&rsquo;s coverage before you commit to a name with accents, and preview the exact word rather than the alphabet.
+</p>
+
+<h2 id="next">From a letter to a finished piece</h2>
+<p>
+The button in the panel carries the current font into the studio, so a shape you like is one step from a file. From there, a whole word or sentence belongs in <a href="/cursive-font-generator/">the font generator</a>, a single initial or monogram in <a href="/cursive-letters-generator/">the letters generator</a>, and a line to practise in <a href="/cursive-worksheet/">the worksheet</a>. The alphabet is the page you come back to when a letter does not look the way you expected.
+</p>
+</Page>

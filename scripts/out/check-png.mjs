@@ -1,0 +1,18 @@
+import { chromium } from 'playwright-core';
+import { readFileSync, copyFileSync } from 'node:fs';
+const EXE = 'C:/Users/admin/AppData/Local/ms-playwright/chromium_headless_shell-1208/chrome-headless-shell-win64/chrome-headless-shell.exe';
+const browser = await chromium.launch({ executablePath: EXE });
+const ctx = await browser.newContext({ viewport: { width: 1200, height: 900 }, acceptDownloads: true });
+const page = await ctx.newPage();
+await page.goto('http://localhost:4321/signature-pad/', { waitUntil: 'networkidle' });
+const box = await page.locator('[data-sig-canvas]').boundingBox();
+await page.mouse.move(box.x + 100, box.y + 200);
+await page.mouse.down();
+for (let i = 0; i < 30; i++) await page.mouse.move(box.x + 100 + i * 15, box.y + 200 - Math.sin(i / 5) * 40, { steps: 2 });
+await page.mouse.up();
+const [d] = await Promise.all([page.waitForEvent('download'), page.click('[data-sig-png]')]);
+const p = await d.path();
+copyFileSync(p, 'scripts/out/signature-export.png');
+const b = readFileSync(p);
+console.log({ bytes: b.length, w: b.readUInt32BE(16), h: b.readUInt32BE(20), bitDepth: b[24], colorType: b[25] });
+await browser.close();

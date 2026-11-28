@@ -1,0 +1,372 @@
+---
+import Page from '../components/Page.astro';
+import Icon from '../components/Icon.astro';
+import { UNICODE, PLATFORMS, STYLE_BLOCK_BY_ID } from '../data/site.mjs';
+import { applyUnicode } from '../scripts/cursive.mjs';
+
+const toneOf = (id) => {
+  const b = STYLE_BLOCK_BY_ID[id];
+  return b.outsideBmp === 0 ? 'bmp' : b.bmpShare > 0 ? 'mixed' : 'smp';
+};
+const TONE_META = {
+  bmp: {
+    label: 'BMP safe',
+    cls: 'good',
+    note: 'Every letter sits in the Basic Multilingual Plane, the range covered by the fonts shipped with mainstream systems — the safest text for older phones and in-app browsers.',
+  },
+  smp: {
+    label: 'Plane 1',
+    cls: 'warn',
+    note: 'Every letter sits in Plane 1, above the U+FFFF line ordinary text fonts cover. A device without a reachable symbol font shows these as empty boxes.',
+  },
+  mixed: {
+    label: 'Mixed planes',
+    cls: 'bad',
+    note: 'This style borrows letters from more than one Unicode block, so one word can render some letters and box the rest — the least predictable option in a bio.',
+  },
+};
+
+const tabOrder = ['instagram', 'tiktok', 'discord', 'x', 'youtube'];
+const tabs = tabOrder.map((id) => PLATFORMS.find((p) => p.id === id));
+const bio = 'Lettering, logos & signs — commissions open.';
+const initialStyle = UNICODE.find((s) => s.id === 'bold-script');
+const initialTone = toneOf(initialStyle.id);
+const initialStyled = applyUnicode(initialStyle, bio);
+const initialCount = [...initialStyled].length;
+const initialPlatform = tabs[0];
+const firstRemaining = initialPlatform.limit - initialCount;
+const firstStatusTone = firstRemaining < 0 ? 'bad' : firstRemaining <= 15 ? 'warn' : 'good';
+const firstMeter = Math.min(100, Math.round((initialCount / initialPlatform.limit) * 100));
+
+const styleData = UNICODE.map((s) => {
+  const tone = toneOf(s.id);
+  return {
+    id: s.id,
+    name: s.name,
+    note: s.note,
+    tone,
+    toneLabel: TONE_META[tone].label,
+    toneNote: TONE_META[tone].note,
+    upper: s.upper,
+    lower: s.lower,
+    digits: s.digits,
+    reverse: !!s.reverse,
+  };
+});
+const platformData = tabs.map((p) => ({
+  id: p.id,
+  name: p.name,
+  field: p.field,
+  limit: p.limit,
+  verified: p.verified,
+  note: p.note,
+}));
+
+const bmpStyles = UNICODE.filter((s) => toneOf(s.id) === 'bmp');
+const mixedStyles = UNICODE.filter((s) => toneOf(s.id) === 'mixed');
+const smpStyles = UNICODE.filter((s) => toneOf(s.id) === 'smp');
+const bmpNames = bmpStyles.map((s) => s.name).join(' and ');
+
+const faq = [
+  {
+    "q": "Will my profile look exactly like this preview?",
+    "a": "<p>No. No tool can promise that. The profile frame here is a rough preview, and the bio text will look different on each platform because they all use their own fonts and their own line breaks. What this preview does show you is what you cannot tell from a text box: how long your styled bio really is, how it looks next to a follower count, and whether any letters will turn into empty boxes on your phone. Use it as a reality check, not a promise.</p>"
+  },
+  {
+    "q": "Why is there no font menu on any of these networks?",
+    "a": "<p>Because your bio is a plain text field, and none of these apps lets you choose a font for it. The only way to change how it looks is to swap your normal letters for fancy decorative ones — which is what the 18 styles below do. That trick has downsides: your bio will not match normal searches, screen readers will stumble over it, and older phones may show boxes instead of letters. The <a href=\"/cursive-copy-paste/\">copy-paste tool</a> explains those downsides for each style. This page shows you what they look like in a real profile.</p>"
+  },
+  {
+    "q": "Why do the name and handle stay in plain letters?",
+    "a": "<p>Because most platforms only allow regular letters, numbers, underscores and periods in those fields. Fancy letters get rejected. A styled display name sometimes slips through, but a styled handle will fail when you try to sign up or will get stripped out of your profile link. That is why we locked the sample profile. The bio is the only field where styling actually works. If you want your name to look styled, the <a href=\"/cursive-name-generator/\">name generator</a> can turn it into an image.</p>"
+  },
+  {
+    "q": "Which styles are safest for a bio?",
+    "a": "<p>Fullwidth, Circled and Small Caps work on almost every device, but they do not look cursive at all. Six styles are a mixed bag — part of a word might show up while the rest turns into boxes. Nine styles only work on newer phones and browsers, and that is where the cursive-looking ones live. Older Android and in-app browsers are where they break. Check the dot on each card, then check your own phone before you commit.</p>"
+  },
+  {
+    "q": "Does the tool store or upload the bio I type?",
+    "a": "<p>No. Everything happens in your browser. There is no account, no server, and nothing leaves your device. Your styled text goes to your clipboard and nowhere else. Reload the page and you are back to the sample bio — nothing is saved.</p>"
+  }
+];
+---
+
+<Page
+  path="/social-preview/"
+  title="Social Bio Font Preview: Instagram, TikTok, Discord & X"
+  description="Preview a cursive Unicode bio inside approximated Instagram, TikTok, Discord, X and YouTube profiles, count it against each field's real limit, and copy the styled text."
+  eyebrow={"Unicode, at profile size"}
+  lede={"You can't install a font in a bio — no network offers one, and font files don't run inside text fields. The only approach that works is swapping your letters for decorative Unicode characters. But that raises a question most tools skip: not which style looks best, but which one survives the character limit, the phone, and the app. This page gives you five platform previews, 18 styles to compare, and a counter checked against each network's limit."}
+  meta={["5 platform layouts","18 Unicode styles","Code-point counts","Nothing uploaded"]}
+  crumbs={[{ name: 'Social Bio Preview', href: '/social-preview/' }]}
+  faq={faq}
+  app={{ features: [`${tabs.length} approximated profile layouts with the bio rendered in the selected Unicode style`, `${UNICODE.length} styles tagged by Unicode plane and support level`, 'Live code-point count against all five field limits at once', 'Copy the styled bio or the plain text in one click', 'A fixed sample profile so only the bio text changes', 'No account, upload, analytics or storage'] }}
+  related={[
+    { href: '/cursive-copy-paste/', title: 'Cursive Copy and Paste', text: 'The 18 alphabets behind this preview, with the Unicode block and plane cost of every style.' },
+    { href: '/cursive-font-generator/', title: 'Cursive Font Generator', text: 'When the text has to be an image: 28 real typefaces exported as transparent PNG or SVG.' },
+    { href: '/cursive-name-generator/', title: 'Cursive Name Generator', text: 'For the name field the bio preview cannot style — a name rendered as an image, not a string.' },
+  ]}
+  h1={"Social Bio Font Preview"}
+>
+  <Fragment slot="tool">
+    <div
+      class="studio-card sp-card"
+      data-sp
+      data-styles={JSON.stringify(styleData)}
+      data-platforms={JSON.stringify(platformData)}
+      data-selected="bold-script"
+    >
+      <div class="studio-top">
+        <div>
+          <p class="kicker"><i>02</i> The bio preview</p>
+          <h2 id="spTitle">One bio, five feeds.</h2>
+        </div>
+        <p class="sp-badge">Unicode · {UNICODE.length} styles · no upload</p>
+      </div>
+
+      <noscript>
+        <p class="sp-noscript"><strong>JavaScript is off.</strong> The Instagram panel and every style sample are static below. Turn scripting on to switch platforms, update the counts and copy the styled text.</p>
+      </noscript>
+
+      <div class="sp-layout">
+        <div class="sp-stage">
+          <div class="sp-tabs" role="tablist" aria-label="Choose a platform">
+            {tabs.map((p, i) => (
+              <button
+                class="sp-tab"
+                id={`sp-tab-${p.id}`}
+                type="button"
+                role="tab"
+                aria-selected={i === 0 ? 'true' : 'false'}
+                aria-controls={`sp-panel-${p.id}`}
+                tabindex={i === 0 ? 0 : -1}
+                data-sp-tab={p.id}
+              >
+                <span>{p.name}</span>
+                <span class="sp-tab-count"><b data-sp-count-for={p.id}>{initialCount}</b>/{p.limit.toLocaleString('en-US')}</span>
+              </button>
+            ))}
+          </div>
+
+          <div class="sp-panel" id="sp-panel-instagram" role="tabpanel" aria-labelledby="sp-tab-instagram" data-sp-panel="instagram">
+            <div class="sp-feed sp-ig">
+              <div class="sp-feed-bar"><span>Instagram</span><span class="sp-feed-mode">Profile</span></div>
+              <div class="sp-feed-body">
+                <div class="sp-ig-top">
+                  <span class="sp-avatar" aria-hidden="true">ME</span>
+                  <div class="sp-ig-stats">
+                    <span><b>128</b>posts</span>
+                    <span><b>4,208</b>followers</span>
+                    <span><b>312</b>following</span>
+                  </div>
+                </div>
+                <div class="sp-ig-id"><b>Maya Ellis</b><span>@mayaellis</span></div>
+                <p class="sp-bio" data-sp-bio>{initialStyled}</p>
+                <span class="sp-link">mayaellis.example</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="sp-panel" id="sp-panel-tiktok" role="tabpanel" aria-labelledby="sp-tab-tiktok" data-sp-panel="tiktok" hidden>
+            <div class="sp-feed sp-tt">
+              <div class="sp-feed-bar"><span>TikTok</span><span class="sp-feed-mode">Profile</span></div>
+              <div class="sp-feed-body">
+                <span class="sp-avatar" aria-hidden="true">ME</span>
+                <strong class="sp-tt-handle">@mayaellis</strong>
+                <div class="sp-tt-stats">
+                  <span><b>82</b>Following</span>
+                  <span><b>12.6K</b>Followers</span>
+                  <span><b>98.2K</b>Likes</span>
+                </div>
+                <span class="sp-follow">Follow</span>
+                <p class="sp-bio" data-sp-bio>{initialStyled}</p>
+                <span class="sp-link">mayaellis.example</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="sp-panel" id="sp-panel-discord" role="tabpanel" aria-labelledby="sp-tab-discord" data-sp-panel="discord" hidden>
+            <div class="sp-feed sp-dc">
+              <div class="sp-feed-bar"><span>Discord</span><span class="sp-feed-mode">Custom profile</span></div>
+              <div class="sp-dc-banner"></div>
+              <div class="sp-feed-body">
+                <div class="sp-dc-id">
+                  <span class="sp-avatar" aria-hidden="true">ME</span>
+                  <div><b>Maya</b><span>@mayaellis</span></div>
+                </div>
+                <div class="sp-dc-about">
+                  <span class="sp-cap">About me</span>
+                  <p class="sp-bio" data-sp-bio>{initialStyled}</p>
+                </div>
+                <div class="sp-dc-roles"><span class="sp-cap">Roles</span><span class="sp-role">Member</span><span class="sp-role">Artist</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sp-panel" id="sp-panel-x" role="tabpanel" aria-labelledby="sp-tab-x" data-sp-panel="x" hidden>
+            <div class="sp-feed sp-x">
+              <div class="sp-feed-bar"><span>X</span><span class="sp-feed-mode">Profile</span></div>
+              <div class="sp-x-banner"></div>
+              <div class="sp-feed-body">
+                <span class="sp-avatar sp-x-avatar" aria-hidden="true">ME</span>
+                <div class="sp-x-id"><b>Maya Ellis</b><span>@mayaellis</span></div>
+                <p class="sp-bio" data-sp-bio>{initialStyled}</p>
+                <div class="sp-x-stats"><span><b>128</b>Following</span><span><b>4,208</b>Followers</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sp-panel" id="sp-panel-youtube" role="tabpanel" aria-labelledby="sp-tab-youtube" data-sp-panel="youtube" hidden>
+            <div class="sp-feed sp-yt">
+              <div class="sp-feed-bar"><span>YouTube</span><span class="sp-feed-mode">Channel</span></div>
+              <div class="sp-yt-banner"></div>
+              <div class="sp-feed-body">
+                <div class="sp-yt-id">
+                  <span class="sp-avatar" aria-hidden="true">ME</span>
+                  <div><b>Maya Ellis</b><span>@mayaellis · 12.4K subscribers</span></div>
+                </div>
+                <span class="sp-cap">Channel description</span>
+                <p class="sp-bio" data-sp-bio>{initialStyled}</p>
+              </div>
+            </div>
+          </div>
+
+          <p class="sp-disclaimer">Layout approximations drawn for this page, not official previews. Sample profile, links and counts are placeholders; no affiliation with any network.</p>
+        </div>
+
+        <aside class="sp-side">
+          <div class="sp-input">
+            <label for="spBio">Your bio</label>
+            <textarea class="input" id="spBio" rows="3" maxlength="1000" spellcheck="false" data-sp-input>{bio}</textarea>
+            <div class="sp-input-foot"><span><b data-sp-input-count>{[...bio].length}</b> characters typed</span><span>Name &amp; handle fixed</span></div>
+          </div>
+
+          <div class="sp-readout">
+            <p class="sp-readout-kicker"><span data-sp-platform-label>Instagram · Bio</span> · <span data-sp-limit-label>{initialPlatform.limit} max</span></p>
+            <div class="sp-readout-head">
+              <strong class="sp-readout-name" data-sp-name>{initialStyle.name}</strong>
+              <span class={`sp-tone ${initialTone}`} data-sp-tone>{TONE_META[initialTone].label}</span>
+            </div>
+            <p class="sp-readout-note" data-sp-note>{initialStyle.note}</p>
+            <div class="sp-meter"><span class={`is-${firstStatusTone}`} data-sp-meter style={`width:${firstMeter}%`}></span></div>
+            <div class="sp-count">
+              <span><b data-sp-count>{initialCount}</b> of <span data-sp-limit>{initialPlatform.limit}</span> code points</span>
+              <span class={`sp-status is-${firstStatusTone}`} data-sp-status>{firstRemaining < 0 ? `${-firstRemaining} over` : `${firstRemaining} left`}</span>
+            </div>
+            <p class="sp-count-note" data-sp-count-note>Counted as Unicode code points, not UTF-16 units. X may weight some glyphs above one; treat its bar as a lower bound.</p>
+            <p class={`sp-tone-note is-${TONE_META[initialTone].cls}`} data-sp-tone-note>{TONE_META[initialTone].note}</p>
+          </div>
+
+          <div class="sp-actions">
+            <button class="btn btn-primary" type="button" data-sp-copy><Icon name="copy" />Copy styled bio</button>
+            <button class="btn btn-secondary" type="button" data-sp-copy-plain>Copy plain</button>
+          </div>
+
+          <p class="sp-hint"><Icon name="info" />Only the bio changes. Most networks accept styled letters in a bio but reject them in the name and handle fields, so the sample profile keeps those plain.</p>
+        </aside>
+      </div>
+
+      <div class="sp-picker">
+        <div class="sp-picker-head">
+          <div>
+            <h3>{UNICODE.length} Unicode styles</h3>
+            <p>Pick a style and the preview, counts and meter update together.</p>
+          </div>
+          <div class="unicode-legend">
+            <span><i class="legend-dot"></i>BMP safe</span>
+            <span><i class="legend-dot warn"></i>Plane 1</span>
+            <span><i class="legend-dot mixed"></i>Mixed planes</span>
+          </div>
+        </div>
+        <div class="sp-styles" data-sp-styles>
+          {UNICODE.map((s) => {
+            const tone = toneOf(s.id);
+            return (
+              <button
+                class="sp-style"
+                type="button"
+                data-sp-style={s.id}
+                aria-pressed={s.id === initialStyle.id ? 'true' : 'false'}
+                aria-label={`Preview ${s.name}. ${TONE_META[tone].label}.`}
+              >
+                <span class="sp-style-sample" data-sp-style-sample={s.id}>{applyUnicode(s, bio)}</span>
+                <span class="sp-style-meta"><span>{s.name}</span><i class={`sp-dot ${tone}`} title={TONE_META[tone].label}></i></span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+    <script src="../scripts/social-preview.js"></script>
+  </Fragment>
+<h2 id="mockups">What the five cards are — and are not</h2>
+<p>
+The five panels you see are not screenshots. They are live previews built in your browser. The profile frame — avatar, follower count, buttons — is a stand-in with fake numbers, but the bio text is real. It uses the same fancy letters you would actually paste, shown with the same fonts your phone has. So if something looks broken here, it will be broken when you paste it for real.
+</p>
+<p>
+We kept the sample bio simple on purpose — just a studio name, a link, and a call to action. You are not here to admire a slogan. You are here to see how a real sentence fits into a tight space. The profile name, handle and follower count stay the same no matter what you type. Only the bio and the style change.
+</p>
+
+<h2 id="limits">Five fields, five ceilings</h2>
+<p>
+Not every platform gives you the same amount of room. Some put the number in their help docs. Others just cut you off without telling you where the line is. Here is what we found:
+</p>
+<div class="table-wrap">
+  <table class="compare-table">
+    <thead>
+      <tr><th>Platform</th><th>Field</th><th class="num">Limit</th><th>Status</th><th>What counts</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Instagram</strong></td><td>Bio</td><td class="num">150</td><td>Enforced by the field, not published</td><td>Characters in your text</td></tr>
+      <tr><td><strong>TikTok</strong></td><td>Bio</td><td class="num">80</td><td>Enforced by the field, not published</td><td>Characters in your text</td></tr>
+      <tr><td><strong>Discord</strong></td><td>About Me</td><td class="num">190</td><td>Published in documentation</td><td>Characters including emojis, formatting and links</td></tr>
+      <tr><td><strong>X / Twitter</strong></td><td>Profile bio</td><td class="num">160</td><td>Enforced by the field, not published</td><td>Some letters count as more than one character</td></tr>
+      <tr><td><strong>YouTube</strong></td><td>Channel description</td><td class="num">1,000</td><td>Published in documentation</td><td>Characters in your text</td></tr>
+    </tbody>
+    <tfoot>
+      <tr><td colspan="5">Discord and YouTube publish their limits officially. The Instagram, TikTok and X numbers are what their editors actually enforce as of November 2026 — they are not published and could change. Check again before you rely on one.</td></tr>
+    </tfoot>
+  </table>
+</div>
+<p>
+YouTube is the odd one out. Your channel description does not sit under your name — it lives on a separate About page. We show it that way because YouTube gives you the most room by far, and that is where you might actually try a longer styled paragraph.
+</p>
+
+<h2 id="counting">Why the counter can be trusted</h2>
+<p>
+You might notice the counter here sometimes disagrees with other tools you have tried. That is because fancy letters are tricky to count — one decorative character can take up two slots behind the scenes, even though it looks like one. We count what you see, not what the computer stores. That matches how the platforms check your bio, so the number here should match the number the app gives you.
+</p>
+<p>
+A few things to watch out for. Emoji often count as more than one character even though they look like one. Discord includes your formatting and links in its 190-character count. X is the trickiest — it makes some letters count as more than one, so even if the counter says you are fine, X might disagree. When that happens, trust the app. This tool is here to catch big mistakes, not to argue with the platform.
+</p>
+
+<h2 id="badges">Three safe styles, fifteen that depend on the device</h2>
+<p>
+Every style card has a dot that tells you how well that style is supported across devices. Three styles — Fullwidth, Circled and Small Caps — use characters that every phone and browser has supported for years. They are the safe bet. They work on old Android, in-app browsers, even game apps. But none of them looks cursive, which is probably why you are here.
+</p>
+<p>
+Six styles are a mixed bag. Some of their letters are widely supported and some are not, so you might get a word that half shows up and half turns into boxes. The remaining nine styles only work on newer devices. This is where the cursive-looking styles live — Script, Bold Script and Fraktur. They look beautiful on a new iPhone or Chrome, but on an older Android or inside an in-app browser they fall apart. The <a href="/cursive-copy-paste/">copy-paste reference</a> spells out which characters each style uses, if you want the details.
+</p>
+
+<h2 id="workflow">A paste workflow that survives a phone check</h2>
+<ol>
+  <li><strong>Start with plain text.</strong> Write your bio in normal letters first and get it under the smallest limit you care about. If you are posting to TikTok, that means 80 characters, not 150.</li>
+  <li><strong>Save the style for last.</strong> Fancy letters do not make a long bio shorter. Get your words right, then dress them up.</li>
+  <li><strong>Check all five counters.</strong> The tabs update together, so you can see your TikTok count while looking at the Instagram preview.</li>
+  <li><strong>Paste into the real app.</strong> If the app's counter disagrees with ours, the app wins.</li>
+  <li><strong>Check it on your phone.</strong> Look for boxes, cut-off text, or a call to action that has fallen off screen. Do this on mobile data, not just on Wi-Fi.</li>
+  <li><strong>Keep a plain version saved.</strong> Your name, handle and links cannot be styled, and plain text is what search and screen readers can actually read.</li>
+</ol>
+<figure>
+  <div class="shot"><img src="/images/social-preview.png" alt="The social bio preview with an Instagram profile mockup on the left, a live bio field and character counter on the right, and a grid of 18 style cards below" width="1160" height="1027" loading="lazy"></div>
+  <figcaption>The default sample — Bold Script, 44 characters — against Instagram's 150-character bio. The tab badges check the same string against all five limits, and the style grid shows every alternative at the same size.</figcaption>
+</figure>
+
+<h2 id="image">When the bio should be an image instead</h2>
+<p>
+Sometimes fancy letters are not the answer. If your bio needs to show up in search, be read aloud by a screen reader, or be copied by someone else, decorative characters will work against you. A styled handle will not let you sign up. A styled caption will not show up in search results. A screen reader will read 𝓜𝓪𝔂𝓪 as a string of symbols instead of a name. For those situations, use the <a href="/cursive-font-generator/">font generator</a> instead. It creates a real font image — a PNG or SVG you paste as a picture.
+</p>
+<p>
+Images have their own trade-offs. A profile picture is not a bio. An image in your bio cannot be a clickable link on most platforms. And search engines cannot read text inside an image. The simple rule: keep it plain if it needs to be found or copied. Make it an image if it just needs to look good. Use fancy letters in your bio only when looking good matters more than being found. <a href="/cursive-name-generator/">The name generator</a> makes the same call for the name field.
+</p>
+</Page>

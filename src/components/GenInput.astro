@@ -1,0 +1,21 @@
+---
+/* The Input console group, shared by the font and Unicode panels of the generator. */
+const { kind, idn, label, text, chips, max, platforms, count, note } = Astro.props;
+---
+<div class="group">
+  <p class="group-title"><span>Input</span><small>{count}</small></p>
+  <div class="field">
+    <label for={`in-${kind}-${idn}`}>{label ?? 'Text to convert'}</label>
+    <textarea class="input" id={`in-${kind}-${idn}`} data-input={kind} rows="2" maxlength={max} spellcheck="false" aria-describedby={`count-${kind}-${idn}`}>{text}</textarea>
+    <div class="chips" role="group" aria-label="Example text">{chips.map((c) => <button class="chip" type="button" data-chip={c}>{c}</button>)}</div>
+  </div>
+  <div class="counter" id={`count-${kind}-${idn}`}>
+    <span data-charcount={kind}>0/{max} characters</span>
+    {platforms.map((pl) => (
+      <span class="limit ok" data-limit={pl.id} title={`${pl.name} ${pl.field}: ${pl.verified === 'official' ? 'published limit' : 'limit enforced by the app, not published in its help centre'}`}>
+        <span class="nowrap">{pl.name} {pl.field}</span> <strong>{pl.limit}</strong> <span class="limit-state">ok</span>
+      </span>
+    ))}
+  </div>
+  {note && <p class="tool-note" set:html={note} />}
+</div>

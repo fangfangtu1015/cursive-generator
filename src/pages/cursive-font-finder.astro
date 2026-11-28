@@ -1,0 +1,212 @@
+---
+import Page from '../components/Page.astro';
+import Icon from '../components/Icon.astro';
+import { ALL_FONTS, FONT_BY_SLUG, GROUPS, OVERHANG, SITE } from '../data/site.mjs';
+import { FINDERS, USE_TAGS } from '../data/font-notes.mjs';
+import { DEFAULT_ANSWERS, USE_BRIEFS, shortlist, rankFonts, buildReasons } from '../scripts/finder-rules.mjs';
+
+const payload = ALL_FONTS.map((f) => ({
+  slug: f.slug,
+  family: f.family,
+  css: f.css,
+  group: f.group,
+  designer: f.designer,
+  license: f.license,
+  tone: f.tone,
+  uses: f.uses,
+  contrast: f.contrast,
+  join: f.join,
+  slant: f.slant,
+  caution: f.caution,
+  cap: f.m.capHeight,
+  x: f.m.xHeight,
+  reach: OVERHANG[f.slug].reach,
+  entry: OVERHANG[f.slug].entry,
+  weights: Object.fromEntries(Object.keys(f.weights).map((k) => [k, true])),
+}));
+
+const initial = shortlist(payload, DEFAULT_ANSWERS, 4);
+const ranking = rankFonts(payload, DEFAULT_ANSWERS);
+const perfect = initial.filter((r) => r.rules === 4).length;
+const sample = 'Maya Ellis';
+const groupOf = (key) => GROUPS[key].label.replace(' Styles', '').replace(' Fonts', '').replace('Classic Handwriting', 'Classic');
+const tagLabel = Object.fromEntries(USE_TAGS);
+
+const tagCount = (tag) => ALL_FONTS.filter((f) => f.uses.includes(tag)).length;
+const ratioOf = (slug) => (FONT_BY_SLUG[slug].m.xHeight / FONT_BY_SLUG[slug].m.capHeight);
+const ratioMin = [...ALL_FONTS].sort((a, b) => ratioOf(a.slug) - ratioOf(b.slug))[0];
+const ratioMax = [...ALL_FONTS].sort((a, b) => ratioOf(b.slug) - ratioOf(a.slug))[0];
+
+const faq = [
+  {
+    "q": "What is the best cursive font?",
+    "a": "<p>There's no single best cursive font — it depends what you're making. A signature needs a readable, joining hand; a tattoo stencil needs even strokes that won't blur; a logo needs shapes that survive being shrunk to a tiny icon. The finder gives you four fonts that fit your specific situation rather than a popularity ranking. With the default choice — a formal signature at medium size — you get Kaushan Script, Alex Brush, Great Vibes and Mr Dafoe.</p>"
+  },
+  {
+    "q": "How does the finder choose the four faces?",
+    "a": "<p>Each of your answers filters the library in a different way — by job, by formality, by size and by length. Fonts that match a job-specific tag get a boost, because that tag is the one piece of data written with your exact use in mind. The same four answers always return the same four fonts, and the <em>Browse all 28 fonts</em> panel shows the full ranking if you want to look beyond the top four.</p>"
+  },
+  {
+    "q": "Why is a font I like missing from the shortlist?",
+    "a": "<p>Because the shortlist only shows four out of 28. Open <em>Browse all 28 fonts</em> to see where it placed, then try changing the answer that hurts it most — usually formality or size. The library itself is 28 free-to-use fonts, not every script ever drawn, so a font that isn't here can't be ranked. The <a href=\"/font-compare/\">font comparator</a> is the place to see the whole set side by side.</p>"
+  },
+  {
+    "q": "Can I use the result in a tattoo or a logo?",
+    "a": "<p>Yes — the licences allow commercial use, so you can use the result in a tattoo or a logo. That's the easy part. A tattoo also has to survive ink spreading under the skin, which the finder can only approximate; the <a href=\"/cursive-tattoo-font-generator/\">tattoo generator's ink gauge</a> measures it properly. A logo also has to be checked for trademark conflicts, which no font licence covers — that's a job for a lawyer.</p>"
+  },
+  {
+    "q": "Does the finder work without JavaScript?",
+    "a": "<p>Yes. The default suggestions and the full font list are baked into the page, so they're readable even with scripts off. Updating the list as you change answers needs JavaScript, but it runs entirely in your browser — nothing you type is sent anywhere, nothing is stored, and there's no account.</p>"
+  }
+];
+---
+<Page
+  path="/cursive-font-finder/"
+  title="Cursive Font Finder — Pick the Right Handwriting Font for Your Project"
+  description="Tell us what you're making — a signature, invitation, logo, tattoo, worksheet or poster — and get four cursive fonts that actually fit the job. 28 real fonts, plain-English reasoning, nothing uploaded."
+  eyebrow={"A font finder that asks about your project, not a popularity chart"}
+  lede={"Most “best cursive font” lists just rank what's popular. That doesn't help when you need a font that actually works for a wedding card, a tattoo, or a child's handwriting worksheet. So instead, tell us what you're making and we'll narrow 28 real cursive fonts down to four that fit — with the reasoning in plain English, and the full list one click away if you want to keep exploring."}
+  meta={["28 real fonts, 4 quick questions","Reasoning in plain English","No popularity bias","Nothing leaves your browser"]}
+  crumbs={[{ name: 'Cursive Font Finder', href: '/cursive-font-finder/' }]}
+  faq={faq}
+  app={{ features: ['A four-question finder over 28 real cursive fonts', 'A four-face shortlist with the reason and caution for each pick', 'Full ranking of all 28 with rule scores and measured tie-breaks', 'A sample line rendered in each result', 'A tag matrix covering every face in the library', 'Direct links into the font studio with the face preselected'] }}
+  related={[
+    { href: '/font-compare/', title: 'Font Compare', text: 'See the same sentence in all 28 fonts at once, so you can compare them side by side before you decide.' },
+    { href: '/cursive-tattoo-font-generator/', title: 'Cursive Tattoo Fonts', text: 'Find tattoo-friendly fonts here, then use the ink gauge to check hairlines at your real tattoo size.' },
+    { href: '/cursive-signature-generator/', title: 'Cursive Signature Generator', text: 'Nine fonts that read like a real hand rather than an invitation, sized for email and documents.' },
+  ]}
+  h1={"Cursive Font Finder"}
+>
+  <Fragment slot="tool">
+    <div class="studio-card ff-card" data-finder data-fonts={JSON.stringify(payload)}>
+      <div class="studio-top">
+        <div>
+          <p class="kicker"><i>01</i> Find your font</p>
+          <h2 id="ffTitle">Answer four questions, meet four fonts.</h2>
+        </div>
+        <p class="ff-badge">{ALL_FONTS.length} fonts to choose from</p>
+      </div>
+
+      <div class="ff-workspace">
+        <form class="ff-form" data-ff-form aria-labelledby="ffTitle">
+          {FINDERS.map((q, qi) => (
+            <fieldset class="ff-q">
+              <legend><span class="ff-q-no">0{qi + 1}</span>{q.q}</legend>
+              <div class="ff-options">
+                {q.options.map(([value, label]) => (
+                  <label class="ff-opt">
+                    <input type="radio" name={q.key} value={value} checked={DEFAULT_ANSWERS[q.key] === value} />
+                    <span>{label}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          ))}
+          <div class="ff-sample">
+            <label for="ffSample">Sample line</label>
+            <input class="input" id="ffSample" type="text" maxlength="40" value={sample} autocomplete="off" spellcheck="false" data-ff-sample />
+          </div>
+          <div class="ff-form-foot">
+            <button class="btn btn-secondary btn-sm" type="button" data-ff-reset>Reset answers</button>
+            <p class="ff-privacy">Private · no account needed</p>
+          </div>
+        </form>
+
+        <div class="ff-results-col">
+          <div class="ff-results-head">
+            <div>
+              <span class="ff-results-kicker">Shortlist</span>
+              <h3 id="ffResultsTitle" data-ff-head>{USE_BRIEFS[DEFAULT_ANSWERS.use].head}</h3>
+            </div>
+            <span class="ff-summary" data-ff-summary aria-live="polite">Top 4 of {ALL_FONTS.length} · {perfect} with all four rules</span>
+          </div>
+
+          <ol class="ff-results" data-ff-results aria-label="Shortlisted cursive fonts">
+            {initial.map((row, i) => (
+              <li class="ff-result" data-slug={row.font.slug}>
+                <div class="ff-rank">{String(i + 1).padStart(2, '0')}{i === 0 && <em>Top</em>}</div>
+                <div class="ff-result-main">
+                  <div class="ff-result-top">
+                    <h4 class="ff-face" style={`font-family:${row.font.css}`}>{row.font.family}</h4>
+                    <span class="ff-rules" title="Rules passed for these answers">{row.rules} / 4 rules</span>
+                  </div>
+                  <p class="ff-sample-line" style={`font-family:${row.font.css}`}>{sample}</p>
+                  <ul class="ff-reasons">
+                    {buildReasons(row.font, DEFAULT_ANSWERS).map((reason) => <li>{reason}</li>)}
+                  </ul>
+                  <p class="ff-caution"><span>Heads up</span> {row.font.caution}</p>
+                  <div class="ff-foot-row">
+                    <span class="ff-group">{groupOf(row.font.group)} · {row.font.license === 'OFL' ? 'SIL OFL' : 'Apache 2.0'} · by {row.font.designer}</span>
+                    <a class="ff-open" href={`/cursive-font-generator/?font=${row.font.slug}`}>Open in studio <Icon name="arrow" /></a>
+                  </div>
+                </div>
+              </li>
+            ))}
+          </ol>
+
+          <noscript>
+            <p class="note info ff-noscript">JavaScript is off, so your answers won't update the list. The shortlist above shows our default suggestion — a formal signature at medium size — and you can still browse every font further down the page.</p>
+          </noscript>
+
+          <details class="ff-all">
+            <summary>
+              <span>Browse all {ALL_FONTS.length} fonts</span>
+              <span class="ff-all-hint">{ALL_FONTS.length} fonts</span>
+              <Icon name="chevron" />
+            </summary>
+            <div class="ff-all-body">
+              <div class="ff-all-head" aria-hidden="true"><span>#</span><span>Font</span><span>Match</span><span>Score</span></div>
+              <ol class="ff-ranking" data-ff-ranking>
+                {ranking.map((row, i) => (
+                  <li class="ff-all-row">
+                    <span class="ff-all-rank">{String(i + 1).padStart(2, '0')}</span>
+                    <span class="ff-all-face-wrap">
+                      <a class="ff-all-face" href={`/cursive-font-generator/?font=${row.font.slug}`} style={`font-family:${row.font.css}`}>{row.font.family}</a>
+                      {row.tagged && <span class="ff-all-tag" title="Carries a use tag for this brief">tag</span>}
+                    </span>
+                    <span class="ff-all-rules">{row.rules}/4</span>
+                    <span class="ff-all-fit">{row.fit.toFixed(2)}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </details>
+          <p class="ff-foot">Think of this as a starting point, not a final verdict — open any font in the studio to see it with your own text before you decide.</p>
+        </div>
+      </div>
+    </div>
+  </Fragment>
+<h2 id="scoring">How we pick your four fonts</h2>
+<p>
+Every font in the library has been tagged for the jobs it actually suits — signatures, invitations, logos, tattoos, classroom practice and so on. When you tell us what you're making, we first keep only the fonts that fit that job, then narrow them down by how formal your text is, how big it will be, and how much text there is. The four that match all four answers best are the ones we show you first.
+</p>
+<p>
+We lean on those job tags on purpose. “Elegant” is true of a dozen fonts that have nothing else in common, but “drawn for wedding invitations” is a real recommendation. It's also why our shortlist can disagree with a popularity chart — a font can be popular and still be the wrong choice for a tattoo stencil.
+</p> <p>
+In short: we filter by your job first, then by formality, size and length. Change any answer and the four suggestions update instantly — no waiting, no uploads, no account.
+</p> <figure> <div class="shot"><img src="/images/font-finder.png" alt="The cursive font finder with four question groups on the left and a four-face shortlist on the right, each result shown in its own typeface with reasons, a caution and a link into the studio" width="1160" height="1259" loading="lazy"></div> <figcaption>The default suggestion — a formal signature at medium size — gives you Kaushan Script, Alex Brush, Great Vibes and Mr Dafoe. Change any answer and the list updates instantly.</figcaption> </figure>  <h2 id="jobs">What each job really needs</h2>
+<p>
+Four questions can't capture everything, so here's the thinking behind each option — what matters, what doesn't, and where the trade-offs are.
+</p> <h3>A signature has to read as a name</h3>
+<p>
+The trick isn't lots of flourishes — it's restraint. You need a joining hand whose letters still stay readable at the size an email or a document actually shows them. Great Vibes, Alex Brush and Kaushan Script all do this well at medium size. A signature is also a legal and visual convention, not just a typeface: the <a href="/cursive-signature-generator/">signature generator</a> handles the sizing, and the <a href="/signature-pad/">signature pad</a> lets you draw the mark yourself.
+</p> <h3>An invitation has to survive a small card</h3>
+<p>
+On a wedding card, delicate thin-and-thick contrast looks gorgeous printed large — and turns into invisible hairlines printed small on a home printer. Pinyon Script and Mrs Saint Delafield are stunning with a good press; Petit Formal Script is the safer pick for a small card or a home printer. Tangerine takes a different route, pairing a very light regular with a bold that can carry a large initial.
+</p> <h3>A logo has to survive reduction</h3>
+<p>
+A logo font has to still read when it's shrunk to a favicon. Pacifico, Grand Hotel and Yellowtail work because their shapes stay distinct even when the fine details disappear. One thing to know about Pacifico: it's so widely used that it may not feel unique to your brand. Export your wordmark as SVG from the studio, and keep the lettering separate from any icon mark.
+</p> <h3>A tattoo stencil needs even strokes, not drama</h3>
+<p>
+Ink spreads under the skin. A hairline that looks elegant on screen can turn into a grey smudge at tattoo size, and tight enclosed spaces fill in. So for tattoos you want even strokes and open shapes rather than delicate flourishes — Courgette, Cedarville Cursive and Dancing Script are the kind that survive. This is only a starting point: the <a href="/cursive-tattoo-font-generator/">ink gauge</a> checks hairlines at your real tattoo height, and is the page to read before you put down a deposit.
+</p> <h3>A social bio is a character problem</h3>
+<p>
+A bio field can't use a real font file — the cursive look there comes from special text characters, which behave differently: they count as characters, they may not render on older devices, and they aren't searchable as the words you actually typed. Our social option covers the image route (a styled picture you post). For the text route, use the <a href="/cursive-copy-paste/">copy-paste styles</a> and check how they look in the <a href="/social-preview/">profile preview</a> before you commit.
+</p> <h3>Practice needs a skeleton, not a style</h3>
+<p>
+For handwriting practice you want a simple, clear hand — not a flourish. Cedarville Cursive is the schoolbook choice here: modest slant, simple joins, no swashes, and letter shapes close to what a teacher writes on a board. Caveat and Indie Flower are great for reading practice but the letters don't join, which matters if the goal is specifically cursive. The <a href="/cursive-worksheet/">worksheet generator</a> turns either choice into four-line practice paper.
+</p> <h3>Large print needs capitals that hold</h3>
+<p>
+At poster size, the rules flip: the delicate hairlines that fail on a small card become a deliberate contrast, and the capitals carry the whole composition. Permanent Marker and Italianno both work large, for opposite reasons — one bold and even, one light and wide. Export SVG if your printer asks for vector, and check the ink coverage with the print shop before a full run.
+</p> <h2 id="limits">What this tool can and can't do</h2> <ul> <li><strong>It covers 28 free-to-use fonts, not the whole market.</strong> A font that isn't in the library can't be suggested, however good it is. The set was chosen for coverage and clear licensing, not as a survey of every script font on the web.</li> <li><strong>The job tags are human judgement.</strong> They were written by a person looking at the fonts, not pulled from usage data. They're consistent and visible, but two reasonable designers can still disagree on them.</li> <li><strong>The numbers measure legibility, not beauty.</strong> They predict whether a font survives at small size or reads cleanly — they can't tell you whether it suits your brand. Look at the sample line before you commit.</li> <li><strong>A font licence isn't a trademark clearance.</strong> These fonts are free for commercial use, but a wordmark can still collide with someone else's registered mark. That check belongs to a lawyer, not a font finder.</li> </ul>
+</Page>

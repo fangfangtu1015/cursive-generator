@@ -1,0 +1,90 @@
+---
+import Page from '../components/Page.astro';
+import { SITE } from '../data/site.mjs';
+---
+<Page
+  path="/privacy-policy/"
+  title="Privacy Policy"
+  description="What Cursive Generator does with your text, what it stores, which third parties it avoids, and how email and hosting logs work. Effective 26 November 2026."
+  eyebrow="Privacy"
+  h1="Privacy, in plain language"
+  lede="The short version: the tools run in your browser, the text you type is not uploaded, and the site does not run analytics or set cookies. The longer version explains the exceptions — hosting logs and email."
+  meta={['Effective 26 Nov 2026', 'No analytics', 'No cookies']}
+  crumbs={[{ name: 'Privacy Policy', href: '/privacy-policy/' }]}
+  related={[
+    { href: '/terms-of-service/', title: 'Terms of Service', text: 'Acceptable use, output ownership and the font licences.' },
+    { href: '/contact/', title: 'Contact', text: 'Ask a privacy question or request deletion of an email thread.' },
+    { href: '/about/', title: 'About', text: 'How the tools and the font library are built.' },
+  ]}
+>
+  <Fragment slot="tool">
+    <div class="post-kit">
+      <div class="post-kit-copy">
+        <p>The short version</p>
+        <p class="post-kit-title">Nothing you type leaves the tab</p>
+        <p>No account, no upload, no analytics and no cookies. The only data outside your browser is the standard request log kept by the host and any email you choose to send.</p>
+      </div>
+      <div class="post-kit-links">
+        <a class="post-kit-link" href="#text"><strong>Your text</strong><span>Rendered, never uploaded</span></a>
+        <a class="post-kit-link" href="#logs"><strong>Hosting logs</strong><span>The one server-side record</span></a>
+        <a class="post-kit-link" href="/contact/"><strong>Contact</strong><span>Ask a privacy question</span></a>
+      </div>
+    </div>
+  </Fragment>
+
+  <p class="post-dek">This policy applies to <strong>{SITE.name}</strong> and every page and tool served from it. It describes what the site&rsquo;s own code does. It cannot describe every intermediary between your device and the page — your network, your browser extensions, your internet provider — because those are not under the site&rsquo;s control.</p>
+
+  <h2 id="summary">The summary</h2>
+  <div class="table-wrap">
+    <table class="compare-table">
+      <thead><tr><th>Data</th><th>What happens</th><th>Where it goes</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Text you type</strong></td><td>Rendered to the page or to a canvas in your browser.</td><td>Nowhere. It is not sent to the site&rsquo;s server.</td></tr>
+        <tr><td><strong>PNG, SVG and worksheet exports</strong></td><td>Generated on your device and saved through your browser&rsquo;s download flow.</td><td>To the folder you choose. The site does not receive a copy.</td></tr>
+        <tr><td><strong>Signature strokes</strong></td><td>Drawn on a local canvas and discarded when the tab closes or reloads.</td><td>Nowhere; only the file you download survives.</td></tr>
+        <tr><td><strong>Account data</strong></td><td>None. There is no account, login or email gate.</td><td>Not collected.</td></tr>
+        <tr><td><strong>Cookies and storage</strong></td><td>None set by the site; no <code>localStorage</code> or <code>sessionStorage</code>.</td><td>Nothing is written to your device by the site&rsquo;s code.</td></tr>
+        <tr><td><strong>Analytics</strong></td><td>None. No Google Analytics, Tag Manager, advertising pixel or heat map.</td><td>No analytics data exists.</td></tr>
+        <tr><td><strong>Hosting requests</strong></td><td>Standard web-server logs may record IP, user agent, URL, time and status.</td><td>To the hosting provider, for security and operations.</td></tr>
+        <tr><td><strong>Email you send</strong></td><td>Your address and message arrive in a mailbox and are used to reply.</td><td>To the mail provider and the person answering.</td></tr>
+      </tbody>
+      <tfoot><tr><td colspan="3">The tools never need your name, address, payment details or an account. Do not send them by email either.</td></tr></tfoot>
+    </table>
+  </div>
+
+  <h2 id="text">What the tools do with your text</h2>
+  <p>When you type into the generator, the text is held in the page&rsquo;s memory and rendered with the selected font. When you switch fonts, change the size or adjust the ink crop, the text is re-rendered locally. When you export a PNG or an SVG, the browser draws the result to a canvas or builds a vector document and hands it to the download mechanism. At no point does the text travel to a server operated by this site, because there is no application endpoint to receive it.</p>
+  <p>The Unicode tools follow the same rule. The characters are mapped in JavaScript, displayed in the page and copied to your clipboard through the browser&rsquo;s clipboard API. The site does not read your clipboard; pasting happens through your browser&rsquo;s normal paste command, and a string pasted into an input is used only to render the preview or apply the style you chose. The <a href="/social-preview/">bio preview</a> does not send the bio to Instagram, TikTok or any other platform; it draws an approximation locally.</p>
+  <p>The <a href="/signature-pad/">signature pad</a> stores strokes in the tab&rsquo;s memory, paints them on a canvas and discards them when the tab closes or reloads. The <a href="/cursive-worksheet/">worksheet</a> generates a print layout locally; the browser&rsquo;s print dialogue is the only place the sheet goes.</p>
+
+  <h2 id="storage">What is stored on your device</h2>
+  <p>The site does not set cookies and does not write to <code>localStorage</code> or <code>sessionStorage</code>. Preferences such as the selected font, text size or style reset when you reload or open the page again. That is a deliberate choice: a tool that handles names, signatures and private notes should not leave a copy of them on a shared device.</p>
+  <p>Your browser may cache the page&rsquo;s static assets — HTML, CSS, JavaScript, font files and images — under its normal caching rules. That cache contains the site, not your input. Clearing site data or using a private window removes it in the usual way.</p>
+
+  <h2 id="cookies">Cookies and analytics</h2>
+  <p>There are none. The site does not load Google Analytics, Google Tag Manager, Plausible, Fathom, Meta Pixel, TikTok Pixel or any other measurement script. It does not run advertising auctions, fingerprinting scripts, session recording, A/B tests or heat maps. No consent banner appears because there is nothing to consent to.</p>
+  <p>The fonts are served from this site as WOFF2 files rather than requested from a third-party font host, so opening a page does not announce your visit to a font CDN. The site does not embed social posts, videos or maps that would contact another service on load.</p>
+
+  <h2 id="logs">Hosting logs</h2>
+  <p>Like any website, the static host that serves these files may keep standard request logs: IP address, user agent, requested URL, timestamp, referrer and response status. Those logs are used for security, abuse prevention and diagnosing delivery problems, and their retention is controlled by the hosting provider. The site&rsquo;s own code does not connect them to anything you typed, because the text never reaches the server.</p>
+  <p>If you want to avoid even that record, use a privacy-focused network or a local copy of the site. The tools are static files and work offline once loaded; the server is only delivering the page.</p>
+
+  <h2 id="email">Email</h2>
+  <p>If you write to <a href={`mailto:${SITE.email}`}>{SITE.email}</a>, your email address, the message and the mail metadata are delivered to a mailbox and read by a person. They are used to answer the message and, where the message is a correction, to update the relevant page. The address is not added to a mailing list, sold or shared for marketing. The thread is kept only as long as needed to handle the question; you can ask for it to be deleted by replying to the same thread.</p>
+  <p>Email is handled by mail providers, which have their own privacy policies. Do not send passwords, identity documents, private client material or anything else you would not put in an ordinary email. The tool never needs that information.</p>
+
+  <h2 id="links">External links</h2>
+  <p>The guides link to sources such as Project Gutenberg, the Unicode Consortium, Mayo Clinic, Cambridge Dictionary and font licence texts. Those sites are governed by their own privacy policies and may set their own cookies once you follow a link. This site does not control them and does not receive data from them when you return.</p>
+
+  <h2 id="children">Children</h2>
+  <p>The site is a general-purpose tool, not a service directed at children under 13. There are no accounts, no profiles, no comments and no uploads, so there is no child-specific data to collect. If a child sends an email, a parent or guardian can ask for the thread to be deleted using the same address.</p>
+
+  <h2 id="rights">Your choices</h2>
+  <p>Because the site does not hold an account or a profile, most privacy choices are local: close the tab to clear the session, clear the browser cache to remove the static files, or use a private window to leave no history. For email, you can ask what was kept, request a copy or ask for deletion by writing to the same address. Requests are handled manually and may require you to reply from the address that sent the original message.</p>
+
+  <h2 id="changes">Changes to this policy</h2>
+  <p>This policy is dated at the top of the page. If a future version adds a feature that changes what is collected — a contact form with a server, for example — the policy will be updated before that feature goes live, and the change will be described in plain language rather than buried in a revision list. Continuing to use the site after a change means you accept the updated policy.</p>
+
+  <h2 id="contact">Contact</h2>
+  <p>Questions about this policy, or a request to delete an email thread, go to <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. The <a href="/contact/">contact page</a> explains what to include; the <a href="/terms-of-service/">terms of service</a> cover acceptable use and the font licences.</p>
+</Page>

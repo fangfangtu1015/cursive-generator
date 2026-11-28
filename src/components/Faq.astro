@@ -1,0 +1,11 @@
+---
+const items = Astro.props.items ?? [];
+---
+<div class="faq-list">
+  {items.map((f, i) => (
+    <details class="faq-item" name="faq" open={i === 0}>
+      <summary><span class="faq-q">{f.q}</span><span class="faq-icon" aria-hidden="true"></span></summary>
+      <div class="faq-answer" set:html={f.a} />
+    </details>
+  ))}
+</div>

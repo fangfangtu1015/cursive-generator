@@ -1,0 +1,118 @@
+=== ONLY IN USER EDIT ===
+<h1> Cursive Copy and Paste &ndash; Fancy Text Generator
+<p> Type a name, pick a style, copy it into your bio or caption. 18 fancy cursive styles, a live character counter for each platform, and a compatibility label on every style so you know if it will show as boxes on older phones.
+<li> 18 fancy styles
+<li> One-click copy
+<li> Character counter
+<li> Works in any text field
+<h2> How to use cursive copy and paste
+<h3> 1. Type your text
+<p> Enter a name, word or short phrase in the box at the top. You’ll see it previewed in every style at once.
+<h3> 2. Pick a style
+<p> Click any of the 18 style cards. Each has a coloured label: green means it works almost everywhere, amber means some letters may show as boxes on older devices.
+<h3> 3. Copy and paste
+<p> Click a card to copy its text, then paste into Instagram, TikTok, Discord or any text field. The counter shows how many characters you have left.
+<p> Choosing a style
+<p> Bold Script is the heaviest and reads as the loudest. Script is the lighter, engraver’s look. The two Lowercase styles force every letter to small form — the aesthetic most Instagram handles use. Fullwidth and Circled are generally more widely supported than the supplementary-plane styles, but rendering still depends on the device, fonts and app — and being able to display a character does not mean a platform will accept it as a username. If compatibility matters, test on the platforms you plan to use.
+<figcaption> The style panel: each card shows a style and how well it survives on other devices.
+<h2> Where can you use cursive text
+<p> These styles work anywhere you can paste text — bios, captions, comments, display names, messages. The table shows the character limit on each platform and what to watch for.
+<td> Instagram does not state the bio limit in its Help Centre; the field stops accepting input at 150 characters. Line breaks are accepted and can make a bio easier to scan, but they do not reduce the character count of styled text.
+<p> Limits come from each platform’s own documentation where they publish one, otherwise from what the field actually enforces, 2026-11-25. Hover the counter above to see which is which.
+<h2> Which cursive styles work on different devices
+<p> Not every style renders on every phone. The table shows, for each style, how many of its mapped letters sit outside the BMP (the range most fonts cover) out of the total it uses — that number is the best predictor of empty boxes on older devices. Counts are taken from this tool’s own character mappings, not from the Unicode block sizes.
+<th> Outside BMP
+<td> 52 / 52
+<td> 41 / 52
+<td> 26 / 26
+<td> 23 / 26
+<td> 52 / 52
+<td> 47 / 52
+<td> 55 / 62
+<td> 62 / 62
+<td> 51 / 52
+<td> 52 / 52
+<td> 62 / 62
+<td> 62 / 62
+<td> 52 / 52
+<td> 62 / 62
+<td> 0 / 62
+<td> 0 / 62
+<td> 0 / 27
+<td> 1 / 60
+<p> What “mixed” means. Some styles borrow a few letters from a block every font already covers, while the rest sit in a range older devices often can’t draw. The result is one word rendering fine and its neighbour turning into a box. If you have ever pasted script text and seen exactly that, this is why.
+<h2> How to test a style before you use it
+<h3> Send it to another device
+<p> Paste your styled text into a note and open it on the oldest phone you can find, or message it to a friend on a different operating system. If every letter renders, the style is safe for that audience.
+<h3> Watch the counter
+<p> The counter above shows how many characters your text costs on each platform. A 12-letter styled name takes 12 of 80 in a TikTok bio — most of your allowance gone on one word.
+<h3> Use the reverse box if it breaks
+<p> If a paste comes back as boxes, or you need the plain spelling back, drop it in the reverse box further down. It recovers the original letters for most styles; Small Caps and Inverted may not fully reverse because they borrow letters from blocks without a reverse record.
+<h2> How Unicode fancy text works
+<p> What you copy from this page is not your text in a curly font — it is different letters that happen to look curly. Unicode, the standard behind every text field, defines thousands of decorative letters for maths and technical use, and this tool swaps your letters for those.
+<p> That is why the result cannot be made bold, bigger or a different colour once it is pasted: the letter already is a specific drawing, not a style applied to your text. If you need real font control (size, weight, colour, printing), use the font generator instead.
+<h2> Convert fancy text back to normal text
+<p> If someone sends you text in one of these styles and you want the plain spelling back — a bio, a filename, a message — paste it here. It works for the styles drawn from the Mathematical Alphanumeric Symbols block; Small Caps and Inverted may not fully reverse.
+<p> Recovery is exact for styles drawn from the Mathematical Alphanumeric Symbols block, where Unicode records what each character stands for. Small Caps and Inverted borrow letters from other blocks that have no such record, so they may not fully reverse — anything not covered is passed through unchanged. There is no small capital X in Unicode, so that letter always stays plain. If you need guaranteed recovery, test the box with the exact text you plan to use.
+<h2> Limitations of fancy Unicode text
+<p> Each styled character is one Unicode code point, but platforms may count characters differently — characters outside the BMP can use two UTF-16 code units, so treat the counter as an estimate unless you have tested it on the target platform. A 12-letter styled name in a 150-character Instagram bio uses roughly 12 of your 150 on one word; in an 80-character TikTok bio it is most of your allowance.
+<h3> 2. It breaks search
+<p> A profile called 𝓔𝓶𝓶𝓪 cannot be found by someone searching Emma , will not appear under E in a member list, and will not pass any form that expects normal letters. For a personal handle that is a choice; for a shop or account people need to find, it is a real cost.
+<h3> 3. Screen readers struggle
+<p> Screen readers may announce Unicode character names, use alternative pronunciations, or handle stylised characters differently depending on the software, browser and platform — 𝓐 might be read as “mathematical bold script capital A” or handled in another way. Keep styled text to short display names, never use it for contact details, important information or calls to action.
+<h3> 4. It cannot be restyled
+<p> There is no bold, no size, no colour, no italics — the letter already is a specific drawing. Want it bolder? Pick a different style. Want it as a logo? You need a font file — that is what the font generator is for.
+<p> No. A font is a file that gives shapes to the letters you already typed; these styles are different letters swapped in for the ones you typed. “𝓒” is not a styled C, it is a different character that happens to look like one. That is why the output cannot be resized, recoloured or bolded, and why the font generator exists as a separate tool.
+<p> Yes, most of the time, and the box below does it. Unicode records a compatibility decomposition for every character in the Mathematical block, so the browser can be asked what a glyph stands for; that recovers most styles on this page exactly. The exceptions are Small Caps and Inverted, which borrow letters from the IPA and Mathematical-Operators blocks where no such record exists — there the conversion depends on a lookup table, and a handful of characters (there is no small capital X in Unicode at all) simply pass through unchanged.
+<p> The two whose letters are all inside the Basic Multilingual Plane: Fullwidth (U+FF21&ndash;U+FF5A) and Circled (U+24B6&ndash;U+24E9). Those blocks are generally well supported across modern systems, but rendering still depends on the device, fonts and app, and a platform accepting a character for display does not mean it accepts it as a username. They look nothing like cursive, which is the trade. Among the cursive-looking options, Bold Script is the most consistently drawn, and any style that mixes planes — the light Script row borrows 11 capitals from the Letterlike Symbols block — is the one that can render half a word and box the other half.
+
+=== ONLY IN CURRENT SRC RENDER ===
+<h1> Cursive Copy and Paste
+<p> Paste-ready cursive built from 18 decorative Unicode alphabets. This is the only mechanism that works inside a bio, a comment or a display-name field — and the only one with a price attached, so every row below says which Unicode block its letters came from and how many of them live outside the safe plane.
+<li> 18 alphabets
+<li> No image needed
+<li> Compatibility shown per style
+<li> Reverse converter included
+<h2> Substitution, explained properly
+<p> Unicode contains more than one way to write the letter A. It has to: a mathematician needs to distinguish a vector v from a scalar v from a script variable, and in a plain-text system those have to be different characters, because there is no styling layer to make them different. So the standard encodes 1,008 characters whose official names begin MATHEMATICAL — 906 of them Latin letters in upper or lower case — spread across the bold, italic, bold-italic, script, bold-script, fraktur, bold-fraktur, double-struck, sans-serif, sans-serif-bold, sans-serif-italic, sans-serif-bold-italic and monospace variants. 996 of them live in one block, U+1D400&ndash;U+1D7FF, where 996 of the 1,024 available code points are assigned. Every one has a defined relationship to an ordinary Latin letter, recorded in the character database as a compatibility decomposition.
+<p> A copy-paste generator does nothing but use that record in reverse: it takes your A, looks up the code point in the block you asked for, and puts that in your clipboard instead. Nothing is styled, because nothing in a plain text field can be styled. From the point of view of the app you paste into, you have typed a different word — in a different alphabet that happens to look like yours in a curly font.
+<h2> Where each alphabet’s letters actually come from
+<p> This is the part a normal copy-paste page leaves out, and it is the part that predicts whether your text survives. The table is generated from this tool’s own mapping data, not from a description of it:
+<th> Outside the BMP
+<td> 41 mixed
+<td> 26
+<td> 23 mixed
+<td> 47 mixed
+<td> 55 mixed
+<td> 51 mixed
+<td> 52
+<td> 52
+<td> 52
+<td> 52
+<td> 62
+<td> 62
+<td> 62
+<td> 0 none
+<td> 62
+<td> 0 none
+<td> 0 none
+<td> 1 mixed
+<p> “Mixed” is the interesting column. A style that takes most of its letters from Plane 1 but borrows a handful from the Letterlike Symbols block (U+2100&ndash;U+214F) can render inside the same word — the borrowed letters are in every text font, the others are not. The light Script row does exactly that: 11 of its capitals, including B, and four of its lowercase letters, predate the Mathematical block and were kept for compatibility when the block was designed. If you have ever pasted script text and seen one letter appear while its neighbours turned into boxes, this is why.
+<h2> The four costs, stated plainly
+<p> Each decorative letter occupies one field slot — and on platforms that count by weighted code point rather than by glyph, Plane 1 characters are the ones that cost extra. A twelve-letter styled name in an 150-character Instagram bio spends 12 of the 150 on one word and leaves you under five average English words for everything else; the same handle in a 80-character TikTok bio spends nearly a sixth of the field. The counter above does this arithmetic live because doing it in your head after the app refuses to save is not a workflow.
+<h3> 2. It breaks search and sorting
+<p> Text search compares code points. A profile called 𝓔𝓶𝓶𝓪 cannot be found by someone searching Emma , will not appear under E in a sorted member list, and cannot be validated by any form that expects Latin letters. For a personal handle that is a personality choice; for a shop, a band or an account people need to find, it is a real cost.
+<h3> 3. It reads aloud badly
+<p> Screen readers announce the Unicode name. “Mathematical bold script capital E” is what a blind follower hears where you wrote a name, and that is the honest description of the experience rather than a scare story — assistive tech has improved at these blocks, but the fallback behaviour is letter-by-letter technical dictation.
+<h3> 4. It cannot be restyled or edited
+<p> There is no weight, no size, no colour, no tracking, no italics — the letter already is a specific drawing. Want it bolder? Pick a different alphabet and retype it. Want it as a logo? You need a font file, which is why the other tab exists.
+<figcaption> The substitution panel: every card is a Unicode alphabet, labelled with how well it survives on other devices before you paste it anywhere.
+<h2> Pasting it into the four places people actually mean
+<td> Instagram does not state the bio limit in its Help Centre; the field stops accepting input at 150 characters. Line breaks are accepted, so a two-line bio halves how much room a styled name costs you.
+<p> Limits read from the platforms' own documentation where they publish one, otherwise from what the field enforces, 2026-11-26. The provenance of each number is in the tooltip on the counter above, because presenting five figures as equally official would be misleading.
+<h2> Reverse it: paste fancy text, get the letters back
+<p> Someone will eventually hand you a bio, a filename or a spreadsheet cell written in one of these alphabets, and you will need the plain spelling inside it. Because the mappings here are derived from the character database rather than guessed, that conversion is a lookup rather than a guess — and it is the same table that tells you when it will fail.
+<p> Recovery works because every mapping in this tool is a compatibility decomposition: Unicode records that 𝓐 stands for A, which is what lets a browser, a search engine or this box undo it. The two styles built from phonetic and operator letters rather than from the Mathematical block (Small Caps and Inverted) have no such record for most of their characters, so they are recovered here from a lookup table instead — and anything the table does not cover is passed through exactly as you pasted it. There is no small capital X in Unicode at all, so that letter is always a plain one.
+<p> No, and the difference is not cosmetic. A font is a file that gives shapes to the letters you already typed; these styles are different letters swapped in for the ones you typed. “𝓒” is not a capital C drawn by a script typeface, it is U+1D4D2, whose official Unicode name is “MATHEMATICAL BOLD SCRIPT CAPITAL C”. That is why the output cannot be resized, recoloured, bolded or printed any larger than whatever renders it, and why the font generator exists as a separate tool.
+<p> Yes, most of the time, and the box below does it. Unicode records a compatibility decomposition for every character in the Mathematical block, so the browser can be asked what a glyph stands for; that recovers 16 of the styles on this page exactly. The exceptions are Small Caps and Inverted, which borrow letters from the IPA and Mathematical-Operators blocks where no such record exists — there the conversion depends on a lookup table, and a handful of characters (there is no small capital X in Unicode at all) simply pass through unchanged.
+<p> The two whose letters are all inside the Basic Multilingual Plane: Fullwidth (U+FF21&ndash;U+FF5A) and Circled (U+24B6&ndash;U+24E9). Those blocks have been part of every mainstream system font since the 2000s, so they do not depend on a symbol font being found. They look nothing like cursive, which is the trade. Among the cursive-looking options, Bold Script is the most consistently drawn, and any style that mixes planes — the light Script row borrows 11 capitals from the Letterlike Symbols block — is the one that can render half a word and box the other half.

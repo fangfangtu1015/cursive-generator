@@ -1,0 +1,338 @@
+---
+import Page from '../components/Page.astro';
+import { TOOL_GROUPS, ALL_FONTS, UNICODE, SITE } from '../data/site.mjs';
+
+const outputByHref = {
+  '/': 'Image + text',
+  '/cursive-font-generator/': 'Image',
+  '/cursive-copy-paste/': 'Text',
+  '/cursive-letters-generator/': 'Image',
+  '/cursive-name-generator/': 'Image + text',
+  '/cursive-signature-generator/': 'Image',
+  '/cursive-tattoo-font-generator/': 'Image',
+  '/font-compare/': 'Reference',
+  '/signature-pad/': 'Image',
+  '/cursive-worksheet/': 'PDF',
+  '/social-preview/': 'Reference',
+  '/cursive-font-finder/': 'Reference',
+  '/happy-birthday-in-cursive/': 'Image + text',
+  '/love-in-cursive/': 'Image + text',
+  '/names-in-cursive/': 'Reference',
+  '/cursive-alphabet/': 'Reference',
+};
+const groups = TOOL_GROUPS.map((g) => ({
+  ...g,
+  items: g.items.filter((i) => i.href !== '/cursive-tools/').map((i) => ({ ...i, output: outputByHref[i.href] })),
+})).filter((g) => g.items.length > 0);
+const total = groups.reduce((n, g) => n + g.items.length, 0);
+
+const routes = [
+  {
+    no: '01',
+    title: 'An image of lettering',
+    output: 'PNG + SVG',
+    text: 'You need a file to place on a card, a shirt, a site or a print job. Start with the font generator for a line you type yourself, or the letters generator for a single initial.',
+    links: [['/cursive-font-generator/', 'Font generator'], ['/cursive-letters-generator/', 'Letters generator']],
+  },
+  {
+    no: '02',
+    title: 'A name on an object',
+    output: 'PNG + SVG',
+    text: 'The name is the design: a necklace, a ring, a tattoo, a signature block. The name generator measures the name; the tattoo and signature studios change the defaults for their surfaces.',
+    links: [['/cursive-name-generator/', 'Name generator'], ['/cursive-tattoo-font-generator/', 'Tattoo studio'], ['/cursive-signature-generator/', 'Signature studio']],
+  },
+  {
+    no: '03',
+    title: 'Text to paste somewhere',
+    output: 'Unicode text',
+    text: 'The destination has no font menu — a bio, a caption, a display name. Copy an 18-style Unicode version, then check it inside a profile card before committing.',
+    links: [['/cursive-copy-paste/', 'Copy and paste'], ['/social-preview/', 'Social preview']],
+  },
+  {
+    no: '04',
+    title: 'A phrase for an occasion',
+    output: 'Image + text',
+    text: 'Happy Birthday and Love have their own measured pages: the two-line width problem, the ring-to-wall scale ladder, and the caption versions in one place.',
+    links: [['/happy-birthday-in-cursive/', 'Happy Birthday'], ['/love-in-cursive/', 'Love']],
+  },
+  {
+    no: '05',
+    title: 'A decision between faces',
+    output: 'Reference',
+    text: 'You know the job but not the typeface. Answer four questions in the finder, or put one line in all 28 faces in the comparator and read the joins side by side.',
+    links: [['/cursive-font-finder/', 'Font finder'], ['/font-compare/', 'Font compare']],
+  },
+  {
+    no: '06',
+    title: 'Practice or learn the forms',
+    output: 'PDF + reference',
+    text: 'For handwriting rather than lettering: generate a four-line worksheet, or study the alphabet with its join points before tracing anything.',
+    links: [['/cursive-worksheet/', 'Worksheet'], ['/cursive-alphabet/', 'Alphabet']],
+  },
+];
+
+const faq = [
+  {
+    "q": "Do I need an account to use the tools?",
+    "a": "<p>No. Every tool runs in your browser — no sign-in, no upload, no saved project. If you close the tab, your work is gone unless you exported it first. Save the PNG or SVG to your computer if you want to keep it.</p>"
+  },
+  {
+    "q": "Can I upload my own font file?",
+    "a": "<p>No. The 28 fonts on this site are all open-licensed and hosted here, so the licence of every export is known. A custom upload would put the licensing question on you. If you have a font installed on your computer, it will not appear in these tools — every page uses the fonts on this site.</p>"
+  },
+  {
+    "q": "Which pages let me download an SVG?",
+    "a": "<p>All the image pages: the <a href=\"/cursive-font-generator/\">font generator</a>, <a href=\"/cursive-name-generator/\">name generator</a>, <a href=\"/cursive-letters-generator/\">letters generator</a>, <a href=\"/cursive-signature-generator/\">signature generator</a>, <a href=\"/cursive-tattoo-font-generator/\">tattoo studio</a>, <a href=\"/happy-birthday-in-cursive/\">birthday page</a>, <a href=\"/love-in-cursive/\">love page</a>, and <a href=\"/signature-pad/\">signature pad</a>. The worksheet exports a PDF for printing. The reference pages do not export a file.</p>"
+  },
+  {
+    "q": "What is the difference between PNG and SVG?",
+    "a": "<p>PNG is a flat image — it looks the same everywhere and works in any app. SVG is a vector file — it stays sharp at any size and is the right choice for a cutting machine, an engraver, or a print shop. If you are just placing the image on a card or a post, PNG is simpler. If you are sending it to a maker, use SVG.</p>"
+  },
+  {
+    "q": "Are the tools free, and can I use the output commercially?",
+    "a": "<p>Yes. The tools are free and the font licences allow commercial use of what you make — cards, shirts, decals, logos, printed matter. You cannot resell the font files themselves or claim a typeface as your own. If your design becomes a brand logo, you still need a trademark check — a font licence is not a trademark.</p>"
+  }
+];
+---
+
+<Page
+  path="/cursive-tools/"
+  title="Cursive Tools: Every Generator and Reference in One Directory"
+  description="A directory of all sixteen cursive tools on the site, grouped by job: image generators with PNG and SVG export, Unicode copy-paste styles, font comparison, a signature pad, worksheets and reference pages."
+  eyebrow={"The site map"}
+  lede={"There are 16 working pages in this library, not 16 different engines. Most of them share one set of 28 font files and one set of 18 Unicode styles; what changes is the default, the layout and the guidance for the job. This page is the map: choose by what you are making, or read the directory for the output every page produces."}
+  meta={["16 tool pages","28 fonts · 18 text styles","PNG, SVG, PDF and text","No account · nothing uploaded"]}
+  crumbs={[{ name: 'Cursive Tools', href: '/cursive-tools/' }]}
+  faq={faq}
+  related={[
+    { href: '/', title: 'Cursive Generator', text: 'The dual-mode starting point: render a line or copy a Unicode style.' },
+    { href: '/cursive-font-finder/', title: 'Cursive Font Finder', text: 'Four questions about the job, a shortlist of faces with reasons.' },
+    { href: '/cursive-alphabet/', title: 'Cursive Alphabet', text: 'Every letterform in the library, with the join points marked.' },
+  ]}
+  h1={"Cursive Tools"}
+>
+  <Fragment slot="tool">
+<div class="studio-card tr-shell">
+      <div class="studio-top">
+        <div>
+          <p class="kicker"><i>01</i></p>
+          <h2 id="routerTitle">Start with what you are making.</h2>
+        </div>
+        <p class="tr-note">
+          Six categories cover every tool on this site. Pick what you are making, then click the tool that fits.
+        </p>
+      </div>
+      <div class="tr-grid">
+        <article class="tr-card">
+          <div class="tr-head">
+            <span class="tr-num">01</span>
+            <span class="tr-output">PNG + SVG</span>
+          </div>
+          <h3>An image of lettering</h3>
+          <p>You want a picture of a word or a letter to place on a card, a shirt, a logo, or a print job. Type your text in the font generator, or pick a single letter in the letters generator.</p>
+          <div class="tr-links">
+            <a href="/cursive-font-generator/">Font generator</a>
+            <a href="/cursive-letters-generator/">Letters generator</a>
+          </div>
+        </article>
+        <article class="tr-card">
+          <div class="tr-head">
+            <span class="tr-num">02</span>
+            <span class="tr-output">PNG + SVG</span>
+          </div>
+          <h3>A name on an object</h3>
+          <p>You want to put a name on something — a necklace, a ring, a tattoo, a signature. The name generator shows it in every font; the tattoo and signature pages set the right defaults for their surfaces.</p>
+          <div class="tr-links">
+            <a href="/cursive-name-generator/">Name generator</a>
+            <a href="/cursive-tattoo-font-generator/">Tattoo studio</a>
+            <a href="/cursive-signature-generator/">Signature studio</a>
+          </div>
+        </article>
+        <article class="tr-card">
+          <div class="tr-head">
+            <span class="tr-num">03</span>
+            <span class="tr-output">Unicode text</span>
+          </div>
+          <h3>Text to paste somewhere</h3>
+          <p>You want cursive-looking text for a bio, a caption, or a display name — no image needed. Copy a style, then check how it looks in the social preview before you post.</p>
+          <div class="tr-links">
+            <a href="/cursive-copy-paste/">Copy and paste</a>
+            <a href="/social-preview/">Social preview</a>
+          </div>
+        </article>
+        <article class="tr-card">
+          <div class="tr-head">
+            <span class="tr-num">04</span>
+            <span class="tr-output">Image + text</span>
+          </div>
+          <h3>A phrase for an occasion</h3>
+          <p>You want to write "Happy Birthday" or "Love" in cursive — on a card, a cake topper, a tattoo, or a wall. These pages show the phrase sized for each surface.</p>
+          <div class="tr-links">
+            <a href="/happy-birthday-in-cursive/">Happy Birthday</a>
+            <a href="/love-in-cursive/">Love</a>
+          </div>
+        </article>
+        <article class="tr-card">
+          <div class="tr-head">
+            <span class="tr-num">05</span>
+            <span class="tr-output">Reference</span>
+          </div>
+          <h3>Choosing between fonts</h3>
+          <p>You know what you want to make but not which font to use. Answer four questions in the font finder, or see your text in all 28 fonts side by side in the comparator.</p>
+          <div class="tr-links">
+            <a href="/cursive-font-finder/">Font finder</a>
+            <a href="/font-compare/">Font compare</a>
+          </div>
+        </article>
+        <article class="tr-card">
+          <div class="tr-head">
+            <span class="tr-num">06</span>
+            <span class="tr-output">PDF + reference</span>
+          </div>
+          <h3>Practice or learn the forms</h3>
+          <p>You want to practice handwriting, not make a design. Print a worksheet with guide lines to trace, or study the alphabet page to see how each letter connects.</p>
+          <div class="tr-links">
+            <a href="/cursive-worksheet/">Worksheet</a>
+            <a href="/cursive-alphabet/">Alphabet</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </Fragment>
+<h2 id="quick">If you only open one page</h2>
+      <ul>
+        <li><strong>A name on a necklace or a ring:</strong> <a href="/cursive-name-generator/">name generator</a> — export the SVG for the maker.</li>
+        <li><strong>A bio, caption, or display name:</strong> <a href="/cursive-copy-paste/">copy and paste</a>, then check the result in the <a href="/social-preview/">social preview</a>.</li>
+        <li><strong>A tattoo:</strong> <a href="/cursive-tattoo-font-generator/">tattoo studio</a> — it starts with the fonts that cut cleanly and warns you about the ones that do not.</li>
+        <li><strong>A birthday card or cake topper:</strong> <a href="/happy-birthday-in-cursive/">Happy Birthday</a> page — it handles the two-line layout for you.</li>
+        <li><strong>A signature for a document or email:</strong> <a href="/cursive-signature-generator/">signature generator</a> for a typed look, or <a href="/signature-pad/">signature pad</a> to draw it yourself.</li>
+        <li><strong>Practice handwriting:</strong> <a href="/cursive-worksheet/">worksheet</a> — print a sheet with guide lines and trace over them.</li>
+        <li><strong>See your text in every font:</strong> <a href="/font-compare/">font compare</a> — one line, 28 fonts, side by side.</li>
+      </ul>
+
+      <h2 id="directory">All sixteen pages, grouped by job</h2>
+      <p>
+        Every page below is listed with what it makes and what you get out of it — an image file,
+        copyable text, a print file, or just information to help you choose.
+      </p>
+      <div class="table-wrap">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Page</th>
+              <th>What it does</th>
+              <th>Output</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="dir-group"><td colspan="3">Generators</td></tr>
+            <tr>
+              <td><a href="/"><strong>Cursive Generator</strong></a></td>
+              <td>The home page. Type your text, see it in 28 fonts, export an image or copy a text style.</td>
+              <td class="dir-output">Image + text</td>
+            </tr>
+            <tr>
+              <td><a href="/cursive-font-generator/"><strong>Cursive Font Generator</strong></a></td>
+              <td>Pick a font, set size and colour, download a PNG or SVG.</td>
+              <td class="dir-output">Image</td>
+            </tr>
+            <tr>
+              <td><a href="/cursive-copy-paste/"><strong>Cursive Copy and Paste</strong></a></td>
+              <td>18 cursive text styles to copy for bios, captions, and game names.</td>
+              <td class="dir-output">Text</td>
+            </tr>
+            <tr>
+              <td><a href="/cursive-letters-generator/"><strong>Cursive Letters Generator</strong></a></td>
+              <td>Single letters and monograms, A–Z, as images.</td>
+              <td class="dir-output">Image</td>
+            </tr>
+          </tbody>
+          <tbody>
+            <tr class="dir-group"><td colspan="3">Personal</td></tr>
+            <tr>
+              <td><a href="/cursive-name-generator/"><strong>Cursive Name Generator</strong></a></td>
+              <td>Type a name, see it in 28 fonts, export an image or copy text.</td>
+              <td class="dir-output">Image + text</td>
+            </tr>
+            <tr>
+              <td><a href="/cursive-signature-generator/"><strong>Cursive Signature Generator</strong></a></td>
+              <td>Signature scripts sized for email, PDF, and documents.</td>
+              <td class="dir-output">Image</td>
+            </tr>
+            <tr>
+              <td><a href="/cursive-tattoo-font-generator/"><strong>Cursive Tattoo Font Generator</strong></a></td>
+              <td>Tattoo previews with a warning for fonts too fine to cut cleanly.</td>
+              <td class="dir-output">Image</td>
+            </tr>
+          </tbody>
+          <tbody>
+            <tr class="dir-group"><td colspan="3">Other tools</td></tr>
+            <tr>
+              <td><a href="/font-compare/"><strong>Font Compare</strong></a></td>
+              <td>See one sentence in all 28 fonts side by side.</td>
+              <td class="dir-output">Reference</td>
+            </tr>
+            <tr>
+              <td><a href="/signature-pad/"><strong>Signature Pad</strong></a></td>
+              <td>Draw your signature with mouse or stylus, export PNG or SVG.</td>
+              <td class="dir-output">Image</td>
+            </tr>
+            <tr>
+              <td><a href="/cursive-worksheet/"><strong>Cursive Worksheet</strong></a></td>
+              <td>Print a practice sheet with guide lines to trace, A4 or US Letter.</td>
+              <td class="dir-output">PDF</td>
+            </tr>
+            <tr>
+              <td><a href="/social-preview/"><strong>Social Preview</strong></a></td>
+              <td>Check how a copied style looks in an Instagram, TikTok, or X profile.</td>
+              <td class="dir-output">Reference</td>
+            </tr>
+            <tr>
+              <td><a href="/cursive-font-finder/"><strong>Cursive Font Finder</strong></a></td>
+              <td>Answer four questions about your job, get a shortlist of fonts that fit.</td>
+              <td class="dir-output">Reference</td>
+            </tr>
+          </tbody>
+          <tbody>
+            <tr class="dir-group"><td colspan="3">Phrases and reference</td></tr>
+            <tr>
+              <td><a href="/happy-birthday-in-cursive/"><strong>Happy Birthday in Cursive</strong></a></td>
+              <td>"Happy Birthday" in real fonts, plus copy-paste versions for cards and captions.</td>
+              <td class="dir-output">Image + text</td>
+            </tr>
+            <tr>
+              <td><a href="/love-in-cursive/"><strong>Love in Cursive</strong></a></td>
+              <td>"Love" and romantic phrases, sized for tattoos, cards, and wall art.</td>
+              <td class="dir-output">Image + text</td>
+            </tr>
+            <tr>
+              <td><a href="/names-in-cursive/"><strong>Names in Cursive</strong></a></td>
+              <td>Common names shown in connected cursive scripts.</td>
+              <td class="dir-output">Reference</td>
+            </tr>
+            <tr>
+              <td><a href="/cursive-alphabet/"><strong>Cursive Alphabet</strong></a></td>
+              <td>Every letter, A–Z and a–z, in every font, with connection points marked.</td>
+              <td class="dir-output">Reference</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="missing">What you can and can't do</h2>
+      <p>
+        You can type any text, pick from 28 fonts, export a PNG or SVG, copy 18 text styles, and
+        print a practice sheet — all free, with no sign-up. You can use what you make for cards,
+        shirts, decals, logos, and printed matter, including commercially.
+      </p>
+      <p>
+        You cannot upload your own font file, generate AI lettering, or save a project to your
+        account. There is no account. If you want to keep a design, export the file and save it
+        yourself. There is also no single "best cursive font" — the right font depends on what you
+        are making. Use the <a href="/cursive-font-finder/">font finder</a> if you want a
+        shortlist, or the <a href="/font-compare/">comparator</a> if you want to see them all.
+      </p>
+
+    </div>
+  </div>
+</Page>

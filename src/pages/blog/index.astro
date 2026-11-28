@@ -1,0 +1,79 @@
+---
+import Page from '../../components/Page.astro';
+import Icon from '../../components/Icon.astro';
+import { BLOG } from '../../data/site.mjs';
+
+const cards = [
+  { slug: 'how-to-write-in-cursive', cardTitle: 'How to Write in Cursive', category: 'Handwriting', date: '25 Nov 2026', read: '14 min' },
+  { slug: 'cursive-vs-calligraphy', cardTitle: 'Cursive vs Calligraphy vs Script', category: 'Terminology', date: '25 Nov 2026', read: '11 min' },
+  { slug: 'best-cursive-fonts-for-tattoos', cardTitle: 'Best Cursive Fonts for Tattoos', category: 'Lettering', date: '25 Nov 2026', read: '13 min' },
+  { slug: 'cursive-fonts-for-instagram-bio', cardTitle: 'Cursive Fonts for an Instagram Bio', category: 'Social', date: '25 Nov 2026', read: '12 min' },
+  { slug: 'cursive-writing-practice', cardTitle: 'Cursive Writing Practice', category: 'Practice', date: '25 Nov 2026', read: '13 min' },
+];
+
+const bySlug = Object.fromEntries(BLOG.map((p) => [p.slug, p]));
+const posts = cards.map((c) => ({
+  ...c,
+  ...bySlug[c.slug],
+  href: `/blog/${c.slug}/`,
+  cover: `/images/blog/${c.slug}.png`,
+}));
+const featured = posts[0];
+const rest = posts.slice(1);
+---
+<Page
+  path="/blog/"
+  title="Cursive Writing Guides: Joins, Tattoos, Bios and Practice"
+  description="Five working guides to cursive: letter formation and joins, the difference from calligraphy, fonts that survive ink, Unicode in an Instagram bio, and a practice schedule."
+  eyebrow=""
+  h1="Field Notes on Cursive"
+  lede="Five working guides to the questions a generator cannot answer: how a join is actually made, what the three words mean, which hairlines survive ink, what renders inside a bio, and how to practise without filling a drawer with wasted paper."
+  meta={}
+  crumbs={[{ name: 'Guides', href: '/blog/' }]}
+>
+  <Fragment slot="tool">
+    <a class="blog-lead" href={featured.href}>
+      <div class="blog-lead-media">
+        <img
+          src={featured.cover}
+          alt={`Cover of “${featured.cardTitle}”`}
+          width="1200"
+          height="630"
+          decoding="async"
+        />
+      </div>
+      <div class="blog-lead-copy">
+        <span class="blog-cat">{featured.category}</span>
+        <h2>{featured.cardTitle}</h2>
+        <p>{featured.desc}</p>
+        <div class="blog-lead-foot">
+          <span class="blog-meta">{featured.date} · {featured.read} read</span>
+          <span class="blog-read">Read the guide <Icon name="arrow" /></span>
+        </div>
+      </div>
+    </a>
+
+    <div class="blog-grid">
+      {rest.map((p) => (
+        <a class="post-card" href={p.href}>
+          <div class="post-card-media">
+            <img
+              src={p.cover}
+              alt={`Cover of “${p.cardTitle}”`}
+              width="1200"
+              height="630"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div class="post-card-body">
+            <span class="post-card-cat">{p.category}</span>
+            <h3>{p.cardTitle}</h3>
+            <p>{p.desc}</p>
+            <span class="post-card-meta">{p.date} · {p.read} read</span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </Fragment>
+</Page>

@@ -1,0 +1,91 @@
+=== ONLY IN USER EDIT ===
+<p> Some names look beautiful in one script font and awkward in another, and the reason is usually at the ends — the first letter and the last letter carry more weight than anything in between. This page shows twenty common names, each set in a font chosen to suit how it ends. Use it to find a face that fits your own name, then take it to the name generator to see your name in full.
+<h2> Why the first and last letter matter most
+<p> When you read a name in a script font, your eye does not travel through it the way it does a sentence. It lands on the first letter, glides through the middle, and stops on the last. The first letter sets the tone and the slant. The last letter has to end cleanly, with no next letter to receive its final stroke. The middle matters, but the two ends are what make a name look right or look wrong.
+<p> The first letter takes up more of the name than you might expect — sometimes nearly half the width. The last letter is smaller, but it is the part with nothing after it: no join, no next letter, no space to hide a stroke that stops awkwardly. That is why the same name can look great in one font and off in another, even when both fonts are beautiful.
+<h2> How to use this wall
+<p> The wall above is static — it shows twenty fixed names in twenty different fonts, grouped by the letter each name ends with. It cannot take your name and render it. That is on purpose: a gallery that tries to show every name ends up showing none of them well.
+<p> Use the wall to shortlist a font for your name’s ending. If your name ends in a vowel, look at the vowel group. If it ends in a letter with a tail below the line, look at that group. Then take your pick to the name generator , type your actual name, and check it at the size you will actually use. A font that looks right at display size can look wrong at the size of a necklace or a stamp.
+<p> Names end in four different ways, and each calls for a different kind of font.
+<p> Ending in a vowel is the most common and the most forgiving. Some fonts close the name with a small loop, others leave it open with a stroke that lifts away. A closed finish looks complete on its own, on a card or a signature. An open finish is easier to place next to another word, like a surname.
+<p> Ending in a letter with a tail — like the y in Lucy or the g in Margot — changes the shape of the whole name. The tail pushes the visual centre upward, so you need to leave room below it on a card or a necklace. On a tattoo on a forearm, the tail is usually the part that runs out of space first.
+<p> Ending in a tall letter — like the h in Noah or the l in Daniel — is the quietest finish. The name looks as if it is still rising, which works well for a signature or a vertical layout. On a short card, it can look unbalanced.
+<p> Ending in a flat letter — like the m in Liam or the s in James — gives the most even band and the widest choice of fonts. These names are the easiest to place in a row with a surname or a date, because nothing hangs above or below the line at the end.
+<h2> First and last name, or just an initial?
+<p> A first and last name is not just two names side by side. The space between them has its own width, and that width is different in every font — some pack the names tight, others leave a wide gap. The only way to know is to try your pair in the name generator and see.
+<p> A hyphenated name adds a straight line into a font that may not have one. Some scripts handle it cleanly, others let it interrupt the flow. Test the exact spelling, hyphen and all, rather than assuming it will look like the two names separately.
+<p> An initial saves space but changes the balance. M. Ellis is much narrower than Maya Ellis, because the capital, the period and the space replace three lowercase letters. That is useful on a ring or a small necklace bar, but the initial has to be a capital that can stand on its own. If the space is square rather than wide, a monogram is usually a better answer — the letters generator is built for that.
+<h2> Apostrophes, hyphens and accents
+<p> Apostrophes and hyphens work in every font here, but their spacing is not always smooth. An apostrophe in O’Brien sits between two capitals whose strokes were not drawn to meet. A hyphen in Maya-Ellis drops a straight line into a script that may not have one. Always test the exact spelling rather than an anglicised version.
+<p> Accented letters are the bigger risk. A few fonts only cover basic Latin letters, so a name with č, š or ž will show those letters in a different typeface — the name changes font mid-word. Most fonts carry an extended set that covers common accents, but letters outside that — Polish ł, Turkish ı, Vietnamese tone marks — need a careful look before you print or engrave. The name still reads, but the accented letter is visibly different, and that is exactly the detail a necklace or a tattoo will keep.
+<h2> Using a styled name online
+<p> A name set in a real font is a picture — it cannot go into a text field. The alternative is to swap your letters for decorative characters that are still text but look like a script font. This works for display names, bios and captions on most platforms, but not for handles, which only allow plain letters, numbers, underscores and periods.
+<p> The trade-off is the same as elsewhere: the styled name will not match a search for the real spelling, screen readers will read it as symbols, and it may take up more characters than you expect in a short bio. The social preview checks your styled name against each platform’s limit, and the copy-paste reference tells you which styles work on older phones.
+<p> Pick by the first and last letters, not by the sample text. Great Vibes handles most vowel endings without overdoing the final stroke. Pinyon Script is more formal and good for longer names. Italianno and Sacramento stay narrow enough for eight or nine letters. Tangerine finishes a y with a thin tail that suits engraving. The wall above shows each font on a real name, and the name generator lets you try any name in any of them.
+<p> Usually because one of the two ends fails, not because the whole font is bad. The first letter either holds the line or leans away from the rest. The last letter either ends cleanly or trails off awkwardly. Check the first letter first — if you do not like the capital, changing the lowercase will not fix it. Then check the last letter at the size you will actually see it, because that is the other end of the name.
+<p> Use the full name when there is horizontal room and the name is the point — a card, a necklace bar, a signature. Use initials when the space is square — a ring face, a stamp, a small logo. A monogram avoids the join problem entirely, because two or three capitals do not have to connect. The letters generator is the right tool for initials, and the alphabet reference shows the capital forms before you choose.
+<p> Not usually. Most platforms restrict handles to plain letters, numbers, periods and underscores. The field that accepts decorative characters is the display name, the profile name or the bio. Use a styled name only for those fields, keep the handle plain, and remember that the styled name will not match a search for the real spelling. The social preview shows where the name fits before you paste it.
+<p> A few fonts only cover basic Latin letters, so a name with č, š or ž will show those letters in a different typeface — the name changes font mid-word. Most fonts carry an extended set that covers common accents, but letters outside that — Polish ł, Turkish ı or Vietnamese tone marks — need a careful look before printing. Hyphens and apostrophes work in every font. Always test the exact spelling rather than an anglicised version.
+
+=== ONLY IN CURRENT SRC RENDER ===
+<p> A name is not a sentence with the spaces removed; it is a word read from the capital to the final stroke, and both ends carry more weight than the middle. This page is a reference wall: 20 common names, each paired with a face chosen for its ending, plus the measurements that explain why the same name can look wrong in a beautiful font.
+<h2> Two ends decide how a name reads
+<p> Set a name in a script and the eye does not scan it like a sentence. It lands on the capital, travels through the joins, and stops on the last letter. The capital has to establish the hand and the slant; the final letter has to resolve the word without a next letter to absorb its exit stroke. The middle matters, but it is the two ends that decide whether the name reads as designed or as a font demonstration.
+<p> The capital's share of the name is larger than most people expect, and it varies with the spelling. In the six measured names below it runs from 17% of the word in Petit Formal Script to 55% in Great Vibes. The final letter is smaller, 13–21% of the advance width, but it is the part with nothing after it: no join, no next letter, no space to hide a stroke that stops in the wrong direction.
+<th> Name
+<th> Face
+<th> Capital share
+<th> Final letter
+<th> Final-letter share
+<td> Maya
+<td> Great Vibes
+<td> 55%
+<td> a
+<td> 15%
+<td> Olivia
+<td> Pinyon Script
+<td> 27%
+<td> a
+<td> 21%
+<td> Emma
+<td> Petit Formal Script
+<td> 17%
+<td> a
+<td> 21%
+<td> Noah
+<td> Alex Brush
+<td> 46%
+<td> h
+<td> 19%
+<td> Lucy
+<td> Tangerine
+<td> 46%
+<td> y
+<td> 19%
+<td> Daniel
+<td> Mr Dafoe
+<td> 30%
+<td> l
+<td> 13%
+<p> Source: advance widths from the WOFF2 files served by this site, divided by each name's measured width; values recorded 2026-11-26. The capital and final-letter shares are layout shares, not ink shares, so a swash that overhangs its advance width will look larger than its percentage. Use the table to compare faces, not to predict the exact bounding box of an export.
+<h2> The wall is a reference, not a generator
+<p> The wall above is deliberately static. It cannot set your name, and it should not: a gallery that claims to show every name shows none of them properly. What it does is fix a pairing for each ending so the comparison is fair — the same twenty names, twenty different faces, grouped by the letter that finishes the word. The vowel group has eight names because a and e are the most common endings in the set; the descender and ascender groups have three each because those endings are rarer and the available faces that finish them well are fewer.
+<p> Two caveats are built into the pairing. First, some names would work in several faces; the choice is editorial, not a ranking. Second, a name in the wall may behave differently at a different size: Grace in Lovers Quarrel is an ornamental broken-join script that reads as a finish at display size and as a gap at 12 pt. Use the wall to shortlist a face for your ending, then set your actual name in the name generator and check it at the final size before exporting.
+<p> A vowel finish is the most common and the most forgiving. In Great Vibes, Maya ends in a small loop that returns toward the baseline; in Pinyon Script, Olivia ends in a pointed-pen terminal that lifts away. Both are legitimate finishes, but they set different right edges: the loop closes the name, the terminal leaves it open. If the name sits next to another word, the open finish is easier to pair; alone on a card, the loop is more complete.
+<p> A descender changes the shape of the whole lockup. Lucy in Tangerine drops a thin tail below the baseline; Emily in Parisienne does the same with a lighter stroke. The name's visual centre moves up, because the tail occupies the bottom margin, and a card or a necklace design has to leave room for it. A tattoo on a forearm has the opposite issue: the tail is the part that runs out of space.
+<p> An ascender finish is the quietest of the four. Noah in Alex Brush ends on a tall h that rises above the x-height; Daniel in Mr Dafoe ends on a straight l . The name looks as if it is still travelling upward, which suits a signature or a vertical layout and can look unbalanced on a short card with a low baseline rule.
+<p> A flat finish gives the most even band and the widest range of faces. Liam in Sacramento ends on the two shoulders of m ; James in Satisfy ends on the terminal of s ; River in Herr Von Muellerhoff ends on a slanted r . These names are the easiest to set in a row with a surname or a date, because nothing hangs below or above the line at the end.
+<h2> Two names, a hyphen, one initial
+<p> A first and last name is not two names side by side: the space is a glyph with its own advance width, and it is not the same width in every face. Across the library it runs from 0.15 em in Tangerine to 0.48 em in Marck Script. In Great Vibes, Maya Ellis measures 4.29 em: 2.43 for the first name, 1.69 for the second, and 0.17 for the space. Set the same pair with a hyphen and the hyphen adds 0.40 em, for 4.53 em in total.
+<p> An initial saves space but changes the balance. M. Ellis measures 3.40 em in Great Vibes, about 21% narrower than the full pair, because the capital, period and space replace three lowercase letters. That is useful on a necklace bar or a ring, but the initial has to be a capital that can stand alone, and the period is a design element rather than punctuation. If the name is going into a square space, a monogram is usually a better answer than an initial and a surname squeezed into one line; the letters generator is built for that.
+<h2> The name you actually have
+<p> Apostrophes and hyphens are safe in every family here, but their spacing is not: an apostrophe in O'Brien sits between two capitals whose entry and exit strokes were not drawn to meet, and a hyphen in Maya-Ellis introduces a straight line into a script that has none. Test the exact spelling, including the apostrophe direction and the hyphen, rather than typing an anglicised version and assuming the rest will follow.
+<p> Accented letters are the bigger risk. 6 of the 28 families in the library ship a Latin subset only, so a name with č , š or ž will render those letters in the browser's fallback font; the other 22 load a latin-ext subset on demand. Characters outside latin-ext — Polish ł , Turkish ı , Vietnamese tones — need a specimen check before printing. The fallback is not a crash: the name still reads, but the accented letter is visibly a different typeface, and that is exactly the detail a necklace or a tattoo will preserve.
+<h2> A name that has to be a username
+<p> A rendered name is a picture; a Unicode name is still text, but it is not the same text. The studio's second mode gives you 18 decorative alphabets, including the four script-labelled ones — Bold Script, Script, Bold Script Lowercase, Script Lowercase — for a display name, a bio or a caption. It does not make the name a font, and it cannot go into a handle that restricts characters to ASCII. Use it where the field accepts it, keep the plain spelling in the handle, and check the result on a phone before committing.
+<p> The cost is the same as elsewhere on this site: the styled name no longer matches a search for the real spelling, a screen reader announces the characters by their Unicode names, and each letter may occupy two UTF-16 code units. For a four- or five-letter name that is small; for a long name in a short bio it is not. The social preview counts the styled name against each profile field, and the copy-paste reference explains which styles are safest on older devices.
+<p> Pick by the first and last letters rather than by the specimen. Great Vibes handles most vowel endings without turning the final stroke into a flourish; Pinyon Script is more formal and better for long names; Italianno and Sacramento stay narrow enough for eight or nine letters; Tangerine finishes a y with a thin tail that suits engraving. The wall above shows the pairing tested on twenty common names, and the name generator applies the same faces to any name you type.
+<p> Usually because one of the three zones fails, not because the whole face is bad. The capital either holds the line or leans away from the lowercase; the joins between middle letters either meet at the x-height or leave a gap; the final letter either resolves or trails off. Check the capital first — in Great Vibes the M is 55% of Maya , so a capital you dislike cannot be fixed by changing the lowercase. Then check the last letter at the size it will be seen, because that is the other end of the name.
+<p> Use the full name when the object has horizontal room and the name is the message: a card, a necklace bar, a signature. Use initials when the space is square: a ring face, a stamp, a small logo. A monogram also avoids the join problem entirely, because two or three capitals do not have to connect. The letters generator is the right studio for initials, and the alphabet reference shows the capital forms before you choose.
+<p> Not usually. Most platforms restrict the handle to a small ASCII set — letters, digits, periods and underscores — and a Unicode script name is rejected there. The field that accepts decorative characters is the display name, the profile name or the bio, and it is still plain text with no font. Use a Unicode script style only for the display field, keep the handle plain, and remember that the styled name will not match a search for the real spelling. The social preview shows where the name fits before you paste it.
+<p> 6 of the 28 families in the library ship a Latin subset only, so a name with č , š or ž falls back to the browser's default font for those letters — the word changes typeface mid-name. The other 22 carry a latin-ext subset that loads on demand. Characters outside latin-ext, such as Polish ł , Turkish ı or Vietnamese tone marks, need a specimen check before printing. Hyphens and apostrophes are safe in every family; test the exact spelling rather than an anglicised version.

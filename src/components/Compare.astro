@@ -1,0 +1,157 @@
+---
+import { ALL_FONTS, GROUPS, OVERHANG } from '../data/site.mjs';
+import Icon from './Icon.astro';
+
+const p = Astro.props;
+const fonts = p.fonts ?? ALL_FONTS;
+const text = p.text ?? 'Sphinx of black quartz, judge my vow';
+const size = p.size ?? 38;
+const max = p.max ?? 60;
+const examples = p.examples ?? [
+  { label: 'Pangram', text: 'Sphinx of black quartz, judge my vow' },
+  { label: 'minimum', text: 'minimum' },
+  { label: 'Lovely Lilies', text: 'Lovely Lilies' },
+  { label: 'yoga joy', text: 'yoga joy' },
+];
+const groupShort = (label) => label.replace(' Styles', '').replace(' Fonts', '').replace('Classic Handwriting', 'Classic').replace('Modern & Bold', 'Modern');
+const joinLabel = { full: 'full joins', partial: 'partial joins', broken: 'broken joins', none: 'unjoined' };
+const joinTitle = {
+  full: 'Every lowercase glyph hands off at the advance width, so letters connect in normal setting.',
+  partial: 'Some pairs connect and some stand apart — usually the round letters.',
+  broken: 'The connections are interrupted on purpose: ornamental rather than continuous.',
+  none: 'No connecting strokes: this is handwriting or printing, not a joined script.',
+};
+const licenseOf = (f) => (f.license === 'OFL' ? 'SIL OFL 1.1' : 'Apache 2.0');
+const rows = fonts.map((f) => {
+  const o = OVERHANG[f.slug];
+  return {
+    slug: f.slug, family: f.family, css: f.css, designer: f.designer, license: licenseOf(f),
+    group: f.group, groupLabel: groupShort(GROUPS[f.group].label),
+    tone: f.tone, describe: f.describe, caution: f.caution,
+    join: f.join, contrast: f.contrast,
+    x: (f.m.xHeight / f.m.capHeight) * 100,
+    exit: o.reach, entry: o.entry,
+    lineBox: o.lineBox, worst: o.worst, worstLetter: o.worstLetter,
+  };
+});
+const counts = (key) => rows.reduce((a, r) => { a[r[key]] = (a[r[key]] || 0) + 1; return a; }, {});
+const joinCounts = counts('join');
+---
+<div class="studio-card cmp-card" data-compare>
+  <div class="studio-top">
+    <div>
+      <p class="kicker"><i>01</i> The comparator</p>
+      <h2>One sentence, every hand.</h2>
+    </div>
+    <p class="cmp-result" aria-live="polite"><span data-cmp-result>Showing {fonts.length} of {fonts.length}</span><span class="cmp-result-extra"> &middot; same words, same size, same column</span></p>
+  </div>
+
+  <div class="cmp-bar">
+    <div class="cmp-field">
+      <div class="cmp-label"><label for="cmpText">Your sentence</label><span class="cmp-count" data-cmp-count>{text.length} / {max}</span></div>
+      <input class="cmp-input" id="cmpText" type="text" value={text} maxlength={max} autocomplete="off" spellcheck="false" data-cmp-text />
+      <div class="cmp-examples" role="group" aria-label="Example sentences">
+        {examples.map((ex) => <button class="cmp-example" type="button" data-cmp-example={ex.text}>{ex.label}</button>)}
+      </div>
+    </div>
+    <div class="cmp-size">
+      <div class="cmp-label"><label for="cmpSize">Sample size</label><output class="cmp-count" data-cmp-size-out for="cmpSize">{size} px</output></div>
+      <input id="cmpSize" type="range" min="22" max="72" step="1" value={size} data-cmp-size />
+      <p class="cmp-hint">The column width stays fixed, so the only variable is the typeface.</p>
+    </div>
+    <div class="cmp-order">
+      <div class="cmp-label"><label for="cmpSort">Order</label></div>
+      <div class="select-wrap">
+        <select id="cmpSort" data-cmp-sort>
+          <option value="catalogue">Catalogue order</option>
+          <option value="name">Name A&ndash;Z</option>
+          <option value="x">Tallest x-height</option>
+          <option value="exit">Most exit strokes</option>
+          <option value="entry">Most entry strokes</option>
+          <option value="line">Tightest line box</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="cmp-toolbar">
+    <div class="filter-row" role="group" aria-label="Filter by font group">
+      <button class="filter-chip" type="button" data-cmp-group="all" aria-pressed="true">All <b>{fonts.length}</b></button>
+      {Object.keys(GROUPS).map((g) => (
+        <button class="filter-chip" type="button" data-cmp-group={g} aria-pressed="false">{groupShort(GROUPS[g].label)} <b>{fonts.filter((f) => f.group === g).length}</b></button>
+      ))}
+    </div>
+    <div class="cmp-join-filter">
+      <label for="cmpJoin">Joins</label>
+      <div class="select-wrap">
+        <select id="cmpJoin" data-cmp-join>
+          <option value="all">Any connection</option>
+          <option value="full">Fully joined ({joinCounts.full ?? 0})</option>
+          <option value="partial">Partly joined ({joinCounts.partial ?? 0})</option>
+          <option value="broken">Broken joins ({joinCounts.broken ?? 0})</option>
+          <option value="none">Unjoined ({joinCounts.none ?? 0})</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="cmp-list" data-cmp-list style={`--cmp-size:${size}px`}>
+    {rows.map((r, i) => (
+      <article
+        class="cmp-row"
+        data-cmp-row
+        data-slug={r.slug}
+        data-name={r.family.toLowerCase()}
+        data-group={r.group}
+        data-join={r.join}
+        data-x={r.x.toFixed(1)}
+        data-exit={r.exit}
+        data-entry={r.entry}
+        data-linebox={r.lineBox.toFixed(3)}
+      >
+        <div class="cmp-num" data-cmp-num>{String(i + 1).padStart(2, '0')}</div>
+        <div class="cmp-body">
+          <div class="cmp-sample" style={`font-family:${r.css}`} data-cmp-sample>{text}</div>
+          <div class="cmp-meta">
+            <span class="cmp-name">{r.family}</span>
+            <span class="cmp-tone">{r.tone}</span>
+            <span class="cmp-tag" title={joinTitle[r.join]}>{joinLabel[r.join]}</span>
+            <span class="cmp-tag">{r.contrast} contrast</span>
+            <span class="cmp-tag is-group">{r.groupLabel}</span>
+          </div>
+        </div>
+        <button class="cmp-more" type="button" data-cmp-more aria-expanded="false" aria-controls={`cmp-detail-${r.slug}`}>
+          <span>Measured</span><Icon name="chevron" cls="icon-sm" />
+        </button>
+        <div class="cmp-detail" id={`cmp-detail-${r.slug}`} data-cmp-detail hidden>
+          <div class="cmp-detail-copy">
+            <p class="cmp-desc">{r.describe}</p>
+            <p class="cmp-caution"><span>Watch for</span>{r.caution}</p>
+            <div class="cmp-detail-foot">
+              <a class="text-link" href={`/cursive-font-generator/?font=${r.slug}#studio`}>Open {r.family} in the studio <Icon name="arrow" /></a>
+              <span class="cmp-by">{r.designer} &middot; {r.license}</span>
+            </div>
+          </div>
+          <dl class="cmp-stats">
+            <div><dt>x-height / cap</dt><dd>{r.x.toFixed(1)}%</dd></div>
+            <div><dt>Exit strokes</dt><dd>{r.exit} of 26</dd></div>
+            <div><dt>Entry strokes</dt><dd>{r.entry} of 26</dd></div>
+            <div><dt>Line box</dt><dd>{r.lineBox.toFixed(2)} em</dd></div>
+            <div><dt>Deepest overhang</dt><dd>{r.worstLetter} &middot; {r.worst.toFixed(2)} em</dd></div>
+            <div><dt>Contrast</dt><dd>{r.contrast}</dd></div>
+          </dl>
+        </div>
+      </article>
+    ))}
+  </div>
+
+  <div class="cmp-empty" data-cmp-empty>
+    <Icon name="search" />
+    <strong>No font matches both filters.</strong>
+    <p>Set joins back to &ldquo;Any connection&rdquo;, or choose All under the groups.</p>
+    <button class="btn btn-ghost btn-sm" type="button" data-cmp-reset>Reset filters</button>
+  </div>
+
+  <p class="cmp-foot-note"><Icon name="info" />Measurements are read from each TrueType file&rsquo;s own tables, not from marketing copy: exit and entry counts compare each glyph&rsquo;s ink box against its advance width. A letter counts as an exit when its ink reaches the right edge of its own advance.</p>
+</div>
+<script src="../scripts/compare.js"></script>

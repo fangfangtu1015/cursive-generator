@@ -1,0 +1,98 @@
+---
+import Icon from './Icon.astro';
+---
+<div class="studio-card sig-card" data-signature>
+  <div class="studio-top">
+    <div>
+      <p class="kicker"><i>02</i> The signing table</p>
+      <h2 id="sigTitle">Sign with a finger, a stylus or a mouse.</h2>
+    </div>
+    <p class="sig-status" role="status" data-sig-status>Empty canvas</p>
+  </div>
+
+  <div class="sig-workspace">
+    <div class="sig-pad-col">
+      <div class="sig-pad">
+        <div class="preview-head">
+          <span class="live-dot" aria-hidden="true"></span>Signature pad
+          <span class="pv-name">Draw, then export the ink</span>
+        </div>
+        <div class="sig-stage">
+          <div class="sig-guides" data-sig-guides aria-hidden="true">
+            <span class="sig-guide sig-guide-x"></span>
+            <span class="sig-guide sig-guide-base"></span>
+          </div>
+          <canvas
+            class="sig-canvas"
+            data-sig-canvas
+            width="2000"
+            height="960"
+            role="img"
+            aria-label="Signature drawing area. Draw with a mouse, finger or stylus; Undo and Clear sit below the pad."
+          ></canvas>
+          <div class="sig-empty" data-sig-empty aria-hidden="true">
+            <Icon name="pen" />
+            <strong>Sign here</strong>
+            <span>Pressure changes the width with a stylus</span>
+          </div>
+        </div>
+        <div class="sig-toolbar">
+          <div class="sig-tools">
+            <button class="btn btn-ghost btn-sm" type="button" data-sig-undo disabled><Icon name="undo" />Undo</button>
+            <button class="btn btn-ghost btn-sm" type="button" data-sig-clear>Clear</button>
+          </div>
+          <button class="sig-guide-toggle" type="button" data-sig-guide-toggle aria-pressed="true">
+            <span class="sig-switch" aria-hidden="true"></span>Baseline guide
+          </button>
+        </div>
+      </div>
+      <p class="sig-privacy"><Icon name="lock" />Strokes stay in this tab. Nothing is uploaded, stored or analysed.</p>
+    </div>
+
+    <div class="sig-side">
+      <div class="controls sig-controls">
+        <div class="control">
+          <div class="control-head"><label for="sig-pen">Pen width</label><output class="control-value" data-sig-width-out for="sig-pen">4 px</output></div>
+          <input id="sig-pen" type="range" min="2" max="10" step="0.5" value="4" data-sig-width />
+        </div>
+        <div class="control">
+          <div class="control-head"><span>Ink</span><span class="control-value" data-sig-color-out>#211B17</span></div>
+          <div class="color-row">
+            <button class="swatch" type="button" data-sig-color="#211B17" style="--sw:#211B17" aria-label="Ink black" aria-pressed="true"></button>
+            <button class="swatch" type="button" data-sig-color="#A63C2B" style="--sw:#A63C2B" aria-label="Vermilion" aria-pressed="false"></button>
+            <button class="swatch" type="button" data-sig-color="#B3905F" style="--sw:#B3905F" aria-label="Antique gold" aria-pressed="false"></button>
+            <span class="color-input-wrap"><input type="color" value="#211B17" aria-label="Custom ink colour" data-sig-color-input /></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls sig-controls">
+        <div class="control">
+          <div class="control-head"><span>Export background</span></div>
+          <div class="bg-row sig-bg-row">
+            <button class="bg-opt" type="button" data-sig-bg="transparent" aria-pressed="true"><span class="bg-dot checker"></span>None</button>
+            <button class="bg-opt" type="button" data-sig-bg="#F7F2E9" aria-pressed="false"><span class="bg-dot paper"></span>Cream</button>
+          </div>
+        </div>
+        <div class="control">
+          <div class="control-head"><span>PNG scale</span><output class="control-value" data-sig-scale-out>3×</output></div>
+          <div class="sig-scale-row" role="group" aria-label="PNG export scale">
+            <button type="button" data-sig-scale="2" aria-pressed="false">2×</button>
+            <button type="button" data-sig-scale="3" aria-pressed="true">3×</button>
+            <button type="button" data-sig-scale="4" aria-pressed="false">4×</button>
+          </div>
+        </div>
+        <div class="sig-export">
+          <button class="btn btn-primary" type="button" data-sig-png><Icon name="image" />Download PNG</button>
+          <button class="btn btn-secondary" type="button" data-sig-svg><Icon name="code" />Download SVG paths</button>
+        </div>
+        <p class="sig-export-note" data-sig-out-note>Ink-cropped and transparent. The pixel size appears after the first stroke.</p>
+      </div>
+
+      <div class="note info sig-legal-note">
+        <p><strong>A drawn mark is not a verified identity.</strong> This export carries no certificate, timestamp or audit trail. <a href="#legal">What that means under ESIGN and eIDAS</a>.</p>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="../scripts/signature.js"></script>

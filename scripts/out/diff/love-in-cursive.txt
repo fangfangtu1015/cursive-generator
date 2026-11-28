@@ -1,0 +1,121 @@
+=== ONLY IN USER EDIT ===
+<p> Four letters, but they end up on very different things — a ring at 8 millimetres, a tattoo at 60, a card at 120, a wall at 600. The font that looks perfect on screen can fail on the object, because a wide capital L shrinks the rest of the word, and a thin stroke disappears on metal. This page sets Love in twelve romantic fonts and helps you pick the one that fits the thing you are making, not just the one that looks nice in a preview.
+<h2> Capital L or lowercase l?
+<p> In a sentence, the capital L is just the first letter. On its own — on a ring, a card, a forearm — it becomes the whole design. Script capitals are drawn with extra strokes that add width. In most fonts here, the capital L is two to three times wider than the lowercase l. That means Love with a capital takes up noticeably more space than love in lowercase.
+<p> This is the decision most Love projects get wrong. On a ring, the width is fixed. Every bit of space the capital takes comes from the lowercase letters — the word does not overflow, it shrinks. Lowercase is the quieter option and lets the letters be larger. Capital reads as a title. Choose based on where the word is going, not on habit.
+<h2> Twelve fonts, very different widths
+<p> The same four letters look very different across the twelve fonts here. Some are compact and fit a tight space. Others are wide and expressive, with a capital L that spreads across the design. The difference between the narrowest and the widest is more than double — the same word, the same letters, just drawn by different hands.
+<p> When you add more words — I love you, Always & Forever — the differences even out a little. The spaces and lowercase letters dilute the capital’s share. But for the word on its own, the choice of font is the choice of width.
+<h2> How big will the letters be?
+<p> When you are making a physical object, start from the finished width and work backwards. The font decides how large the letters can be within that width. A wide font means smaller letters. A narrow font means larger ones. The table below shows two fonts at five common sizes, so you can see the trade-off.
+<th> Great Vibes letter size
+<th> Petit Formal letter size
+<p> The ring row is where a design that looked fine on screen falls apart. At 8 mm, the letters are tiny and the thinnest part of the stroke may be too fine to cut or engrave. Before you commit, ask your engraver or tattoo artist for their minimum line width, and compare it with the thinnest stroke in the exported file — not with what you see in the preview. This is also where the simpler, even-stroke fonts earn their place: Italianno, Sacramento and Allura keep a more consistent line, so they lose less when the word is small.
+<h2> Skin, metal, paper: three different surfaces
+<p> The same file does not work for all three.
+<p> On skin, the artist usually re-draws the lettering for a stencil, so the SVG is a starting point, not a finished file. Give them the vector and the finished width, and let them adjust. A tattoo is seen at arm’s length, which forgives a flourish but not a stroke that is too thin. High-contrast fonts belong on larger pieces. Even-stroke fonts belong on smaller ones. Healing can change a line, and a small opening can close up — if the design depends on the inside of the o, make the word larger or pick a font with a more open shape.
+<p> On metal, the rules reverse. An engraver cuts into the material, so a very thin line can vanish where ink would have spread. The SVG is the right file here too. At a 20 mm pendant, a wide font gives you smaller letters and a finer stroke — if the engraver’s minimum is wider than the font’s thinnest point, the word will look lighter than the proof, not broken.
+<p> On paper, the widest fonts make sense. A card can hold a wide, elegant font at a size where its generous proportions are an advantage. A wall decal can be 600 mm wide, where the thin stroke that failed on a ring becomes a long, clean cut. The file format changes too: a card or print shop usually wants a PNG at high resolution, while a decal cutter wants the SVG.
+<h2> Love in a caption or a bio
+<p> A caption or a bio has no font menu. The only way to style the word is to swap your letters for decorative characters that are still text. The studio has 18 styles, four of them script-labelled. Each card shows whether the letters work on older phones or may turn into boxes.
+<p> For a four-letter word the character cost is small, but the capital matters: the mixed-case styles keep the L, the lowercase styles lose it, and the two look like different designs. The styled word will not match a search for Love, and a screen reader will read it as symbols. Keep the plain word in the caption if the post should be found or read aloud, and use the styled version as the display line. The social preview shows the result inside five profile cards, and the copy-paste reference explains which styles are safest on older devices.
+<h2> Pick the font for the thing you are making
+<li> A ring or a small pendant: start with the even-stroke fonts — Italianno, Sacramento, Allura — and use lowercase if the width is tight.
+<li> A tattoo: Great Vibes or Pinyon Script when the piece is large enough; Tangerine when it is not, because it is the narrowest of the fine fonts here.
+<li> A card or a print: Alex Brush for a warm, brushed look, Parisienne for a thin, elegant line, and Petit Formal Script when the word is the whole design and can be wide.
+<li> A wall decal: Great Vibes or Alex Brush, exported as SVG. Add bridges in the cutting software for the inside of the o and the e.
+<li> A bio or a caption: skip the font and use Bold Script from the copy-paste mode, then check it in the social preview before posting.
+<p> Great Vibes is the safest first choice because its capital L has a full loop without the word becoming a flourish. Alex Brush is softer and slightly narrower. Tangerine and Mrs Saint Delafield suit fine engraving. Petit Formal Script is the widest of the set — a poor fit for a ring but a good one for a card where the word can be large.
+<p> Capitalise it when the word is a title, a card front, or a single-object design. Use lowercase when it sits inside a sentence or needs to feel handwritten rather than inscribed. The width difference is real: across the fonts here, the capital adds 25% to 63% to the word. In Great Vibes the lowercase version is about a third narrower, so at a fixed pendant width the letters can be that much larger.
+<p> Yes, but send the artist a vector file, not a screenshot. Export the SVG, set the word at the finished physical width, and print it at that width for the stencil. For a ring, ask the engraver for their minimum stroke width before choosing a fine, high-contrast font — a thin line that looks beautiful on screen may be too fine to cut.
+<p> Switch to the copy-paste mode and use one of the four script styles: Bold Script, Script, Bold Script Lowercase, or Script Lowercase. The capital L is kept in the mixed-case styles and lost in the lowercase ones, so pick by the look you want. Keep in mind that the styled word will not match a search for Love. The social bio preview pastes it into five profile layouts and checks it against each limit.
+<p> Use the SVG, because a cutter needs outlines. The inside of the o and the e will drop out unless the cutting software adds a bridge to hold them in place. At wall-decal size the thin joins become long, fragile bridges — check the narrowest point of the SVG at the final width, not at preview size. A two-colour decal needs a second copy offset behind the lettering, which the SVG makes easy to produce.
+
+=== ONLY IN CURRENT SRC RENDER ===
+<p> “Love” is the shortest phrase in this library and the hardest to scale. Four letters mean the capital L carries the whole design, the word has to work at 8 mm on a ring and 600 mm on a wall, and the difference between “Love” and “love” is a fifth of the width. This page measures both, sets the word in 12 romantic faces, and gives you the copy-paste version for captions.
+<h2> A four-letter word where one letter sets the width
+<p> In a sentence, the capital L is just the first letter. Set alone — on a ring, a card front, a forearm — it becomes the design. Script capitals are drawn with an entry stroke and an exit stroke, and both add horizontal space before the lowercase begins. In Great Vibes the capital L is 0.72 em wide on its own, while the lowercase l is 0.21 em. The word Love is 1.62 em and love is 1.12 em: the capital costs 45% more width, and that is before any extra swash a designer might add.
+<p> This is the decision most “Love in cursive” projects get wrong. A ring engraver works to a fixed width, so every em the capital consumes is an em taken from the lowercase; the word does not overflow, it shrinks. Choosing a capital is a design decision with a measurable size cost, not just a capitalisation preference. Lowercase is the quieter option and buys 31% more width in Great Vibes; the capital is the one that reads as a title.
+<h2> The word, measured across six hands
+<p> The table compares the two cases and two longer phrases in the same faces. All values are advance widths in em, so they can be multiplied by the type size to get a physical width; the “capital cost” column is the percentage the uppercase version adds at the same size.
+<th> Face
+<th> “Love”
+<th> “love”
+<th> Capital cost
+<th> “I love you”
+<th> “Always & Forever”
+<td> Great Vibes
+<td> 1.62 em
+<td> 1.12 em
+<td> +45%
+<td> 3.45 em
+<td> 6.11 em
+<td> Alex Brush
+<td> 1.50 em
+<td> 1.08 em
+<td> +38%
+<td> 3.13 em
+<td> 6.52 em
+<td> Tangerine
+<td> 1.36 em
+<td> 0.84 em
+<td> +63%
+<td> 2.49 em
+<td> 4.99 em
+<td> Mrs Saint Delafield
+<td> 1.55 em
+<td> 0.99 em
+<td> +57%
+<td> 2.58 em
+<td> 5.06 em
+<td> Parisienne
+<td> 1.90 em
+<td> 1.34 em
+<td> +42%
+<td> 3.90 em
+<td> 7.28 em
+<td> Petit Formal Script
+<td> 2.53 em
+<td> 2.02 em
+<td> +25%
+<td> 5.47 em
+<td> 9.56 em
+<p> Source: the WOFF2 files served by this site, measured with scripts/font-metrics.mjs from the hmtx advance widths divided by unitsPerEm ; values recorded 2026-11-26. Layout widths, not ink widths: the PNG export crops to the ink, so the file is narrower than the number by the outer sidebearings.
+<p> Two readings matter. First, the capital cost is not a constant: it runs from 25% in Petit Formal Script to 63% in Tangerine, because each designer draws the capital differently. Second, the longer phrases compress the ranking: “Love” runs from 1.36 em in Tangerine to 2.53 em in Petit Formal Script across the six, a 1.86× range, while “I love you” runs from 2.49 to 5.47 em. The wide face is still wide, but the spaces and the lowercase in the longer line dilute the capital's share.
+<p> Across the full twelve, the range is even larger: Lovers Quarrel sets the word in 1.13 em and Petit Formal Script in 2.53 em, a 2.24× difference with the same four letters. That is the whole reason the scale table below uses two faces rather than an average.
+<h2> The same word at 8 mm and 600 mm
+<p> For a physical object, work backwards from the finished width: font size = finished width ÷ the phrase width in em. Fix the width and the face decides the letter size, which is the opposite of how it feels on screen. At 60 mm, Great Vibes sets the word at about 37.1 mm type size with a cap height near 30 mm; Petit Formal Script, which is 1.56× wider, has to shrink to 23.7 mm, and its capitals are only 19 mm tall. A wide face at a fixed width is a smaller word.
+<th> Great Vibes size
+<th> Cap height
+<th> Petit Formal size
+<th> Cap height
+<td> 4.0 mm
+<td> 2.5 mm
+<td> 10.0 mm
+<td> 6.2 mm
+<td> 29.9 mm
+<td> 18.6 mm
+<td> 59.8 mm
+<td> 37.3 mm
+<td> 299.1 mm
+<td> 186.4 mm
+<p> Example finished widths, not standard sizes: replace them with the width of your object. Cap heights are the face's measured capHeight multiplied by the type size. Sizes are in millimetres; for a 300 dpi file, multiply by 11.8 to get pixels.
+<p> The bottom row is where a design that looked fine on screen fails. An 8 mm ring leaves a 4.9 mm type size in Great Vibes, with a cap height of 4.0 mm and a hairline that is a fraction of that. Before committing, ask the engraver or tattoo artist for their minimum line width and compare it with the thinnest stroke in the exported SVG, not with the preview. This is also where the low-contrast faces earn their place: Italianno, Sacramento and Allura have a more even stroke, so they lose less when the word is small.
+<h2> Skin, metal, paper: three different words
+<p> The same file does not suit all three. On skin, the artist usually re-draws the lettering for a stencil, so the SVG is a reference rather than a production file; give them the vector and the finished width, and let them adjust the joins. A tattoo is also seen at arm's length, which forgives a flourish but not a hairline, so the high-contrast faces belong on larger pieces and the even-stroke faces on smaller ones. Healing changes a line, and a small counter can close; if the design depends on the inside of the o , size the word up or choose a face with a more open bowl.
+<p> On metal, the constraints reverse: an engraver removes material, so a hairline can disappear where ink would have spread. The SVG is again the right file, and the pendant row of the table above is the check — at 20 mm, Great Vibes gives a cap height near 10 mm, while Petit Formal Script gives 6 mm and a much finer stroke. If the engraver's minimum is wider than the face's thinnest point, the word will look lighter than the proof, not broken.
+<p> Paper is the forgiving surface, which is why the widest faces make their case there. A card can hold Petit Formal Script at a size where its generous x-height is an advantage, and a wall decal can be 600 mm wide, where the hairline that failed on a ring becomes a long, clean cut. The file changes too: a card or a print shop usually wants a 3× or 4× PNG at 300 dpi, while a decal cutter wants the SVG. The export row has both, and the ink-cropped PNG means the file is already trimmed to the word.
+<h2> When the word has to stay text
+<p> A caption or a bio has no font menu, so the only route is the Unicode mode. The studio has 18 styles, 4 of them script-labelled — Bold Script, Script, Bold Script Lowercase, Script Lowercase — and the compatibility badge on each card says whether the letters are safe on older devices or live in Plane 1 where a missing symbol font turns them into boxes. For a four-letter word the character cost is small, but the capital matters: the mixed-case styles keep the L , the lowercase sets lose it, and the two look like different designs in a bio.
+<p> Styled text is not searchable as “Love” and a screen reader announces the decorative characters by their Unicode names. Keep the plain word in the caption if the post should be found or read aloud, and use the styled version as the display line. The social preview shows the result inside five profile cards and counts it against each field; the copy-paste reference explains the plane costs in full.
+<h2> Choosing by the object, not the lettering
+<li> A ring or a small pendant: start with the even-stroke faces — Italianno, Sacramento, Allura — and set the word in lowercase if the engraver's width is tight.
+<li> A tattoo: Great Vibes or Pinyon Script when the piece is large enough for their contrast; Tangerine when it is not, because it is the narrowest of the fine hands here.
+<li> A card or a print: Alex Brush for a warm, brushed look, Parisienne for a thin Parisian line, and Petit Formal Script when the word is the whole design and can be wide.
+<li> A wall decal: Great Vibes or Alex Brush, exported as SVG, with bridges added in the cutting software for the o and the e .
+<li> A bio or a caption: skip the font and use Bold Script from the Unicode mode, then check it in the social preview before posting.
+<p> Great Vibes is the safest first choice because its capital L has a full loop without the word becoming a flourish. Alex Brush is softer and slightly narrower, Tangerine and Mrs Saint Delafield suit fine engraving, and Petit Formal Script is the widest in the set at 2.53 em, which makes it a poor fit for a ring but a good one for a card where the word can be large.
+<p> Capitalise it when the word is a title, a card front or a single-object design; use lowercase when it sits inside a sentence or needs to feel handwritten rather than inscribed. The width cost is not small: across the six measured faces, the capital adds 25% to 63% to the word. In Great Vibes the lowercase version is 31% narrower, so at a fixed pendant width the letters can be that much larger.
+<p> Yes, but send the artist a vector rather than a screenshot. Export the SVG, set the word at the finished physical width, and print it at that width for the stencil: a 60 mm forearm tattoo sets Great Vibes at about 37.1 mm type size, not the 140 px you see on screen. For a ring, ask the engraver for their minimum stroke width before choosing a high-contrast face; the hairline in Pinyon Script is a different cut from the even stroke in Italianno.
+<p> Switch the studio to Unicode Copy-Paste and use one of the 4 script-labelled styles: Bold Script, Script, Bold Script Lowercase, Script Lowercase. The capital L is preserved in the mixed-case styles and lost in the lowercase ones, so pick by the look you want. Keep two things in mind: the styled word no longer matches a search for “Love”, and each letter may be a surrogate pair, which matters in a short bio. The social bio preview pastes it into five profile layouts and counts it against each limit.
+<p> Use the SVG, because a cutter needs outlines. Neither the capital L nor the lowercase o and e has a bridge, so a vinyl cutter will leave the counter of the o and the bowl of the e behind unless the cutting software adds one. At wall-decal size the thin joins become long, fragile bridges; check the narrowest point of the SVG at the final width rather than at preview size. A two-colour decal needs a second copy offset behind the lettering, which the SVG makes easy to produce.

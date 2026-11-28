@@ -1,0 +1,74 @@
+---
+import { ALL_FONTS } from '../data/site.mjs';
+import Icon from './Icon.astro';
+
+const p = Astro.props;
+const fonts = p.fonts ?? ALL_FONTS;
+const def = fonts.find((f) => f.slug === (p.def ?? 'greatvibes')) ?? fonts[0];
+const upper = Array.from({ length: 26 }, (_, i) => String.fromCharCode(65 + i));
+const lower = Array.from({ length: 26 }, (_, i) => String.fromCharCode(97 + i));
+const digits = Array.from({ length: 10 }, (_, i) => String(i));
+const size = 36;
+const joins = p.joins === true;
+const joinOf = (font) => {
+  const sb = font.m?.sb ?? {};
+  return {
+    entry: lower.filter((l) => sb[l] && sb[l].lsb < 0.02).join(''),
+    exit: lower.filter((l) => sb[l] && sb[l].rsb < 0.02).join(''),
+  };
+};
+const defJoin = joins ? joinOf(def) : null;
+const joinState = (l) => {
+  if (!defJoin) return undefined;
+  const e = defJoin.entry.includes(l);
+  const x = defJoin.exit.includes(l);
+  return e && x ? 'both' : e ? 'entry' : x ? 'exit' : 'none';
+};
+const fontData = fonts.map((f) => ({ slug: f.slug, family: f.family, css: f.css, ...(joins ? joinOf(f) : {}) }));
+---
+<div class="alpha-panel reveal" data-alpha data-alpha-joins={joins ? true : undefined} data-fonts={JSON.stringify(fontData)}>
+  <div class="alpha-bar">
+    <div class="alpha-picker">
+      <label for="alphaSelect">Typeface</label>
+      <div class="alpha-select">
+        <select id="alphaSelect" aria-label="Alphabet typeface">
+          {fonts.map((f) => <option value={f.slug} selected={f.slug === def.slug}>{f.family}</option>)}
+        </select>
+      </div>
+      <div class="alpha-nav">
+        <button class="icon-btn" id="alphaPrev" type="button" aria-label="Previous typeface"><Icon name="arrow" cls="icon-sm" /></button>
+        <button class="icon-btn" id="alphaNext" type="button" aria-label="Next typeface"><Icon name="arrow" cls="icon-sm" /></button>
+      </div>
+    </div>
+    <a class="text-link" href={p.useHref ?? '#studio'} data-alpha-use>Use this font in the studio <Icon name="arrow" /></a>
+  </div>
+  {joins && (
+    <p class="alpha-join-key">
+      <span><i class="jk jk-entry"></i>Entry stroke</span>
+      <span><i class="jk jk-exit"></i>Exit stroke</span>
+      <span class="alpha-join-text">A dot marks ink that starts before, or reaches past, the glyph&rsquo;s own advance &mdash; the places the next letter can attach.</span>
+    </p>
+  )}
+  <div class="alpha-groups" id="alphaGroups" style={`--alpha-size:${size}px`}>
+    <div>
+      <div class="alpha-group-head"><span>Capitals</span><b>A–Z</b></div>
+      <div class="alpha-grid" data-alpha-caps aria-label="Capital letters" style={`font-family:${def.css}`}>
+        {upper.map((l) => <div class="alpha-cell" role="img" aria-label={`Capital ${l} in ${def.family}`}>{l}</div>)}
+      </div>
+    </div>
+    <div>
+      <div class="alpha-group-head"><span>Lowercase</span><b>a–z</b></div>
+      <div class="alpha-grid" data-alpha-lower aria-label="Lowercase letters" style={`font-family:${def.css}`}>
+        {lower.map((l) => <div class="alpha-cell" role="img" data-join={joinState(l)} aria-label={`Lowercase ${l} in ${def.family}`}>{l}</div>)}
+      </div>
+    </div>
+    <div>
+      <div class="alpha-group-head"><span>Figures</span><b>0–9</b></div>
+      <div class="alpha-grid" data-alpha-digits aria-label="Digits" style={`font-family:${def.css}`}>
+        {digits.map((d) => <div class="alpha-cell" role="img" aria-label={`Digit ${d} in ${def.family}`}>{d}</div>)}
+      </div>
+    </div>
+  </div>
+  <p class="alpha-note"><Icon name="info" />Glyphs a given script does not include fall back to the browser default, which is why digits and punctuation can look unrelated in some of these hands.</p>
+</div>
+<script src="../scripts/alphabet.js"></script>

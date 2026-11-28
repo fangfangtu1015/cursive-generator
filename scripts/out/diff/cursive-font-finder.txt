@@ -1,0 +1,386 @@
+=== ONLY IN USER EDIT ===
+<p> A font finder that asks about your project, not a popularity chart
+<p> Most “best cursive font” lists just rank what's popular. That doesn't help when you need a font that actually works for a wedding card, a tattoo, or a child's handwriting worksheet. So instead, tell us what you're making and we'll narrow 28 real cursive fonts down to four that fit — with the reasoning in plain English, and the full list one click away if you want to keep exploring.
+<li> 28 real fonts, 4 quick questions
+<li> Reasoning in plain English
+<li> No popularity bias
+<li> Nothing leaves your browser
+<p> 01 Find your font
+<h2> Answer four questions, meet four fonts.
+<p> 28 fonts to choose from
+<p> Private · no account needed
+<li> 01 Top Kaushan Script 4 / 4 rules Maya Ellis A bold, connected brush script that reads cleanly as a name — exactly what a signature needs.
+<li> Formal enough for documents, bold enough to stand out at small sizes.
+<p> Heads up It's bold — two lines is about the limit before it starts to feel loud.
+<li> 02 Alex Brush 4 / 4 rules Maya Ellis An elegant brushed script with a classic, formal feel — a popular choice for signatures.
+<li> Flows beautifully across a name or a short line.
+<p> Heads up Thin strokes fade at very small sizes — avoid for tiny bios or favicons.
+<li> 03 Great Vibes 4 / 4 rules Maya Ellis A flowing, formal script with graceful flourishes — reads beautifully on cards and signatures.
+<li> One of the most loved free script fonts for a reason.
+<p> Heads up Delicate strokes can disappear at small sizes — keep it medium or larger.
+<li> 04 Mr Dafoe 3 / 4 rules Maya Ellis A pen-drawn calligraphic style with real personality — feels hand-written, not generic.
+<li> Great for a single name or a short heading.
+<p> Heads up Best for short headings — it gets muddy in small or long text.
+<p> JavaScript is off, so your answers won't update the list. The shortlist above shows our default suggestion — a formal signature at medium size — and you can still browse every font further down the page.
+<summary> Browse all 28 fonts 28 fonts
+<p> Think of this as a starting point, not a final verdict — open any font in the studio to see it with your own text before you decide.
+<h2> How we pick your four fonts
+<p> Every font in the library has been tagged for the jobs it actually suits — signatures, invitations, logos, tattoos, classroom practice and so on. When you tell us what you're making, we first keep only the fonts that fit that job, then narrow them down by how formal your text is, how big it will be, and how much text there is. The four that match all four answers best are the ones we show you first.
+<p> We lean on those job tags on purpose. “Elegant” is true of a dozen fonts that have nothing else in common, but “drawn for wedding invitations” is a real recommendation. It's also why our shortlist can disagree with a popularity chart — a font can be popular and still be the wrong choice for a tattoo stencil.
+<p> In short: we filter by your job first, then by formality, size and length. Change any answer and the four suggestions update instantly — no waiting, no uploads, no account.
+<figcaption> The default suggestion — a formal signature at medium size — gives you Kaushan Script, Alex Brush, Great Vibes and Mr Dafoe. Change any answer and the list updates instantly.
+<h2> What each job really needs
+<p> Four questions can't capture everything, so here's the thinking behind each option — what matters, what doesn't, and where the trade-offs are.
+<p> The trick isn't lots of flourishes — it's restraint. You need a joining hand whose letters still stay readable at the size an email or a document actually shows them. Great Vibes, Alex Brush and Kaushan Script all do this well at medium size. A signature is also a legal and visual convention, not just a typeface: the signature generator handles the sizing, and the signature pad lets you draw the mark yourself.
+<p> On a wedding card, delicate thin-and-thick contrast looks gorgeous printed large — and turns into invisible hairlines printed small on a home printer. Pinyon Script and Mrs Saint Delafield are stunning with a good press; Petit Formal Script is the safer pick for a small card or a home printer. Tangerine takes a different route, pairing a very light regular with a bold that can carry a large initial.
+<p> A logo font has to still read when it's shrunk to a favicon. Pacifico, Grand Hotel and Yellowtail work because their shapes stay distinct even when the fine details disappear. One thing to know about Pacifico: it's so widely used that it may not feel unique to your brand. Export your wordmark as SVG from the studio, and keep the lettering separate from any icon mark.
+<p> Ink spreads under the skin. A hairline that looks elegant on screen can turn into a grey smudge at tattoo size, and tight enclosed spaces fill in. So for tattoos you want even strokes and open shapes rather than delicate flourishes — Courgette, Cedarville Cursive and Dancing Script are the kind that survive. This is only a starting point: the ink gauge checks hairlines at your real tattoo height, and is the page to read before you put down a deposit.
+<p> A bio field can't use a real font file — the cursive look there comes from special text characters, which behave differently: they count as characters, they may not render on older devices, and they aren't searchable as the words you actually typed. Our social option covers the image route (a styled picture you post). For the text route, use the copy-paste styles and check how they look in the profile preview before you commit.
+<p> For handwriting practice you want a simple, clear hand — not a flourish. Cedarville Cursive is the schoolbook choice here: modest slant, simple joins, no swashes, and letter shapes close to what a teacher writes on a board. Caveat and Indie Flower are great for reading practice but the letters don't join, which matters if the goal is specifically cursive. The worksheet generator turns either choice into four-line practice paper.
+<p> At poster size, the rules flip: the delicate hairlines that fail on a small card become a deliberate contrast, and the capitals carry the whole composition. Permanent Marker and Italianno both work large, for opposite reasons — one bold and even, one light and wide. Export SVG if your printer asks for vector, and check the ink coverage with the print shop before a full run.
+<h2> What this tool can and can't do
+<li> It covers 28 free-to-use fonts, not the whole market. A font that isn't in the library can't be suggested, however good it is. The set was chosen for coverage and clear licensing, not as a survey of every script font on the web.
+<li> The job tags are human judgement. They were written by a person looking at the fonts, not pulled from usage data. They're consistent and visible, but two reasonable designers can still disagree on them.
+<li> The numbers measure legibility, not beauty. They predict whether a font survives at small size or reads cleanly — they can't tell you whether it suits your brand. Look at the sample line before you commit.
+<li> A font licence isn't a trademark clearance. These fonts are free for commercial use, but a wordmark can still collide with someone else's registered mark. That check belongs to a lawyer, not a font finder.
+<p> There's no single best cursive font — it depends what you're making. A signature needs a readable, joining hand; a tattoo stencil needs even strokes that won't blur; a logo needs shapes that survive being shrunk to a tiny icon. The finder gives you four fonts that fit your specific situation rather than a popularity ranking. With the default choice — a formal signature at medium size — you get Kaushan Script, Alex Brush, Great Vibes and Mr Dafoe.
+<p> Each of your answers filters the library in a different way — by job, by formality, by size and by length. Fonts that match a job-specific tag get a boost, because that tag is the one piece of data written with your exact use in mind. The same four answers always return the same four fonts, and the Browse all 28 fonts panel shows the full ranking if you want to look beyond the top four.
+<p> Because the shortlist only shows four out of 28. Open Browse all 28 fonts to see where it placed, then try changing the answer that hurts it most — usually formality or size. The library itself is 28 free-to-use fonts, not every script ever drawn, so a font that isn't here can't be ranked. The font comparator is the place to see the whole set side by side.
+<p> Yes — the licences allow commercial use, so you can use the result in a tattoo or a logo. That's the easy part. A tattoo also has to survive ink spreading under the skin, which the finder can only approximate; the tattoo generator's ink gauge measures it properly. A logo also has to be checked for trademark conflicts, which no font licence covers — that's a job for a lawyer.
+<p> Yes. The default suggestions and the full font list are baked into the page, so they're readable even with scripts off. Updating the list as you change answers needs JavaScript, but it runs entirely in your browser — nothing you type is sent anywhere, nothing is stored, and there's no account.
+<p> See the same sentence in all 28 fonts at once, so you can compare them side by side before you decide.
+<p> Find tattoo-friendly fonts here, then use the ink gauge to check hairlines at your real tattoo size.
+<p> Nine fonts that read like a real hand rather than an invitation, sized for email and documents.
+
+=== ONLY IN CURRENT SRC RENDER ===
+<p> A shortlist, not a popularity list
+<p> The usual “best cursive font” list is a popularity contest. This one asks what the text has to do — sign, invite, sell, heal, teach — then filters the 28 self-hosted families with rules you can read, measured metrics as tie-breakers, and no model guessing in the background. Four answers, four faces, and a full ranking if you disagree.
+<li> 28 faces · 4 questions
+<li> Rules shown in words
+<li> Measured tie-breakers
+<li> Nothing uploaded
+<p> 01 The font finder
+<h2> Four questions, four faces.
+<p> Rule-based · 28 faces
+<p> No upload · no account
+<li> 01 Top Kaushan Script 4 / 4 rules Maya Ellis Fast connected brush. Tagged for signatures, with fully joined letters and medium stroke contrast.
+<li> Formal read from a steep slant, medium stroke contrast and fully joined.
+<li> Short-string metrics: cap 0.74 em and x-height 0.47 em — a one-word setting shows the capitals first.
+<p> Heads up Heavy and slanted together: two lines of it is the maximum before it starts to shout.
+<li> 02 Alex Brush 4 / 4 rules Maya Ellis Brushed formal script. Tagged for signatures, with fully joined letters and medium stroke contrast.
+<li> Formal read from a steep slant, medium stroke contrast and fully joined.
+<li> Short-string metrics: cap 0.73 em and x-height 0.42 em — a one-word setting shows the capitals first.
+<p> Heads up The taper makes thin strokes vanish when the text is scaled down inside an Instagram bio image.
+<li> 03 Great Vibes 4 / 4 rules Maya Ellis Formal connective script. Tagged for signatures, with fully joined letters and medium stroke contrast.
+<li> Formal read from a steep slant, medium stroke contrast and fully joined.
+<li> Short-string metrics: cap 0.81 em and x-height 0.36 em — a one-word setting shows the capitals first.
+<p> Heads up Hairlines thin out below about 40 px on screen and disappear entirely under 12 pt in print.
+<li> 04 Mr Dafoe 3 / 4 rules Maya Ellis Calligraphic, pen-drawn. Tagged for signatures, with partly joined letters and medium stroke contrast.
+<li> Formal read from a steep slant, medium stroke contrast and partly joined.
+<li> Short-string metrics: cap 0.70 em and x-height 0.34 em — a one-word setting shows the capitals first.
+<p> Heads up The texture turns muddy below 28 px; it is a display letter, not a body letter.
+<p> JavaScript is off, so the answers will not re-rank. The shortlist above is the default profile — a formal signature, medium size, one word — and the matrix below covers every face.
+<summary> Every face, scored 28 rows
+<p> Rules decide the order; the fit number breaks ties inside the same rule score. A shortlist is a starting point, not a verdict.
+<h2> How the shortlist is scored
+<p> Every answer switches on one rule, and every face either passes or fails it. Four answers mean a maximum of four rule points. On top of that, a face that carries a dedicated use tag for the chosen job — the editorial field that says “this face was drawn for invitations”, not “this face happens to be elegant” — gets a larger bonus, because the tag is the only part of the data written from the job's side. Stroke contrast, join behaviour, slant and measured height then break ties.
+<p> That order is deliberate. A generic rule such as “fully joined, medium contrast” is true of a dozen faces with nothing else in common; the tag is what turns a gate into a recommendation. It is also why the shortlist can disagree with a popularity chart: Yellowtail passes three of the generic rules for a formal signature but carries no signature tag, so it stays in the full ranking rather than the top four.
+<h3> The rules, in words
+<th> Question
+<th> Answer
+<th> A face passes when…
+<td> Use
+<td> Signature
+<td> It carries the signature tag, or it joins fully with anything above low contrast.
+<td> Social bio
+<td> It carries the social tag, or it is low-contrast with unbroken joins.
+<td> Invitation
+<td> It carries invitation or wedding .
+<td> Logo
+<td> It carries logo or branding .
+<td> Tattoo
+<td> It joins fully and is not high-contrast.
+<td> Practice
+<td> It carries education or kid , or it is Cedarville Cursive.
+<td> Large print
+<td> It is not high-contrast, or it is Tangerine.
+<td> Formality
+<td> Formal
+<td> Steep slant, plus either high contrast or full joins.
+<td> Neutral
+<td> Joined, with contrast no higher than medium.
+<td> Casual
+<td> A journal or social tag, or unjoined letters.
+<td> Size
+<td> Small
+<td> x-height ÷ cap-height at least 0.50, not high-contrast, no broken joins.
+<td> Medium
+<td> No broken joins. Most of the library clears this.
+<td> Large
+<td> Every face — enlargement removes the small-size constraint.
+<td> Length
+<td> One word
+<td> Every face.
+<td> A short line
+<td> No broken joins.
+<td> A paragraph
+<td> Low contrast, no broken joins, and a body or journal tag.
+<p> Rules are the FIND_RULES object in src/data/font-notes.mjs ; the tag vocabulary is USE_TAGS in the same file. Heights and joins are measured from the WOFF2 files with scripts/font-metrics.mjs on 2026-11-26. The size rule is a legibility gate, not a style judgement: at scale, every face in the set can be enlarged.
+<figcaption> The default profile — a formal signature, medium size, one word — returns Kaushan Script, Alex Brush, Great Vibes and Mr Dafoe. Change one answer and the order changes with it.
+<h2> The whole library as a tag matrix
+<p> The finder is only as good as the data under it, so here is the data. Each row is one family; the tags are the editorial signals that feed the “use” question, the joins and contrast are measured from the font files, and the ratio is x-height divided by cap height — the number that predicts how much of a line survives a small setting. Across the library the ratio runs from 0.22 em ÷ 0.75 em = 0.30 for Mrs Saint Delafield to 0.80 for Permanent Marker.
+<th> Face
+<th> Group
+<th> Editorial tags
+<th> Joins
+<th> Contrast
+<th> Slant
+<th> x ÷ cap
+<th> Licence
+<td> Great Vibes
+<td> Signature
+<td> Digital signature, Invitations & cards, Logo & branding +2
+<td> full
+<td> medium
+<td> steep
+<td> 0.44
+<td> OFL
+<td> Alex Brush
+<td> Signature
+<td> Digital signature, Invitations & cards, Logo & branding +1
+<td> full
+<td> medium
+<td> steep
+<td> 0.57
+<td> OFL
+<td> Allura
+<td> Signature
+<td> Invitations & cards, Monogram, Quote & long line +1
+<td> full
+<td> low
+<td> slight
+<td> 0.51
+<td> OFL
+<td> Mr Dafoe
+<td> Signature
+<td> Logo & branding, Poster / display, Label +1
+<td> partial
+<td> medium
+<td> steep
+<td> 0.49
+<td> OFL
+<td> Sacramento
+<td> Signature
+<td> Logo & branding, Label, Social media +2
+<td> full
+<td> low
+<td> slight
+<td> 0.41
+<td> OFL
+<td> Pinyon Script
+<td> Calligraphy
+<td> Invitations & cards, Wedding stationery, Monogram +1
+<td> full
+<td> high
+<td> steep
+<td> 0.49
+<td> OFL
+<td> Yellowtail
+<td> Modern & Bold
+<td> Logo & branding, Poster / display, Label +1
+<td> full
+<td> medium
+<td> steep
+<td> 0.62
+<td> Apache
+<td> Dancing Script
+<td> Classic
+<td> Social media, Invitations & cards, Quote & long line +3
+<td> full
+<td> low
+<td> slight
+<td> 0.46
+<td> OFL
+<td> Satisfy
+<td> Classic
+<td> Logo & branding, Poster / display, Label +1
+<td> partial
+<td> medium
+<td> steep
+<td> 0.56
+<td> Apache
+<td> Parisienne
+<td> Classic
+<td> Invitations & cards, Wedding stationery, Greeting card +1
+<td> partial
+<td> low
+<td> steep
+<td> 0.47
+<td> OFL
+<td> Courgette
+<td> Classic
+<td> Greeting card, Journal & notes, Readable body text +2
+<td> full
+<td> low
+<td> slight
+<td> 0.67
+<td> OFL
+<td> Marck Script
+<td> Classic
+<td> Poster / display, Logo & branding, Social media +1
+<td> full
+<td> medium
+<td> slight
+<td> 0.58
+<td> OFL
+<td> Cedarville Cursive
+<td> Classic
+<td> Kids & classroom, Journal & notes, Teaching & practice +2
+<td> full
+<td> low
+<td> slight
+<td> 0.49
+<td> OFL
+<td> Mynerve
+<td> Classic
+<td> Greeting card, Journal & notes, Digital signature +1
+<td> none
+<td> low
+<td> slight
+<td> 0.65
+<td> OFL
+<td> Tangerine
+<td> Calligraphy
+<td> Invitations & cards, Wedding stationery, Monogram +2
+<td> full
+<td> high
+<td> steep
+<td> 0.37
+<td> OFL
+<td> Italianno
+<td> Calligraphy
+<td> Invitations & cards, Wedding stationery, Quote & long line +1
+<td> full
+<td> low
+<td> steep
+<td> 0.46
+<td> OFL
+<td> Mrs Saint Delafield
+<td> Signature
+<td> Invitations & cards, Wedding stationery, Certificate / formal +1
+<td> full
+<td> high
+<td> steep
+<td> 0.30
+<td> OFL
+<td> Lovers Quarrel
+<td> Calligraphy
+<td> Wedding stationery, Poster / display, Monogram +1
+<td> broken
+<td> high
+<td> steep
+<td> 0.43
+<td> OFL
+<td> Petit Formal Script
+<td> Calligraphy
+<td> Invitations & cards, Certificate / formal, Greeting card +1
+<td> full
+<td> medium
+<td> slight
+<td> 0.75
+<td> OFL
+<td> Herr Von Muellerhoff
+<td> Modern & Bold
+<td> Poster / display, Logo & branding, Label +1
+<td> partial
+<td> medium
+<td> steep
+<td> 0.31
+<td> OFL
+<td> Grand Hotel
+<td> Classic
+<td> Logo & branding, Label, Packaging / branding +2
+<td> full
+<td> medium
+<td> slight
+<td> 0.52
+<td> OFL
+<td> Pacifico
+<td> Modern & Bold
+<td> Logo & branding, Label, Social media +2
+<td> partial
+<td> low
+<td> slight
+<td> 0.54
+<td> OFL
+<td> Caveat
+<td> Modern & Bold
+<td> Journal & notes, Readable body text, Greeting card +2
+<td> none
+<td> low
+<td> slight
+<td> 0.51
+<td> OFL
+<td> Permanent Marker
+<td> Modern & Bold
+<td> Poster / display, Packaging / branding, Social media +1
+<td> none
+<td> low
+<td> slight
+<td> 0.80
+<td> Apache
+<td> Rock Salt
+<td> Modern & Bold
+<td> Poster / display, Social media, Greeting card +1
+<td> none
+<td> low
+<td> slight
+<td> 0.74
+<td> Apache
+<td> Kaushan Script
+<td> Modern & Bold
+<td> Logo & branding, Poster / display, Label +2
+<td> full
+<td> medium
+<td> steep
+<td> 0.64
+<td> OFL
+<td> Indie Flower
+<td> Modern & Bold
+<td> Kids & classroom, Greeting card, Journal & notes +2
+<td> none
+<td> low
+<td> none
+<td> 0.57
+<td> OFL
+<td> Cookie
+<td> Modern & Bold
+<td> Social media, Greeting card, Journal & notes +1
+<td> partial
+<td> low
+<td> slight
+<td> 0.56
+<td> OFL
+<p> Tags are editorial rather than algorithmic: they describe the jobs each face has been used for in this library. Joins, contrast and slant are the values the finder scores; x ÷ cap is computed from the font tables. A “+n” means more tags exist than the three shown. Licence short names: OFL = SIL Open Font License 1.1, Apache = Apache License 2.0.
+<h2> What each job actually demands
+<p> Four questions cannot capture a brief, so the sections below explain the trade-off behind each use option. They are the reasoning the finder is approximating.
+<p> 6 families carry the signature tag, and the common thread is not flourish but restraint: a joining hand whose letters stay distinguishable at email size. Great Vibes, Alex Brush and Kaushan Script all clear the formal rule at medium size. A signature is also a legal and visual convention, not just a typeface: the signature generator covers the sizing math and the signature pad covers the actual drawn-mark route.
+<p> Invitations are where high contrast is an asset at 5 mm and a liability at 5 pt. Pinyon Script and Mrs Saint Delafield sit at the top of that trade: ratios of 0.49 and 0.30 respectively, with hairlines that need a good printer. Tangerine solves it differently, pairing an extremely light regular with a bold that can carry a large initial. If the card is small and the budget is a home printer, choose a lower-contrast face such as Petit Formal Script instead of forcing the thinnest one.
+<p> The logo option rewards a silhouette that still reads at favicon size. Pacifico, Grand Hotel and Yellowtail are tagged for the job because their shapes are distinct before the details disappear. Pacifico's caution is the opposite of a technical flaw: it is one of the most-used free scripts, so it rarely reads as custom. Export the wordmark as SVG from the studio and keep the lettering separate from any pictorial mark.
+<p> Ink spreads. A hairline that looks elegant on screen becomes a grey smudge at 4 mm, and a tight counter fills in. The tattoo option therefore rewards full joins and low contrast rather than flourish: Courgette (0.67), Cedarville Cursive and Dancing Script are the kind of names that survive. This is still only a shortlist; the ink gauge measures hairlines at your real tattoo height and is the page to consult before a deposit.
+<p> No font file reaches a bio field. The cursive look there comes from Unicode substitutions, which behave differently: they count as characters, they may not render on older devices, and they are not searchable as the words you typed. The finder's social option filters the image route; for the text route use the copy-paste styles and check them inside the profile preview before committing.
+<p> Cedarville Cursive is the schoolbook hand here: modest slant, simple joins, no swashes, and letter shapes close to what a teacher writes on a board. Caveat and Indie Flower are useful for reading practice but do not join at all, which matters if the brief is specifically cursive. The worksheet generator turns either choice into four-line practice paper.
+<p> At poster size, the constraint flips: the hairlines that failed on a card become a deliberate contrast, and the capitals carry the composition. Permanent Marker has the largest x-height ratio in the set (0.80) and almost no contrast; Italianno has the smallest cap height (0.58 em) but a wide, even rhythm. Both work large for opposite reasons. Export SVG if the printer asks for vector, and check the ink coverage with the print shop before a full run.
+<h2> Where this shortlist stops
+<li> It ranks 28 open-licence families, not the market. A font that is not in the library cannot be recommended, however good it is. The set was chosen for coverage and licence clarity, not as a survey of every script on the web.
+<li> The tags are editorial judgements. They were written by a person looking at the faces, not derived from usage data. They are consistent and visible, but they are not measurements, and reasonable designers can disagree with them.
+<li> The metrics measure anatomy, not beauty. Join reach, x-height ratio and stroke contrast predict legibility and survival at size; they cannot tell you whether the result suits the brand. Look at the sample line before you commit.
+<li> A licence is not a trademark clearance. OFL and Apache 2.0 allow commercial use, but a wordmark can still collide with an existing mark. That check belongs to a lawyer, not a font finder.
+<p> There is no single best one, because the job changes the requirements. A signature needs a readable, fully joined hand; a stencil needs even strokes and open counters; a logo needs a silhouette that survives being reduced to 16 px. The finder answers that question with four constraints rather than a popularity ranking. With the default profile — a formal signature set at medium size in one word — the shortlist is Kaushan Script, Alex Brush, Great Vibes, Mr Dafoe.
+<p> Each answer activates a rule for every face in the library. A face scores one point per rule it passes, and a face that carries a dedicated use tag for the chosen job gets a larger bonus, because the tag is the only field in the data that was written with that job in mind. The measured x-height ratio, join count, stroke contrast and cap height then break ties. The same four answers always return the same four faces, and the Every face, scored panel shows the full ranking with each score.
+<p> Because the panel shows four of 28. Open Every face, scored to see where it placed, then change the answer that costs it points — usually the formality or the size. The library itself is 28 open-licence families, not a catalogue of every script ever drawn; a face that is not here cannot be ranked. The font comparator is the place to inspect the whole set side by side.
+<p> The licences allow it: 24 families are under the SIL Open Font License and 4 under Apache 2.0, and both permit commercial use. That is the easy part. A tattoo also has to survive ink spread and a stencil, which the finder approximates with stroke contrast and join data but does not measure at needle width; the tattoo generator's ink gauge does. A logo also has to be checked for trademark conflicts, which no font licence covers.
+<p> The default shortlist, the rules and the full tag matrix are static HTML, so they remain readable with scripts off. Changing the answers and re-ranking the list needs JavaScript, which runs entirely in this tab: no text, answer or font request leaves the browser. Nothing is stored, and there is no account.
+<p> Put one sentence in all 28 faces at once and read the joins, widths and legibility notes side by side.
+<p> The finder shortlists by stroke behaviour; the ink gauge measures hairlines at your real tattoo height.
+<p> Nine faces that read as a hand rather than an invitation, sized for email and documents.

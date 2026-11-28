@@ -1,0 +1,53 @@
+---
+import { UNICODE } from '../data/site.mjs';
+import { applyUnicode } from '../scripts/cursive.mjs';
+
+const pick = (id, text) => applyUnicode(UNICODE.find((s) => s.id === id), text);
+const samples = [
+  ['bold-script', pick('bold-script', 'Fancy')],
+  ['fraktur', pick('fraktur', 'Cold Open')],
+  ['double-struck', pick('double-struck', 'R2D2')],
+  ['circled', pick('circled', 'Typo')],
+  ['small-caps', pick('small-caps', 'Small Caps')],
+  ['inverted', pick('inverted', 'Upside down text')],
+  ['fullwidth', pick('fullwidth', 'OPEN')],
+];
+const p = Astro.props;
+---
+<div class="tool" data-decoder data-styles={JSON.stringify(UNICODE.map((s) => ({ id: s.id, upper: s.upper, lower: s.lower, digits: s.digits, reverse: !!s.reverse })))}>
+  <div class="tool-body">
+    <div class="field">
+      <label for="dec-in">Paste decorative text here</label>
+      <textarea class="input" id="dec-in" data-dec-in rows="3" spellcheck="false">{samples[0][1]}</textarea>
+      <div class="chips" role="group" aria-label="Examples">
+        {samples.map(([id, text]) => <button class="chip" type="button" data-dec-sample={text}>{UNICODE.find((s) => s.id === id).name}</button>)}
+      </div>
+    </div>
+    <div class="grid grid-2" style="margin-top:1rem">
+      <div class="card card-pad">
+        <p class="eyebrow" style="margin-bottom:.4rem">Plain text recovered</p>
+        <p class="out-glyph" data-dec-out style="font-size:1.4rem;min-height:2.2em">&nbsp;</p>
+        <div class="out-actions">
+          <button class="btn primary" type="button" data-dec-act="copy">Copy plain text</button>
+        </div>
+        <label class="small muted" style="display:flex;gap:.45rem;align-items:center;margin-top:.7rem">
+          <input type="checkbox" data-dec-act="unflip" checked /> Reverse the character order too (upside-down text is stored backwards)
+        </label>
+        <p class="src" data-dec-info style="margin:.6rem 0 0"></p>
+      </div>
+      <div class="card card-pad">
+        <p class="eyebrow" style="margin-bottom:.4rem">What each character actually is</p>
+        <div data-dec-table class="small" style="overflow-wrap:anywhere;line-height:2">
+          <span class="muted">Type or paste something to see the code points.</span>
+        </div>
+      </div>
+    </div>
+    <p class="small muted" style="margin:.9rem 0 0">
+      Recovery is exact for styles drawn from the Mathematical Alphanumeric Symbols block, where Unicode records what each character stands
+      for. Small Caps and Inverted borrow letters from other blocks that have no such record, so they may not fully reverse &mdash; anything not
+      covered is passed through unchanged. There is no small capital X in Unicode, so that letter always stays plain. If you need guaranteed
+      recovery, test the box with the exact text you plan to use.
+    </p>
+  </div>
+</div>
+<script src="../scripts/decoder.js"></script>

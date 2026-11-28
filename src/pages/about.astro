@@ -1,0 +1,104 @@
+---
+import Page from '../components/Page.astro';
+import { SITE, ALL_FONTS } from '../data/site.mjs';
+
+const ofl = ALL_FONTS.filter((f) => f.license === 'OFL').length;
+const apache = ALL_FONTS.filter((f) => f.license === 'APACHE2').length;
+
+const faq = [
+  {
+    q: 'Is Cursive Generator free?',
+    a: `<p>Yes. There is no account, no paid tier and no export limit. The 28 typefaces are open-licence fonts, and the Unicode styles are generated from standard character mappings rather than licensed artwork. The site is supported by nothing but the time it takes to maintain it, so there is no upsell hidden behind a download button.</p>`,
+  },
+  {
+    q: 'Can I use the exported images commercially?',
+    a: `<p>Usually yes. The ${ofl} fonts under the SIL Open Font License 1.1 and the ${apache} under the Apache License 2.0 permit commercial use of the images you set with them. Two limits remain: the font&rsquo;s own licence still governs redistribution of the font file, and a typeface licence never grants rights to a trademark, a logo or a name you do not own. For a tattoo, treat the exported image as a reference and let the artist draw the stencil.</p>`,
+  },
+  {
+    q: 'Does the site store what I type?',
+    a: `<p>No. The generators run in the browser; the text is rendered to the page or to a canvas and is not sent to a server. The site does not use analytics, cookies, <code>localStorage</code> or <code>sessionStorage</code>, so closing the tab clears the session. The <a href="/privacy-policy/">privacy policy</a> explains the one exception — email you choose to send — and the hosting logs the site does not control.</p>`,
+  },
+  {
+    q: 'Why do some Unicode styles show empty boxes?',
+    a: `<p>The style is made of characters from a particular Unicode block, and the device or app has to carry a font that covers it. Mathematical script characters sit above U+FFFF and need a symbol font; older Android webviews and some game chat fields do not have one. The <a href="/cursive-copy-paste/">copy-paste page</a> labels which styles are BMP and which need a symbol font, and the <a href="/social-preview/">bio preview</a> lets you test a string before pasting it into an app.</p>`,
+  },
+];
+---
+<Page
+  path="/about/"
+  title="About Cursive Generator"
+  description="What Cursive Generator is, how the 28 fonts and 18 Unicode styles are made, how the measurements are taken, and what the site deliberately does not do."
+  eyebrow="About the project"
+  h1="A working library, not a font dump"
+  lede="Cursive Generator is a browser tool for people who need a name, a phrase or a signature in a joined hand — and a set of guides for people who want to understand what the hand is doing. Everything runs in the tab."
+  meta={['Independent tool', `${ALL_FONTS.length} fonts · 18 styles`, 'Updated 26 Nov 2026']}
+  crumbs={[{ name: 'About', href: '/about/' }]}
+  faq={faq}
+  related={[
+    { href: '/contact/', title: 'Contact', text: 'Report a bug, correct a source, or ask about licensing.' },
+    { href: '/cursive-tools/', title: 'All Tools', text: 'The sixteen working pages, grouped by what they output.' },
+    { href: '/blog/', title: 'Guides', text: 'Five long-form articles on joins, tattoos, bios and practice.' },
+  ]}
+>
+  <Fragment slot="tool">
+    <div class="post-kit">
+      <div class="post-kit-copy">
+        <p>The library in three numbers</p>
+        <p class="post-kit-title">28 faces, 18 styles, no uploads</p>
+        <p>Real typefaces rendered by the browser; Unicode substitutions for fields that refuse a font; every character and every export generated on your device.</p>
+      </div>
+      <div class="post-kit-links">
+        <a class="post-kit-link" href="/cursive-font-generator/"><strong>Font generator</strong><span>28 faces, PNG and SVG</span></a>
+        <a class="post-kit-link" href="/cursive-copy-paste/"><strong>Copy &amp; paste</strong><span>18 Unicode styles</span></a>
+        <a class="post-kit-link" href="/cursive-tools/"><strong>All tools</strong><span>Sixteen pages, one index</span></a>
+      </div>
+    </div>
+  </Fragment>
+
+  <h2 id="why">Why the site exists</h2>
+  <p>Most pages that promise a &ldquo;cursive generator&rdquo; hide one of two very different technologies behind the same word. The first is a typeface: a real font file that the browser shapes into a name or a phrase, which can be exported as an image or a vector. The second is a Unicode substitution: ordinary letters replaced by different code points that are drawn in a script style, so the result survives a copy and paste but is no longer ordinary text. Both are useful. They are not interchangeable, and confusing them produces bios that cannot be searched, tattoos that cannot be stencilled and screenshots that cannot be edited.</p>
+  <p>This site keeps the two apart. The <a href="/cursive-font-generator/">font generator</a> renders real type; the <a href="/cursive-copy-paste/">copy-paste tool</a> produces Unicode strings and labels what each style costs. The guides explain the difference in the places where it matters: a <a href="/blog/cursive-fonts-for-instagram-bio/">bio is a text field</a>, a <a href="/blog/best-cursive-fonts-for-tattoos/">tattoo is ink in skin</a>, and a <a href="/blog/cursive-vs-calligraphy/">script is a category of type</a> rather than a synonym for handwriting.</p>
+
+  <h2 id="library">What is in the library</h2>
+  <div class="grid grid-3">
+    <div class="card card-pad">
+      <h3>{ALL_FONTS.length} typefaces</h3>
+      <p>Signature scripts, calligraphy, schoolbook hands and modern markers, all self-hosted. Each face carries measured x-height, capital height and advance widths, not marketing labels.</p>
+    </div>
+    <div class="card card-pad">
+      <h3>18 Unicode styles</h3>
+      <p>Bold script, script, fullwidth, circled, small caps and the rest, with the block and plane cost of every style shown before you paste.</p>
+    </div>
+    <div class="card card-pad">
+      <h3>16 working pages</h3>
+      <p>Six core tools, five differentiators, three phrase pages, the alphabet and the directory — each built around a job rather than a keyword.</p>
+    </div>
+  </div>
+  <p>The tools are deliberately narrow. The <a href="/font-compare/">comparator</a> puts one string in every face so the differences are visible at the same size. The <a href="/cursive-worksheet/">worksheet maker</a> prints four-line practice rows from the font&rsquo;s own metrics. The <a href="/signature-pad/">signature pad</a> records a hand-drawn mark on a canvas. The <a href="/social-preview/">bio preview</a> tests a string against five platform layouts. None of them tries to be a design application; each one answers a question the type specimen cannot.</p>
+
+  <h2 id="fonts">How the fonts are served</h2>
+  <p>Every face is a Google Font, vendored into this site as WOFF2 rather than requested from a third-party font host at runtime. That keeps the page working when a font CDN is slow or blocked, and it means the browser does not announce every visitor to a font service. The font files are unmodified. Designer names and licence metadata are kept in the generated font data, and the <a href="/cursive-tools/">tools directory</a> and each specimen page show the family name rather than a generic label.</p>
+  <p>{ofl} of the {ALL_FONTS.length} faces are under the SIL Open Font License 1.1; the other {apache} are under the Apache License 2.0. Both licences permit commercial use of the images you set with the fonts and both require the licence to travel with the font file if it is redistributed. Neither grants rights to a trademark or a logo. If you need the exact terms, the licence text is the authority, not this paragraph.</p>
+
+  <h2 id="measurements">How the measurements are made</h2>
+  <p>The numbers on the specimen pages come from the TrueType tables, not from eyeballing a screenshot. A build script reads each font&rsquo;s units-per-em, x-height, capital height, ascender, descender and advance widths, then writes them into <code>src/data/fonts.mjs</code>. The width estimate used by the comparator and the tattoo gauge is an advance-width calculation with a small allowance for overhang; it is an estimate, not a substitute for a stencil or a print proof.</p>
+  <p>Contrast and join labels are editorial. &ldquo;Low&rdquo;, &ldquo;medium&rdquo; and &ldquo;high&rdquo; describe the stroke modulation visible in the outlines; &ldquo;full&rdquo;, &ldquo;partial&rdquo;, &ldquo;broken&rdquo; and &ldquo;none&rdquo; describe whether the lowercase letters can connect. They are judgements made by looking at the font, and the notes say so. The worksheet uses the measured metrics to set its ruling; the <a href="/cursive-tattoo-font-generator/">tattoo gauge</a> uses them to estimate the x-height at a chosen stencil width. Both are aids to a decision, not guarantees of a result.</p>
+
+  <h2 id="privacy">What the site does not do</h2>
+  <ul>
+    <li>It does not upload the text you type. Generation and export happen in the browser.</li>
+    <li>It does not require an account, an email address or a sign-in.</li>
+    <li>It does not run analytics, advertising pixels or A/B tests.</li>
+    <li>It does not set cookies or write to <code>localStorage</code> or <code>sessionStorage</code>.</li>
+    <li>It does not add watermarks to exports or limit how many you make.</li>
+  </ul>
+  <p>Those are product decisions, not accident. A tool that handles names, signatures and private notes should not need a copy of them. The <a href="/privacy-policy/">privacy policy</a> describes the two places where data exists outside the tab: standard hosting logs and email you choose to send.</p>
+
+  <h2 id="editorial">How the guides are written</h2>
+  <p>The guides are researched, dated and sourced. Where a claim depends on a published study, the study is cited with its year and its limits; where the evidence is thin, the text says so rather than turning a plausible idea into a statistic. The <a href="/blog/cursive-writing-practice/">practice guide</a>, for example, reports a 2018 systematic review that found no clear support for one handwriting program over another — a less exciting result than a ranked list, and a more useful one.</p>
+  <p>Font claims are checked against the font files and the licence text. Platform character limits are labelled published or observed: Discord&rsquo;s 190-character About Me and YouTube&rsquo;s 1,000-character description are documented by the platforms, while the Instagram 150-character field is observed in the app and not published in its Help Centre. That distinction is repeated wherever a number appears, because a limit without a source is just a rumour with a font.</p>
+
+  <h2 id="audience">Who it is for</h2>
+  <p>Four kinds of people use the site. A designer needs a name set in a script and exported as a transparent PNG. A tattoo client needs to see how a phrase behaves at a fixed width before booking a chair. A teacher or parent needs a printable model that matches the hand being taught. Someone filling in a profile needs to know which styled characters will survive the field and which will turn into boxes. The tools are organised around those jobs, and the guides are written for the questions that come after the first export.</p>
+  <p>If you find a measurement that looks wrong, a source that does not support its sentence, or a font that behaves differently from its label, the <a href="/contact/">contact page</a> explains what to send. Corrections with a citation are the most useful mail this site receives.</p>
+</Page>

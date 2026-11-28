@@ -1,0 +1,34 @@
+---
+import { ALL_FONTS } from '../data/site.mjs';
+const p = Astro.props;
+const fonts = p.fonts ?? ALL_FONTS;
+const def = p.def ?? 'greatvibes';
+const upper = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+const lower = 'abcdefghijklmnopqrstuvwxyz'.split('');
+const showLower = p.showLower ?? true;
+const showDigits = p.showDigits ?? true;
+---
+<div class="abc-tool" data-abc data-def={def} data-style={`font-family:${fonts.find((f) => f.slug === def)?.css}`}>
+  <div class="picker no-print" role="group" aria-label="Choose a font to preview the alphabet">
+    {fonts.map((f) => <button type="button" data-font={f.slug} data-css={f.css} aria-pressed={String(f.slug === def)}>{f.family}</button>)}
+  </div>
+  <div class="abc" data-abc-grid style={`font-family:${fonts.find((f) => f.slug === def)?.css}`}>
+    {upper.map((l) => (<div class="cell"><div class="l">{l}</div><div class="k">cap</div></div>))}
+    {showLower && lower.map((l) => (<div class="cell"><div class="l">{l}</div><div class="k">lower</div></div>))}
+    {showDigits && '0123456789'.split('').map((d) => (<div class="cell"><div class="l">{d}</div><div class="k">digit</div></div>))}
+  </div>
+  <p class="small muted fallnote">
+    Some fonts don't include digits or punctuation — those fall back to your browser's default, which is why digits can look unrelated in some of these hands.
+  </p>
+</div>
+<script>
+  document.querySelectorAll('[data-abc]').forEach((root) => {
+    const grid = root.querySelector('[data-abc-grid]');
+    root.querySelectorAll('[data-font]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        root.querySelectorAll('[data-font]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        grid.style.fontFamily = btn.dataset.css;
+      });
+    });
+  });
+</script>

@@ -1,0 +1,86 @@
+=== ONLY IN USER EDIT ===
+<h1> Cursive Handwriting Worksheet
+<h2> Why the guide lines move with the font
+<p> You want to practice a word in cursive — not just see it on a screen, but trace it on paper. Most handwriting paper has fixed guide lines, so a tall flowing script and a compact pen hand end up on the same grid and one of them always looks cramped. This sheet reads the font you pick and places the four lines where that specific font needs them. Switch fonts and the lines move — the preview shows the change before you print.
+<th> Line
+<th> What it marks
+<th> Why it matters
+<td> The height of the tallest capitals and tall letters like b, d, h, k, l .
+<td> Nothing gets clipped at the top. A font with tall capitals gets more room than one with short caps.
+<td> The top of the lowercase letters — a, c, e, m, n, o and the rest.
+<td> This is where the letter body sits. A font with large lowercase letters fills the space; one with small letters leaves more air above.
+<td> The line the letters sit on.
+<td> This is the one to watch while writing. It is where the letters connect and where your eye checks alignment.
+<td> The lowest point of letters with loops or tails — g, j, p, q, y — and any flourish below the line.
+<td> Loops and tails have room to drop without hitting the next row.
+<p> Because the lines follow the font, the row height changes when you switch fonts. That is not a layout bug — it is the difference between a sheet that fits the lettering and one that merely contains it.
+<h2> Model, trace, blank — how the rows work
+<p> The default sheet gives you six rows: one solid model to look at, two dashed copies to trace over, and three blank ruled rows to write on your own. The tracing stage is short on purpose. A dashed row helps while you are learning where a stroke starts and how far it travels; after two passes, tracing tends to become copying without thinking. The blank rows are where your attention moves back to your own hand.
+<p> You can set one to three trace rows and zero to three blank rows, for a total of one to seven. Seven rows makes a denser practice sheet; one model row plus one blank is closer to a warm-up card. The word repeats across each row so the page is used rather than half empty — a long word may fit only once, a short one up to four times. The repeat count is shown above the preview.
+<p> Practising a signature? Set one trace row and two blank rows, pick a signature script like Great Vibes or Allura, and practise the whole name as one continuous line rather than letter by letter. The blank row should be signed at speed, not drawn slowly — the version that survives a quick repetition is the one worth taking to the signature pad .
+<h2> Getting a clean printout
+<p> The sheet is sized for real paper — A4 or US Letter — so the printout is the size of the paper you chose, not a web page squeezed to fit. A4 is slightly narrower and longer than Letter, so the same word may change its repeat count or size when you switch paper. The preview shows the result before you print.
+<p> In the print dialog, keep the scale at 100%. Set margins to none if the browser offers it — the sheet already includes its own margins, and adding more pushes the last row onto a second page. Turn off headers and footers so the page URL and date do not print outside the sheet. To save a PDF, choose Save as PDF as the destination in the same dialog.
+<p> The guide lines and letters print as crisp strokes, not a background image, so the sheet works even with background graphics turned off. For classroom use, print one copy and photocopy it — the lines are light enough to survive a second-generation copy.
+<h2> What a tracing sheet will not teach you
+<p> A worksheet models a letter, not a whole handwriting system. It cannot show you the order a curriculum introduces letters in, how to fix a pencil grip, or why one join feels comfortable and another does not. It also follows the font’s choices: if the font has broken connections, the worksheet will teach broken connections; if its capitals never join, the model will not join them either.
+<p> Use the sheet as one step in a loop: look at the letters on the alphabet page , trace a model row, then write the blank row without looking at the row above. If your freehand version falls apart, the problem is usually the join rather than the letter — the comparator will show which fonts connect the pair you are struggling with. For a child learning cursive, a teacher or a structured programme still decides what to practise and when.
+<p> Everything is generated in your browser. The word you type is not sent anywhere, no copy of the sheet is stored, and the print or PDF is the only output. Print as many copies as you need.
+<p> Yes. Open the print dialog in your browser and choose Save as PDF as the destination. The sheet is already set to the right paper size with zero margins, so it fills one page. Keep the scale at 100% and turn off headers and footers for a clean edge. You do not need to enable background graphics — the lines and letters print as crisp strokes on their own.
+<p> Repetition is the point of a practice row. The sheet fits up to four copies of the word across the page, with the exact count shown above the preview. A long word may fit only once; a short one may reach the cap of four. The model row prints solid, the trace rows print as dashed outlines, and the blank rows print only the four guide lines.
+<p> Because a wide, flowing script takes up more horizontal space per letter than a compact pen hand. The sheet lowers the word size until at least one copy fits across the page, then fills the row as far as it can. Switch to a narrower font and the word will print larger.
+<summary> Are the four guide lines at the same height for every font?
+<p> No, and that is the whole point. The top line sits at the height of the tallest capitals or tall letters in that font, the middle line at the top of the lowercase letters, and the bottom line at the lowest loop or tail. A font with tall capitals and deep loops gets more vertical room than a compact one. Fixed handwriting paper cannot do this — the sheet can, because it reads each font before laying out the page.
+<p> It is a tracing sheet, not a handwriting curriculum. It gives a correct model of one font, a dashed copy to trace, and ruled space to repeat — useful for practice, but it does not teach letter order, connecting rules, or how to fix a specific habit. For children, choose Cedarville Cursive, the closest schoolroom hand in this set, and pair the sheet with instruction. The alphabet page shows which letters in that hand actually connect.
+
+=== ONLY IN CURRENT SRC RENDER ===
+<h1> Print a worksheet the font itself dictates
+<h2> What the four lines measure
+<p> Handwriting paper is usually printed with four rules: a top line, a dashed middle line, a baseline and a bottom line. On a generic pad the heights are fixed, which is why a tall copperplate script and a compact marker hand end up on the same grid and one of them always looks wrong. This sheet reads the selected font’s own vertical metrics and places the rules for that family. The values are already in the font file; nothing is guessed from a specimen image.
+<th> Rule on the sheet
+<th> Measured from
+<th> What it holds
+<td> Whichever is taller: the family’s ascender height or its capital height.
+<td> Capitals, and the tall lowercase letters b, d, h, k, l where they rise above the body. No clipping, no floating.
+<td> The x-height — the top of a, c, e, m, n, o and the rest of the lowercase body.
+<td> The size of the letter body. A script with a large x-height fills the band; one with a small body leaves more air above it.
+<td> Zero. Every glyph is positioned by its advance width on this line.
+<td> Where the letters sit and where the joins happen. The solid rule is the one to watch while writing.
+<td> The absolute descender depth of the family.
+<td> Loops and tails on g, j, p, q, y , plus the flourish below the baseline in scripts that have one.
+<td> All four values come from the head , hhea , OS/2 and glyph tables of the vendored font files, not from a printed specimen.
+<p> Because the rules follow the font, the row height changes when you change hands. That is not a layout bug; it is the difference between a worksheet that fits the lettering and one that merely contains it. The preview updates the moment the hand changes, so the effect is visible before anything is printed.
+<h2> Why the rules move between fonts
+<p> The spread in this collection is wider than most people expect. The vertical ink span below is the distance from the top of the tallest capital or ascender to the bottom of the deepest descender, measured in ems — multiples of the font size:
+<th> Measurement
+<th> The extremes in these 28 families
+<th> What it does to a row
+<td> Ink span
+<td> Pacifico at 1.397 em; Permanent Marker at 0.759 em.
+<td> The tallest hand needs nearly twice the vertical room of the shortest for the same font size.
+<td> x-height
+<td> Rock Salt at 0.775 em; Mrs Saint Delafield at 0.224 em.
+<td> Decides how much of the row is letter body and how much is air above the middle rule.
+<td> Ascender below capital
+<td> 16 of 28 families.
+<td> In those hands the top rule is set by the capitals, not by l or h — a fixed template would misplace it.
+<td> Pacifico: ascender 0.940 em, descender 0.457 em. Permanent Marker: ascender 0.604 em, descender 0.019 em. Cap heights are not interchangeable with ascenders, which is why the sheet takes the larger of the two.
+<p> This is also why the font size shrinks on some combinations. A word set in Pacifico has a larger ink span, so the row-height limit arrives sooner; a wide script with generous capitals can hit the width limit first. The sheet solves both constraints and keeps the same word size on every row so the model, the tracing copies and the blank row agree with one another.
+<h2> Model, trace, blank
+<p> The default sheet has six rows: one solid model, two dashed copies, three ruled blanks. The tracing stage is deliberately short. A dashed row is useful only while you are learning where a stroke starts and how far it travels; after two passes, another outline tends to produce copying without attention. The blank rows are where that attention moves back to your own hand.
+<p> You can set one to three trace rows and zero to three blank rows, for a total of one to seven. Seven rows makes a denser drill sheet; one model row plus one blank is closer to a warm-up card. The word repeats across each row so the page is used rather than half empty, with up to four copies and a gap that scales with the letter size. The exact repeat count is printed above the preview — it is a consequence of the word and the hand, not a separate setting.
+<p> For a signature, use fewer rows. Set one trace row and two blank rows, pick a signature script such as Great Vibes or Allura, and practise the whole name as one continuous line rather than letter by letter. The blank row should be signed at speed, not drawn: the version that survives a quick repetition is the one worth taking to the signature pad .
+<h2> Paper, scaling and the print dialog
+<p> The sheet is an SVG sized in physical units — 210 × 297 mm for A4, 8.5 × 11 inches for US Letter — and the page rule is set to match. That means the printout is the size of the chosen paper, not a web page scaled to fit it. A4 is slightly narrower and longer than Letter (210 × 297 mm against 215.9 × 279.4 mm), so the same word can change its repeat count or its size when you switch paper; the preview shows the result before printing.
+<p> In the print dialog, keep the scale at 100%. Set margins to none if the browser offers the choice — the sheet already includes its own margins, and doubling them pushes the last row onto a second page. Turn off headers and footers, which otherwise add the page URL and date outside the sheet. “Save as PDF” is a destination in that dialog, not a separate export in this tool; the PDF is made by the browser from the same SVG, so the text remains outlines and the rules remain crisp at any printer resolution.
+<p> The lines and letters are strokes, not a background image, so the sheet prints correctly with background graphics disabled. That setting is the most common reason a printable page arrives with a white rectangle where a tinted panel should be; here there is no tinted panel to lose. For classroom use, print one copy and photocopy it — the guides are light enough to survive a second-generation copy.
+<h2> What a tracing sheet cannot teach
+<p> A worksheet models a letter, not a handwriting system. It cannot show you the order a curriculum introduces letters in, how to correct a pencil grip, or why one join is comfortable and another is not. It also inherits the font’s decisions: if the selected family has broken joins, the worksheet will teach broken joins; if its capitals never connect, the model will not connect them either.
+<p> Treat the sheet as one step in a loop: look at the letterforms on the alphabet page , trace a model row, then write the blank row without looking at the row above. If the freehand version collapses, the problem is usually the join rather than the letter — the comparator will show which families connect the pair you are struggling with. The sheet is also not a substitute for instruction: for a child learning cursive, a teacher or a structured programme still decides what to practise and when.
+<p> Everything is generated in the browser. The word you type is not sent anywhere, no copy of the sheet is stored, and the print or PDF is the only output. Print as many copies as you need.
+<p> Yes, through the browser’s print dialog: choose Save as PDF as the destination. The page sets its own paper size (A4 or US Letter) with zero margins, so the sheet fills one page. Keep the scale at 100%, and switch off “Headers and footers” for a clean edge. The four rules and the lettering are SVG strokes rather than a background image, so you do not need to enable background graphics.
+<p> Repetition is the point of a practice row. The sheet fits up to four copies of the word across the content width, with the exact count shown above the preview. A long word may fit only once; a short one may reach the cap of four. The model row prints solid, the trace rows print as dashed outlines, and the blank rows print only the four rules.
+<p> Because the fit is based on the font’s real advance widths, not on a fixed point size. A generous script such as Pacifico occupies more horizontal space per letter than a compact pen hand, and an 18-character phrase occupies more than a five-letter name. The renderer lowers the size until at least one copy fits the content width, then fills the row as far as it can.
+<summary> Are the four lines at the same height for every font?
+<p> No, and that is deliberate. The top rule is set by whichever is taller in that family — the measured ascender or the capital height — the middle rule by its x-height, and the bottom rule by its descender depth. In 16 of the 28 families the lowercase ascender measures shorter than the capitals, so a fixed template would give those scripts too little headroom. Here the rows grow or shrink with the hand.
+<p> It is a mechanical tracing sheet, not a handwriting curriculum. It gives a correct model of one font, a dashed copy to trace and ruled space to repeat — useful for practice, but it does not teach letter order, connecting rules or how to correct a specific habit. For children, choose Cedarville Cursive, the closest schoolroom hand in this set, and pair the sheet with instruction. The alphabet page shows which letters in that hand actually connect.

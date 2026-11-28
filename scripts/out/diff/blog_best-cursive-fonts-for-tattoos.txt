@@ -1,0 +1,117 @@
+=== ONLY IN USER EDIT ===
+<p> A font that looks beautiful on your screen can still fail on your skin. The question is not which cursive font looks best in a preview, but which one will still be readable after the ink settles and the years pass.
+<h2> Why a tattoo is not a print
+<p> A tattoo is ink in skin, not ink on paper. Skin moves, stretches, heals, and changes over time. The needle can only lay down a line so thin. The finished edge is softer than anything you see on a screen. None of this means a fine cursive script is impossible — but it does mean the preview flatters it. On screen, every thin line is crisp. On skin, those same lines can blur together.
+<p> The part that fails first is the lowercase body — the a, e, o, n, m that make up most of the word. The capitals survive because they have the most ink. The tall loops survive because they are long. But the small letters close up, and the connections between letters disappear. A design that looks elegant in preview can read as a row of bumps on skin. The fix is a heavier font or a larger design — not a different preview setting.
+<h2> Which fonts hold up at small sizes
+<p> Tattoo briefs usually specify a width: “about six centimetres across the wrist,” “the length of the collarbone.” That is the right way to think, because the skin has a fixed amount of room. But the same width produces a different letter size in every font. A narrow script fits more letters into 60 mm, so each letter is smaller. A wide script is set larger, but its lowercase may still be small relative to its capitals.
+<p> The table below sets the phrase Stay Wild to a fixed 60 mm and 120 mm width in eight fonts. The numbers show the actual height of the lowercase letters in millimetres at those widths. This is the number to compare — not the point size, and not how it looks on a screen.
+<th> Lowercase @60 mm
+<th> Lowercase @120 mm
+<th> Style
+<td> Medium weight, fully connected
+<td> Large work. Capitals hold; connections thin out first.
+<td> Fine strokes, fully connected
+<td> Large scale only, or ask the artist to thicken the joins.
+<td> Even stroke, fully connected
+<td> Good for short words at small sizes.
+<td> Medium weight, fully connected
+<td> Largest lowercase body at a fixed width; tall capitals dominate.
+<td> Even stroke, fully connected
+<td> Medium weight, fully connected
+<td> Largest lowercase body; survives reduction well.
+<td> Heavy, partially connected
+<td> Heavy and readable, but letters mostly stand apart.
+<td> Fine strokes, fully connected
+<td> Smallest body at any width; for large display, not small marks.
+<p> At 60 mm, Kaushan Script gives the lowercase letters 6.9 mm of height; Mrs Saint Delafield gives 4.2 mm. That is a 66% difference in the part that decides whether the letters stay readable, before a needle touches the skin. The wider font is not “bigger” — it is distributing the same 60 mm differently.
+<figcaption> The studio opens on Pacifico because it is heavy and readable. A word that looks this solid at screen size can still lose its lowercase body when it is scaled to a physical width on skin.
+<h2> Picking a font by style
+<p> Even-weight fonts are the safest starting point. Cedarville Cursive and Kaushan Script keep a steady stroke width throughout — no part of the letter is much thinner than the rest. Pacifico is heavier still, but its letters mostly stand apart rather than connecting, which means fewer connections to lose. For a short word or a name, that can be an advantage.
+<p> Formal scripts — Great Vibes, Italianno, Petit Formal Script — trade readability for elegance. Italianno is the friendliest of the three at small sizes because its stroke is even, not hairline-thin. Petit Formal keeps the largest lowercase body of the three, but its capitals are tall, so the word takes up more vertical skin than the width suggests. Great Vibes sits in the middle.
+<p> High-contrast scripts — Pinyon Script and Mrs Saint Delafield — are beautiful at poster size and risky at wrist size. Mrs Saint Delafield has the smallest lowercase body in the library, which is why it gives only 4.2 mm at 60 mm. That is not a flaw in the font; it is a decision about what the font is for. If you need that slenderness, make the word larger or ask the artist to thicken the connections.
+<h2> How small is too small
+<p> Sixty millimetres is a common width for a forearm phrase, a collarbone word, or a calf line. At that width, the letter size in this shortlist ranges from about 11 mm to 20 mm depending on the font, and the lowercase body from 4.2 mm to 6.9 mm. That is the entire usable range for a small line, and it explains why two designs that look equally fine on screen can behave completely differently in ink.
+<p> Doubling the width to 120 mm doubles the letter size, but it also doubles the design. A back piece has room for a fine script; a finger does not. The relevant comparison is always the same: the smallest gap inside the letters versus the thinnest line the needle can lay down. If the gap inside the e is narrower than the needle’s line, no amount of aftercare will keep it open. A tattooer who says the design is too small is making a measurement, not a style judgement.
+<h2> What to send your artist
+<p> The most useful file is not a screenshot. It is an SVG with the lettering as outlines, a stated physical width, the font name, and the licence. The artist can then thicken a thin line, open a gap inside a letter, or adjust a connection without redrawing the word from scratch. If the studio asks for a PNG, send it as a visual reference and keep the SVG in the same message.
+<li> Name the font and the licence. All 28 fonts on this site are open-licensed, which means the artist can use and modify the lettering. You cannot resell the font file itself.
+<h2> Placement and healing
+<p> Placement changes the brief more than most people expect. Skin on the inner wrist, the ribs, and the fingers is thin and moves; a word that reads crisply on the forearm can distort on the ribcage. Curved surfaces compress the ends of a long line, so a phrase that fills a flat 60 mm may wrap differently on an arm. Joints flex, which is why lettering across the inside of an elbow is usually shorter and more open than lettering on a flat plane.
+<p> Healing is the other variable. The Mayo Clinic’s guidance on tattoos describes the process as breaking the skin and lists infection, allergic reaction, and other skin problems among the risks; it recommends a licensed studio and proper aftercare. That is general health information, not a guarantee about a particular design. For the lettering, the practical version is: a fine line has less margin for error at every stage, from the stencil to the heal. If you want the word to still read in ten years, leave more ink, not less.
+<h2> Test before you commit
+<li> Tape it on. Put it where the tattoo will go, stand in front of a mirror, and look from a metre away. If the word is unreadable at that distance, it will be unreadable on a moving body.
+<li> Photograph it. A photo flattens the skin and shows the silhouette. Look for the gaps inside letters that disappear first; those are the letters to open up.
+<li> Try a heavier font before changing the words. Most “too small” problems are weight problems. If the phrase still fails in a heavier font, shorten it rather than shrinking it further.
+<p> The shortlist is not a ranking. It is a set of eight behaviours: four that carry a small mark and four that need room. The tattoo studio shows the thinnest stroke at your chosen size, and the comparator shows the phrase in every font if none of the eight fits the brief.
+<li> SIL Open Font License 1.1, official text : permission to use, study, modify, and redistribute; the font may not be sold by itself.
+<p> There is no single best font — only a best fit for a width. At a fixed 60 mm word, the lowercase body in this shortlist ranges from 4.2 mm (Mrs Saint Delafield) to 6.9 mm (Kaushan Script) — a 66% difference in the part that has to stay open. Choose the larger body for a small mark, and the fine script only when the design is large enough to carry it. The tattoo studio shows the thinnest stroke in millimetres at your chosen size.
+<p> There is no universal millimetre answer, because the limit is set by the artist’s thinnest clean line, the placement, the skin, and the letter shapes. What you can control is the lowercase body: if the small letters are smaller than the line the needle can lay down, the gaps inside them will close. Set the design at the final physical width, print it, and ask the artist whether the smallest gap is achievable. A smaller word is not automatically a smaller tattoo — reducing the width also reduces the letter size.
+<p> All tattoos change as the skin ages and is exposed to sun; fine lines have less margin, so the change is visible sooner. The Mayo Clinic’s tattoo guidance lists infection, allergic reaction, and other skin problems as risks of the process, and recommends choosing a licensed studio and following its aftercare. That is general health information, not a prediction about a particular design. The design decision is simpler: the thinner the connection, the more the finished letter depends on the artist and the healing, not on the font.
+<p> Send the SVG as the main file and a PNG only as a visual backup. The SVG keeps the lettering as editable outlines, so the artist can thicken a thin line, open a gap inside a letter, or adjust a connection without redrawing the word. Also send the font name and a link to its licence; all 28 fonts on this site are open-licensed, which permits the tattoo and allows the artist to modify the lettering.
+<p> Check the licence before the appointment, not after. A desktop licence may allow you to install the font but not to send the file to a third party; an open licence usually allows both use and modification. If the licence is unclear, have the artist redraw the word from the printed reference instead of sending the file.
+
+=== ONLY IN CURRENT SRC RENDER ===
+<p> The tattoo studio on this site opens on Pacifico because it is a forgiving outline: heavy, low contrast, with counters that stay open when the word shrinks. Most fine scripts do not behave that way. The question is not which cursive font looks best on a screen, but which one still has a lowercase body after the design is set to the width of the arm, wrist or rib it will occupy.
+<h2> A tattoo is not a print
+<p> A printed word is ink on a flat sheet, viewed at a fixed size. A tattoo is ink deposited in skin that moves, stretches, heals and ages. The needle has a minimum line it can lay down cleanly; the body responds to the pigment; the finished edge is softer than any vector. None of that makes a fine script impossible. It does mean the preview flatters it, because the preview shows an ideal drawing at a size where every hairline is a crisp line.
+<p> The failure mode is consistent. The capital survives because it has the most ink. The ascenders and descenders survive because they are long. The lowercase body — the a, e, o, n, m that carry most of the word — is the first thing to close up, and the connector between letters is the first thing to disappear. A design can look elegant in the studio and read as a row of bumps on the skin. The fix is not a different preview setting; it is a heavier face or a larger design.
+<h2> The number that predicts failure
+<p> Tattoo briefs usually specify a width: “about six centimetres across the wrist,” “the length of the collarbone.” That is the right way to think, because the skin has a fixed amount of room. But a font is specified by point size, and the same width produces a different point size in every face. A narrow script fits more letters into 60 mm, so it is set smaller; its x-height shrinks with it. A wide script is set larger, but its lowercase may still be small relative to its capitals.
+<p> The table below sets the phrase Stay Wild to a fixed 60 mm and 120 mm width in eight faces. The x-height columns show the actual height of the lowercase body in millimetres at those widths. This is the number to compare, not the point size and not the visual impression from a screen.
+<th> Width (em)
+<th> x-height @60 mm
+<th> x-height @120 mm
+<th> Contrast / joins
+<td> 4.15
+<td> medium / full
+<td> Large work. The capitals hold, the connectors thin out first.
+<td> 3.56
+<td> high / full
+<td> Display scale, or a redraw with heavier joins.
+<td> 3.05
+<td> low / full
+<td> Even stroke and a compact body; good for short words.
+<td> 5.35
+<td> medium / full
+<td> The largest lowercase body at a fixed width; tall capitals dominate.
+<td> 4.51
+<td> low / full
+<td> 4.11
+<td> medium / full
+<td> High x-height and medium contrast; survives reduction well.
+<td> 4.60
+<td> low / partial
+<td> Heavy and low contrast, but the letters mostly stand apart.
+<td> 3.21
+<td> high / full
+<td> The smallest body at any width; a display face, not a small mark.
+<td> Width is the advance width of the phrase in ems, multiplied out at the stated physical width. x-height is the font’s measured value times the resulting type size. Line width and skin behaviour are not modelled.
+<p> The spread is the point. At 60 mm, Kaushan Script gives the lowercase 6.9 mm of body; Mrs Saint Delafield gives 4.2 mm. That is a 66% difference in the dimension that decides whether the counters stay open, before a needle touches the skin. The wider face is not “bigger” in any simple sense; it is distributing the same 60 mm differently.
+<figcaption> The studio opens on Pacifico at 84 px with the ink background. The gallery is the twelve-face tattoo shortlist, not the full library; the measured ink gauge sits below it, in the page body. A word that looks this solid at screen size can still lose its lowercase body when it is scaled to a physical width.
+<h2> What each face is good for
+<p> Even-weight schoolbook and brush faces are the safest starting point. Cedarville Cursive keeps a low contrast and a 49% x-height ratio; Kaushan Script has the largest lowercase body at a fixed width in this shortlist, at 64% of its cap height, with medium contrast. Pacifico is heavier still, but its letters only partially join, so it reads as lettering rather than a connected hand. For a short word or a name, that can be an advantage: there are fewer connectors to lose.
+<p> Formal scripts — Great Vibes, Italianno, Petit Formal Script — trade body for elegance. Italianno is the friendliest of the three at small sizes because its stroke is even, not hairline-thin. Petit Formal keeps the largest lowercase body of the three, but its capitals are tall, so the word occupies more vertical skin than the width suggests. Great Vibes sits in the middle: a full 4.15 em for the phrase, medium contrast, and connectors that thin out before the capitals do.
+<p> High-contrast pointed-pen faces are display tools. Pinyon Script and Mrs Saint Delafield are beautiful at poster scale and risky at wrist scale. Mrs Saint Delafield has the smallest x-height ratio in the library at 30% of its cap height, which is why it gives only 4.2 mm of lowercase body at 60 mm. That is not a defect in the font; it is a decision about what the font is for. If the design needs that slenderness, make the word larger or ask the artist to redraw the joins at a workable weight.
+<h2> What 60 mm actually means
+<p> Sixty millimetres is a common width for a forearm phrase, a collarbone word or a calf line. At that width, the type size in this shortlist ranges from about 11 mm to 20 mm depending on the face, and the x-height from 4.2 mm to 6.9 mm. That is the entire usable range for a small line, and it explains why two designs that look equally “fine” on screen can behave completely differently in ink.
+<p> Doubling the width to 120 mm doubles the x-height, but it also doubles the design. A back piece has room for a high-contrast script; a finger does not. The relevant comparison is always the same: the smallest gap inside the letters versus the artist’s minimum line. If the counter of the e is narrower than the line the needle can lay down, no amount of aftercare will keep it open. A tattooer who says the design is too small is making a measurement, not a style judgement.
+<h2> Handing it to the artist
+<p> The most useful file is not a screenshot. It is an SVG with the lettering as outlines, a stated physical width, the font name and the licence. The artist can then thicken a hairline, open a counter or adjust a join without redrawing the word from scratch. If the studio asks for a PNG, send it as a visual reference and keep the SVG in the same message.
+<li> Name the face and the licence. All 28 faces are under the SIL Open Font License 1.1 or Apache 2.0. The OFL permits use, study, modification, embedding and redistribution; it forbids selling the font by itself and protects Reserved Font Names on modified versions.
+<h2> Placement, healing and the long view
+<p> Placement changes the brief more than most people expect. Skin on the inner wrist, the ribs and the fingers is thin and moves; a word that reads crisply on the forearm can distort on the ribcage. Curved surfaces compress the ends of a long line, so a phrase that fills a flat 60 mm may wrap differently on an arm. Joints flex, which is why lettering across the inside of an elbow is usually shorter and more open than lettering on a flat plane.
+<p> Healing is the other variable. The Mayo Clinic’s guidance on tattoos describes the process as breaking the skin and lists infection, allergic reaction and other skin problems among the risks; it recommends a licensed studio and proper aftercare. That is general health information, not a guarantee about a particular design. For the lettering, the practical version is: a fine line has less margin for error at every stage, from the stencil to the heal. If you want the word to still read in ten years, leave more ink, not less.
+<h2> A one-week test before the appointment
+<li> Tape it on. Put it where the tattoo will go, stand in front of a mirror and look from a metre away. If the word is unreadable at that distance, it will be unreadable on a moving body.
+<li> Photograph it. A photo flattens the skin and shows the silhouette. Look for the counters that disappear first; those are the letters to open.
+<li> Try a heavier face before changing the words. Most “too small” problems are weight problems. If the phrase still fails in a heavier face, shorten it rather than shrinking it further.
+<p> The shortlist is not a ranking. It is a set of eight behaviours: four that carry a small mark and four that need room. The ink gauge adds the missing number — the thinnest stroke at your chosen cap height — and the comparator shows the phrase in the full library if none of the eight fits the brief.
+<li> SIL Open Font License 1.1, official text : permission to use, study, copy, merge, embed, modify, redistribute and sell the software; the font may not be sold by itself; modified versions may not use Reserved Font Names without permission.
+<li> Advance widths and x-heights measured from the font files vendored in this site ( scripts/font-metrics.mjs ); the phrase “Stay Wild” is set at 60 mm and 120 mm in the table above.
+<li> The tattoo studio’s ink gauge methodology is documented on the tool page ; the gauge measures a 10th-percentile row minimum, not the single narrowest pixel.
+<p> There is no single best face, only a best fit for a width. At a fixed 60 mm word, the lowercase body in this shortlist ranges from 4.2 mm (Mrs Saint Delafield) to 6.9 mm (Kaushan Script) — a 66% difference in the part that has to stay open. Choose the larger body for a small mark, and the high-contrast face only when the design is large enough to carry it. The tattoo studio adds the measured hairline in millimetres at your chosen cap height.
+<p> There is no universal millimetre answer, because the limit is set by the artist’s minimum clean line, the placement, the skin and the letter shapes. What you can control is the x-height: if the body of the lowercase is smaller than the line the needle can lay down cleanly, the counters will close. Set the design at the final physical width, print it, and ask the artist whether the smallest gap is achievable. A smaller word is not automatically a smaller tattoo; reducing the width also reduces the x-height.
+<p> All tattoos change as the skin ages and is exposed to sun; fine lines have less margin, so the change is visible sooner. The Mayo Clinic’s tattoo guidance lists infection, allergic reaction and other skin problems as risks of the process, and recommends choosing a licensed studio and following its aftercare. That is general health information, not a prediction about a particular design. The design decision is simpler: the thinner the connector, the more the finished letter depends on the artist and the healing, not on the font.
+<p> Send the SVG as the reference and a PNG only as a visual backup. The SVG keeps the lettering as editable outlines, so the artist can thicken a hairline, open a counter or adjust a join without redrawing the word. Also send the font name and a link to its licence; all 28 faces here are under the SIL Open Font License 1.1 or Apache 2.0, which permit the tattoo and allow the artist to modify the lettering. Neither licence allows reselling the font file itself.
+<p> Check the licence before the appointment, not after. A desktop licence may allow you to install the font but not to send the file to a third party; an open licence usually allows both use and modification. The SIL Open Font License permits use, study, modification, embedding and redistribution, but modified versions cannot use a Reserved Font Name without permission, and the font cannot be sold by itself. If the licence is unclear, have the artist redraw the word from the printed reference instead of sending the file.

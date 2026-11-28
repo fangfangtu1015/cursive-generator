@@ -1,0 +1,50 @@
+---
+import Base from '../layouts/Base.astro';
+import Faq from '../components/Faq.astro';
+import Related from '../components/Related.astro';
+import Crumbs from '../components/Crumbs.astro';
+
+const p = Astro.props;
+const faq = p.faq ?? [];
+---
+<Base
+  path={p.path}
+  title={p.title}
+  description={p.description}
+  crumbs={p.crumbs}
+  faq={faq}
+  app={p.app}
+  article={p.article}
+  headline={p.h1 ?? p.title}
+  ogImage={p.ogImage}
+  ogImageAlt={p.ogImageAlt}
+  published={p.published}
+  updated={p.updated}
+>
+  <section class="page-hero" aria-labelledby="pageTitle">
+    <div class="wrap">
+      <Crumbs crumbs={p.crumbs ?? []} />
+      {p.eyebrow && <p class="kicker">{p.eyebrow}</p>}
+      <h1 id="pageTitle">{p.h1 ?? p.title}</h1>
+      {p.lede && <p class="page-lede">{p.lede}</p>}
+      {p.meta?.length > 0 && <ul class="spec">{p.meta.map((m) => <li set:html={m} />)}</ul>}
+    </div>
+  </section>
+
+  <div class="page-tool">
+    <div class="wrap"><slot name="tool" /></div>
+  </div>
+
+  <div class="page-body">
+    <div class="wrap">
+      <div class="prose"><slot /></div>
+      {faq.length > 0 && (
+        <section class="section" aria-labelledby="faqHeading">
+          <h2 id="faqHeading">{p.faqHeading ?? 'Questions people ask'}</h2>
+          <Faq items={faq} />
+        </section>
+      )}
+      {p.related?.length && <Related items={p.related} />}
+    </div>
+  </div>
+</Base>

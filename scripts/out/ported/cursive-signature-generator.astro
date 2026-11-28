@@ -1,0 +1,161 @@
+---
+import Page from '../components/Page.astro';
+import Generator from '../components/Generator.astro';
+import { FONT_BY_SLUG, MEASURED, OVERHANG, widthOf, SITE, ALL_FONTS } from '../data/site.mjs';
+
+const order = ['greatvibes', 'alexbrush', 'allura', 'mrdafoe', 'sacramento', 'pinyonscript', 'mrssaintdelafield', 'petitformalscript', 'tangerine'];
+const fonts = order.map((slug) => FONT_BY_SLUG[slug]);
+const sample = 'Emma Rose';
+const rows = fonts.map((f) => {
+  const m = MEASURED[f.slug];
+  const o = OVERHANG[f.slug];
+  const w = widthOf(f, sample);
+  return { f, m, o, w };
+});
+const pad = 24 * 2 * 3;
+const sizeFor = (em) => Math.round((750 - pad) / (em * 3));
+const scrawl = {
+  greatvibes: 'The safest formal signature: connected, even, legible at 40 px.',
+  alexbrush: 'Brush-drawn joins read handmade rather than engraved. Good in email.',
+  allura: 'Light and upright; sits beside serif text without competing.',
+  mrdafoe: 'Cut nib ends and an uneven rhythm — the most “written” texture here.',
+  sacramento: 'Monoline and upright; the most legible at small sizes, the least formal.',
+  pinyonscript: 'Engraver’s pointed pen. Beautiful on a certificate, fragile at email size.',
+  mrssaintdelafield: 'Flourished copperplate capitals; the most ceremonial option.',
+  petitformalscript: 'Tidy, consistent joins; a penman’s alphabet rather than a hand.',
+  tangerine: 'Delicate Regular weight with a tall, narrow silhouette; needs size.',
+};
+const widest = [...rows].sort((a, b) => b.w - a.w)[0];
+const tightest = [...rows].sort((a, b) => a.w - b.w)[0];
+const maxLine = [...rows].sort((a, b) => b.o.lineBox - a.o.lineBox)[0];
+
+const faq = [
+  {
+    "q": "Is a signature made with a font legally valid?",
+    "a": "<p>For everyday documents and internal approvals, yes — what matters is that you intended to sign, not whether the letters were drawn by hand. For anything with money or legal weight attached, a font-rendered name is a weak choice on its own, because anyone who has the image file can copy it. High-value documents use identity-backed signing services that bind the signature to an audit trail. The <a href=\"/signature-pad/#legal\">signature pad page</a> covers the ESIGN and eIDAS definitions in detail; this page is about the typeface, not legal advice.</p>"
+  },
+  {
+    "q": "Which cursive font looks most like a real signature?",
+    "a": "<p>The ones with texture and slight unevenness, rather than perfectly smooth strokes. Mr Dafoe cuts its stroke ends like a nib and keeps an irregular rhythm, so it reads as written. Alex Brush tapers at the entry in a similar way. Great Vibes is the most familiar and the most formal-looking — but also the most obviously typed, because every letter is identical every time. A real signature is recognised by its irregularities, and no font ships with those.</p>"
+  },
+  {
+    "q": "How do I put a cursive signature in Google Docs or Word?",
+    "a": "<p>Google Docs: insert the PNG as an image, then set the wrap to In front of text so it can sit on a signature line. Word: insert the PNG (or the SVG, which Word 2016 and later accept) and choose In front of text as well. Do not try to reproduce the signature by typing in the document with a web font — the recipient will not have the font installed, so it will fall back to something else. The image is the portable form.</p>"
+  },
+  {
+    "q": "What size and format should an email signature image be?",
+    "a": "<p>PNG, transparent background, exported at 2× or 3×, and displayed at roughly 140–200 px wide in the email. Keep the file larger than the display size so it stays sharp on high-density screens, and add alt text with your name — many email clients block images by default. SVG is not a good choice inside email: support is inconsistent and some clients strip it entirely.</p>"
+  },
+  {
+    "q": "Should I use the same font for my whole name?",
+    "a": "<p>For a font-based signature, yes — a single font carries the whole name convincingly, and mixing two fonts looks like a logo rather than a signature. If you want the initials separated from the surname the way many handwritten signatures work, set the initials in capitals and the surname in lower case, or use the <a href=\"/signature-pad/\">signature pad</a> to draw the combination by hand. A font cannot reproduce the pressure change that makes a hand-drawn initial distinct.</p>"
+  }
+];
+---
+<Page
+  path="/cursive-signature-generator/"
+  title="Cursive Signature Generator: Nine Scripts for Documents"
+  description="Set your name in nine signature-grade cursive fonts, size it for a document or an email signature, and export a transparent PNG or an editable SVG with the outlines embedded."
+  eyebrow={"The signing hand"}
+  lede={"You need a signature for a document, a form, or an email — and you want it in a cursive font rather than a plain typed name. Nine of the fonts on this site work well as signatures: they connect their letters, stay readable at the size a document prints, and do not overdo the flourishes. Type your name, pick a font, size it to the line, and export a transparent PNG or an SVG. If you want a signature that truly looks hand-drawn, the drawing pad is the more honest choice."}
+  meta={["9 signature scripts","Sized for a 2.5 in line","Transparent PNG + SVG","Nothing uploaded"]}
+  crumbs={[{ name: 'Cursive Signature Generator', href: '/cursive-signature-generator/' }]}
+  faq={faq}
+  app={{ features: ['Nine signature-grade cursive scripts, filtered from the 28', 'Measured width of a sample name in every face', 'Slider values for a 2.5 inch signature line at 300 dpi', 'Transparent PNG at 2x, 3x or 4x and SVG with outlines', 'Line-box and ink-span data for document spacing', 'Nothing typed is uploaded or stored'] }}
+  related={[
+    { href: '/signature-pad/', title: 'Signature Pad', text: 'Draw the signature by hand instead, with pressure-aware strokes and SVG export.' },
+    { href: '/cursive-name-generator/', title: 'Cursive Name Generator', text: 'The full 28-font library, if the name is for a card rather than a form.' },
+    { href: '/font-compare/', title: 'Font Comparator', text: 'Put the same name in all 28 faces before narrowing to the nine.' },
+  ]}
+  h1="Cursive Signature Generator"
+  h1={"Cursive Signature Generator"}
+>
+  <Fragment slot="tool">
+    <Generator
+      id="signature"
+      mode="font"
+      titleId="signatureTitle"
+      kickerNo="01"
+      kickerText="The signing table"
+      title="Nine hands that can pass for a signature."
+      defaultText="Emma Rose"
+      label="Name as it should be signed"
+      chips={['Emma Rose', 'J. Harper', 'Maya Ellis', 'R. Cole']}
+      fonts={fonts}
+      bg="transparent"
+      size={76}
+      max={40}
+      fontNote={`These ${fonts.length} faces come from the signature and calligraphy groups, filtered for connected lowercase and a restrained display. Set the size from the measured table below rather than by eye: the same slider value gives a signature that is twice as wide in one face as in another.`}
+    />
+  </Fragment>
+<h2 id="what-reads">What makes a font look like a signature?</h2>
+<p>
+A signature is more than a decorative word. It has movement, rhythm, and a sense that a person wrote it. Letters may lean at slightly different angles, connect unevenly, or carry distinctive strokes at the start and end. Even a simple signature feels personal because the letters do not look mechanically repeated.
+</p>
+<p>
+A font can suggest this handwritten quality, but not every cursive font looks like a signature. Perfectly regular letters, identical repeated characters, and completely consistent spacing make a font feel typed rather than written. Extra flourishes do not fix this — an elaborate capital may look ornamental without making the name feel more authentic.
+</p>
+<p>
+The nine fonts below are chosen for their signature-friendly look. They differ in stroke character, proportions, connectedness, and width. Use the preview at the size you will actually export before choosing.
+</p>
+
+<h2 id="nine-faces">The nine fonts, and what each one feels like</h2>
+<p>
+Each font has a different character. Here is what to expect from the nine:
+</p>
+<div class="table-wrap">
+  <table class="compare-table">
+    <thead><tr><th>Face</th><th>Reads as</th></tr></thead>
+    <tbody>
+      <tr><td><span style="font-family:'Great Vibes';font-size:21px">Great Vibes</span></td><td>Formal and flowing, with connected letters. A strong choice for an elegant signature-style design.</td></tr>
+      <tr><td><span style="font-family:'Alex Brush';font-size:21px">Alex Brush</span></td><td>Brush-like strokes give it a relaxed, handwritten appearance. Good for email signatures and personal graphics.</td></tr>
+      <tr><td><span style="font-family:'Allura';font-size:21px">Allura</span></td><td>Light and restrained, making it a good option alongside serif text.</td></tr>
+      <tr><td><span style="font-family:'Mr Dafoe';font-size:21px">Mr Dafoe</span></td><td>Irregular stroke details and cut-ended forms create a more expressive, handwritten impression.</td></tr>
+      <tr><td><span style="font-family:'Sacramento';font-size:21px">Sacramento</span></td><td>Upright, simple lettering with a clean silhouette. A practical choice when readability at smaller sizes matters.</td></tr>
+      <tr><td><span style="font-family:'Pinyon Script';font-size:21px">Pinyon Script</span></td><td>Formal pointed-pen style with fine strokes. Suits engraved or ceremonial looks.</td></tr>
+      <tr><td><span style="font-family:'Tangerine';font-size:21px">Tangerine</span></td><td>Narrow and delicate, with a thin tail on terminal letters. Good for fine engraving or small spaces.</td></tr>
+      <tr><td><span style="font-family:'Petit Formal Script';font-size:21px">Petit Formal Script</span></td><td>Uniform and polished, giving a formal appearance rather than the irregular feel of a handwritten signature.</td></tr>
+      <tr><td><span style="font-family:'Mrs Saint Delafield';font-size:21px">Mrs Saint Delafield</span></td><td>Ornamental with a vintage feel. More decorative than practical — best for display rather than a working signature.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="sizing">How big should the signature be?</h2>
+<p>
+A signature is judged at the size it prints, so start from the line it has to fill. Most document signature blocks give you about 2 to 3 inches of width. Drag the size slider until the preview matches that width, then export.
+</p>
+<p>
+One thing worth knowing: different fonts at the same slider value come out at very different physical widths, because their letters are drawn at different sizes. A value that looks right in one font will overflow or undershoot in another. Judge by the preview, not by the number — and if you switch fonts, re-check the width before you export.
+</p>
+<p>
+Height needs its own check. Some of these fonts have tall capitals and long tails that extend well past the line. If you drop the signature into a table cell or above a line, leave enough vertical room. Tight spacing will clip the top of a capital — if it looks cut off, give the line more height.
+</p>
+
+<h2 id="documents">Putting the signature into your document</h2>
+<p>
+Press PNG and choose 3×. The background is transparent by default, which is what you want on a white page or a coloured letterhead. If the document has a cream or tinted background, keep it transparent rather than baking in a colour that will not match. Insert the image and set it to sit in front of the text, so it can overlay a signature line without pushing the paragraph.
+</p>
+<ul>
+  <li><strong>Google Docs:</strong> insert the PNG as an image, then set the wrap to In front of text. Docs does not accept SVG, so use the PNG.</li>
+  <li><strong>Word and Microsoft 365:</strong> both PNG and SVG insert cleanly. SVG is the better choice if the document will be printed large, because it stays sharp at any size.</li>
+  <li><strong>PDF forms and e-sign tools:</strong> most accept a PNG or JPG upload; some require a drawn signature and will reject an image. Check the tool before you design around a font.</li>
+  <li><strong>Email:</strong> PNG at 2× or 3×, displayed around 140–200 px wide, with alt text. Do not rely on a font in the email — the recipient will not have it.</li>
+</ul>
+<figure>
+  <div class="shot"><img src="/images/signature-studio.png" alt="The signature generator with a name set in Great Vibes on a transparent background, the size and ink controls beneath it, and nine signature-grade fonts in the gallery" width="1090" height="820" loading="lazy"></div>
+  <figcaption>A signature preview on transparency. The table above helps you match the slider to the physical width so the name lands on the line.</figcaption>
+</figure>
+
+<h2 id="plausible">Making a typeset signature look less typed</h2>
+<p>
+You cannot fix the fundamental tell: every e will be the same e. But three choices narrow the gap. Pick a font with texture — Mr Dafoe or Alex Brush — rather than a perfectly even one. Sign initials and surname rather than a full formal name, if that is how you actually sign. And place the image with a slight rotation — two or three degrees — in the document. A real signature almost never sits on a perfect line, and the eye notices the perfect alignment before it notices the letters.
+</p>
+<p>
+If the signature will be used repeatedly and needs to be yours rather than a font&rsquo;s, draw it once on the <a href="/signature-pad/">signature pad</a>. It records your stroke path with pressure, exports a PNG and an SVG of the actual strokes, and nothing leaves the browser. That is the difference between a name set in a font and a mark you made.
+</p>
+
+<h2 id="legal">Is a font signature legally valid?</h2>
+<p>
+A name rendered in a font can be attached to a document, and attaching a name with intent can count as an electronic signature — that is a question about intent and record-keeping, not about handwriting. But a font-rendered name can also be copied by anyone who has the file, so on its own it is a weak credential. For anything involving money, use a signing service that binds the signature to an identity and an audit trail, and treat the image as presentation only. The <a href="/signature-pad/#legal">legal section of the signature pad page</a> quotes the ESIGN and eIDAS definitions directly; this page is not legal advice.
+</p>
+</Page>

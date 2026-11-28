@@ -1,0 +1,109 @@
+---
+import Icon from './Icon.astro';
+
+const path = Astro.url.pathname;
+
+const groups = [
+  {
+    title: 'Generators',
+    links: [
+      { label: 'Cursive Generator', href: '/' },
+      { label: 'Font Generator', href: '/cursive-font-generator/' },
+      { label: 'Copy & Paste', href: '/cursive-copy-paste/' },
+      { label: 'Letters Generator', href: '/cursive-letters-generator/' },
+    ],
+  },
+  {
+    title: 'Names & signatures',
+    links: [
+      { label: 'Name Generator', href: '/cursive-name-generator/' },
+      { label: 'Signature Generator', href: '/cursive-signature-generator/' },
+      { label: 'Signature Pad', href: '/signature-pad/' },
+      { label: 'Tattoo Font Generator', href: '/cursive-tattoo-font-generator/' },
+    ],
+  },
+  {
+    title: 'Learn & practice',
+    links: [
+      { label: 'Alphabet', href: '/cursive-alphabet/' },
+      { label: 'Names in Cursive', href: '/names-in-cursive/' },
+      { label: 'Worksheet', href: '/cursive-worksheet/' },
+      { label: 'Font Finder', href: '/cursive-font-finder/' },
+    ],
+  },
+  {
+    title: 'Compare & phrases',
+    links: [
+      { label: 'Font Compare', href: '/font-compare/' },
+      { label: 'Social Preview', href: '/social-preview/' },
+      { label: 'Love in Cursive', href: '/love-in-cursive/' },
+      { label: 'Happy Birthday', href: '/happy-birthday-in-cursive/' },
+    ],
+  },
+];
+
+const toolHrefs = groups.flatMap((g) => g.links.map((l) => l.href));
+const toolsActive = path !== '/' && path !== '/cursive-tools/' && !path.startsWith('/blog/') && toolHrefs.includes(path);
+const guidesActive = path.startsWith('/blog/');
+const directoryActive = path === '/cursive-tools/';
+---
+<header class="site-header" id="siteHeader">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="Cursive Generator home">
+      <span class="brand-seal" aria-hidden="true">C</span>
+      <span class="brand-name">Cursive<span>Generator</span></span>
+    </a>
+    <nav class="main-nav" aria-label="Primary">
+      <details class="nav-tools" data-nav-tools>
+        <summary class:list={[{ 'is-active': toolsActive }]}>Tools <Icon name="chevron" cls="nav-chevron" /></summary>
+        <div class="nav-panel">
+          <div class="nav-columns">
+            {groups.map((g) => (
+              <div class="nav-col">
+                <p class="nav-col-title">{g.title}</p>
+                <ul>
+                  {g.links.map((l) => (
+                    <li><a href={l.href} aria-current={path === l.href ? 'page' : undefined}>{l.label}</a></li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+          <div class="nav-panel-foot">
+            <a href="/cursive-tools/">All 16 tools <Icon name="arrow" cls="icon-sm" /></a>
+            <a href="/blog/">Cursive writing guides <Icon name="arrow" cls="icon-sm" /></a>
+          </div>
+        </div>
+      </details>
+      <a href="/blog/" aria-current={guidesActive ? 'page' : undefined}>Guides</a>
+      <a href="/cursive-tools/" aria-current={directoryActive ? 'page' : undefined}>All tools</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-header" href="/#studio">Open the generator</a>
+      <button class="menu-btn" id="navToggle" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+        <Icon name="menu" />
+      </button>
+    </div>
+  </div>
+  <div class="mobile-nav" id="mobileNav">
+    <div class="wrap">
+      <details class="m-tools">
+        <summary>Tools <Icon name="chevron" cls="m-chevron" /></summary>
+        <div class="m-groups">
+          {groups.map((g) => (
+            <div class="m-group">
+              <p>{g.title}</p>
+              {g.links.map((l) => (
+                <a href={l.href} aria-current={path === l.href ? 'page' : undefined}>{l.label}</a>
+              ))}
+            </div>
+          ))}
+        </div>
+      </details>
+      <a href="/blog/" aria-current={guidesActive ? 'page' : undefined}>Guides <Icon name="arrow" cls="icon-sm" /></a>
+      <a href="/cursive-tools/" aria-current={directoryActive ? 'page' : undefined}>All tools <Icon name="arrow" cls="icon-sm" /></a>
+      <a class="btn btn-primary" href="/#studio">Open the generator</a>
+    </div>
+  </div>
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollBar"></span></div>
+</header>
