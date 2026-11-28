@@ -1,5 +1,6 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import { SITE } from './src/data/site.mjs';
 
 // https://astro.build/config
 export default defineConfig({
@@ -9,7 +10,7 @@ export default defineConfig({
   trailingSlash: 'always',
   build: { format: 'directory' },
   integrations: [sitemap({
-    filter: (page) => !page.includes('/404'),
-    lastmod: new Date(),
-  })],
+  filter: (page) => !page.includes('/404'),
+  serialize: (item) => ({ ...item, lastmod: SITE.updated }),
+})],
 });
