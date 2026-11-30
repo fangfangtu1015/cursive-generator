@@ -1476,3 +1476,15 @@ textarea.input { resize: vertical; min-height: 76px; line-height: 1.5; }
   .post-card-body { padding: 16px 18px 18px; }
   .post-kit { padding: 18px; }
 }
+
+/* 404 */
+.error-code {
+  margin: 6px 0 2px;
+  font-family: var(--font-display);
+  font-size: clamp(64px, 11vw, 132px);
+  font-weight: 600;
+  line-height: .9;
+  letter-spacing: -.045em;
+  color: var(--accent-light);
+}
+.error-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
