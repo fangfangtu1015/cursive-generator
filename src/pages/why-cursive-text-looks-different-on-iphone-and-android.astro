@@ -1,0 +1,375 @@
+---
+import Page from '../../components/Page.astro';
+
+const faq = [
+  {
+    "q": "Do I need to install the same font on my friend's phone for this to work?",
+    "a": "<p>No — and this is the part that trips everyone up. When you copy styled text, only the characters travel with your message, not the font. Your friend's phone uses its own fonts to draw those characters. If their phone has a font that covers them, the text renders. If it doesn't, they see boxes. There is no way to send your font along with a caption or bio.</p>"
+  },
+  {
+    "q": "Why do some letters in a word turn into boxes while the rest look fine?",
+    "a": "<p>Because each character is looked up individually, not as a word. Some cursive styles mix characters from different groups — a few letters come from an older symbol set, the rest from a newer math set. If your friend's phone has fonts for the older group but not the newer one, those specific letters box while their neighbours render. That half-finished look is a font-coverage gap, not a broken message.</p>"
+  },
+  {
+    "q": "Will installing a fancy font on my phone fix the boxes other people see?",
+    "a": "<p>No. A font you install changes how text looks on your device. It does not travel with your message, and it does not change what fonts your friend's phone has. The boxes appear on the receiving end, so the fix has to happen there — or you switch to a style with wider compatibility, or you send an image.</p>"
+  },
+  {
+    "q": "Is this the same as downloading a cursive font and using it?",
+    "a": "<p>No. A downloaded font is software you install on your device. Copy-paste cursive text is a set of different characters — they look like cursive because they come from a math symbol set that happens to be drawn in a script style. The first only works on your machine; the second travels with the text but depends on the receiver having the right fonts.</p>"
+  },
+  {
+    "q": "Why does the same styled text look heavier on my friend's Android than on my iPhone?",
+    "a": "<p>The characters are identical; the fonts are not. Apple and Android each ship their own fonts for these characters, drawn by different type designers with different stroke weights and spacing. Neither is wrong — the Unicode standard defines what the character is, not exactly how it must look. So the same word can legitimately look different on two devices.</p>"
+  },
+  {
+    "q": "If my text broke after pasting, what should I do first?",
+    "a": "<p>Paste it into a plain-text field on a different device. If it turns into ordinary letters, the site you copied from was using a font trick, not real styled characters — nothing you do downstream will fix it. If it keeps its shape in plain text but boxes in a specific app, the app's text engine is the bottleneck. If it boxes everywhere, switch to a more compatible style or use an image.</p>"
+  }
+];
+---
+<Page
+  path="/blog/why-cursive-text-looks-different-on-iphone-and-android/"
+  title="Why Does Cursive Text Look Different on iPhone and Android?"
+  description="You copied a cursive name on your iPhone and your Android friend sees boxes — or a completely different script. Here's what's actually happening and how to fix it."
+  eyebrow="Guide 06 · Compatibility"
+  h1="Same Text, Different Screens"
+  lede="You pick a flowing cursive name for your profile, it looks perfect on your iPhone, and your friend on Android sees a different script — or a row of empty boxes. You didn't send the wrong thing. The message arrived exactly as you wrote it. The difference happens on the other end, when their phone tries to draw characters its fonts were never designed for."
+  meta={['Guide 06', 'Published 10 Dec 2026', 'Updated 10 Dec 2026', '12 min read']}
+  crumbs={[{ name: 'Guides', href: '/blog/' }, { name: 'Why Text Looks Different', href: '/blog/why-cursive-text-looks-different-on-iphone-and-android/' }]}
+  faq={faq}
+  article={{ published: '2026-12-10', updated: '2026-12-10' }}
+  related={[
+    { href: '/blog/cursive-fonts-for-instagram-bio/', title: 'Cursive Fonts for an Instagram Bio', text: 'The bio-specific version of this guide: field limits, what search loses, and a pattern that works.' },
+    { href: '/cursive-copy-paste/', title: 'Cursive Copy and Paste', text: 'All 18 styles with a compatibility badge and a counter for five platform fields.' },
+    { href: '/social-preview/', title: 'Social Preview', text: 'See the style inside real profile layouts for Instagram, TikTok, Discord and X before you paste.' },
+  ]}
+>
+  <Fragment slot="tool">
+    <div class="post-kit">
+      <div class="post-kit-copy">
+        <p>Test the style, not the description</p>
+        <p class="post-kit-title">See it in a profile card first</p>
+        <p>The preview tool renders each style inside an Instagram, TikTok, Discord and X layout, and keeps a plain copy beside the styled one.</p>
+      </div>
+      <div class="post-kit-links">
+        <a class="post-kit-link" href="/social-preview/"><strong>Social Preview</strong><span>Profile layouts</span></a>
+        <a class="post-kit-link" href="/cursive-copy-paste/"><strong>Copy &amp; Paste</strong><span>18 styles, badges</span></a>
+        <a class="post-kit-link" href="/font-compare/"><strong>Font Compare</strong><span>28 real fonts</span></a>
+      </div>
+    </div>
+  </Fragment>
+
+  <nav class="toc" aria-label="In this guide">
+    <p class="toc-title">In this guide</p>
+    <ol>
+      <li><a href="#answer">The short answer</a></li>
+      <li><a href="#why">Why your phone redraws the text</a></li>
+      <li><a href="#boxes">Why some letters become boxes</a></li>
+      <li><a href="#planes">The two character shelves: common and extended</a></li>
+      <li><a href="#apps">Instagram, Discord and TikTok: what actually differs</a></li>
+      <li><a href="#styles">Which styles work where</a></li>
+      <li><a href="#fix">How to fix broken text</a></li>
+    </ol>
+  </nav>
+
+  <p class="post-dek">Every character you copy is a number, not a picture. Your phone looks up that number in its own fonts and draws the result. When the fonts differ between your phone and your friend's, the result differs too. When no font on their phone has that number, they see a box. This guide explains why that happens, which platforms make it better or worse, and what to do when your text already broke.</p>
+
+  <h2 id="answer">The short answer</h2>
+  <p>
+    Here is the one thing to understand: <strong>copy-paste cursive text is not ordinary text in a fancy font.</strong>
+    It is a completely different set of characters. When you turn an A into
+    <strong>𝓐</strong>, you are not styling the letter A — you are replacing it with a different character
+    that happens to look like a cursive A. That character has its own number in the Unicode standard,
+    and every phone draws it using its own fonts.
+  </p>
+  <p>
+    The font never travels with your message. So the look is decided on the receiving end, by whatever
+    fonts that phone happens to have. Two phones, two font collections, two different drawings —
+    sometimes so different that one shows flowing script and the other shows empty rectangles.
+  </p>
+  <div class="table-wrap">
+    <table class="compare-table">
+      <thead><tr><th>What you're wondering</th><th>What's actually happening</th></tr></thead>
+      <tbody>
+        <tr><td>Did my message send correctly?</td><td>Yes. The characters arrived exactly as you copied them. Nothing was lost or corrupted.</td></tr>
+        <tr><td>Then why does it look different?</td><td>Each phone draws the characters with its own fonts. Same characters, different fonts, different result.</td></tr>
+        <tr><td>Why does my friend see boxes?</td><td>Their phone has no font that covers those characters, so it draws a placeholder rectangle instead.</td></tr>
+        <tr><td>Can I force my font to go with the text?</td><td>Not in a caption, bio or chat. Apps don't accept fonts from the sender. An image is the only way to carry an exact look.</td></tr>
+        <tr><td>Is one phone wrong?</td><td>No. The standard defines what each character is, not a single mandatory drawing. Both renderings are legitimate.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    If you only remember one sentence: <strong>the characters are identical everywhere; the drawing
+    happens locally.</strong> Everything else in this guide is the consequence of that split.
+  </p>
+
+  <h2 id="why">Why your phone redraws the text</h2>
+  <p>
+    Think of it like a recipe. You send a list of ingredients (the characters), but each kitchen
+    (each phone) cooks them with its own pantry (its fonts). Two kitchens following the same recipe
+    can produce noticeably different dishes if their ingredients come from different suppliers.
+  </p>
+  <p>
+    The suppliers here are the type foundries that design fonts for Apple, Google, Samsung and
+    others. Apple's font catalogue lists
+    <a href="https://developer.apple.com/fonts/system-fonts/" target="_blank" rel="noopener noreferrer">STIX Two Math</a>
+    as a font available on iOS. Android devices carry the Noto family, including
+    <a href="https://notofonts.github.io/math/" target="_blank" rel="noopener noreferrer">Noto Sans Math</a>
+    for mathematical characters. These are different designs, drawn by different people, with different
+    stroke weights, contrast and spacing. When your cursive name lands on an iPhone, Apple's font draws it.
+    When it lands on a Pixel, Google's font draws it. The characters are the same; the drawings are not.
+  </p>
+  <p>
+    There is a second reason the results vary: not all Android phones are the same Android phone.
+    On an iPhone, every browser uses the same rendering engine — Apple's
+    <a href="https://developer.apple.com/app-store/review/guidelines/" target="_blank" rel="noopener noreferrer">App Store guidelines</a>
+    require web-browsing apps to use WebKit — so Safari, Chrome and Firefox on iOS all draw these
+    characters the same way. Android has no such rule. Chrome, Samsung Internet and Firefox can
+    differ, each manufacturer ships its own font pack, and a phone that stopped receiving updates
+    can keep old fonts for years. &ldquo;It works on Android&rdquo; is not one claim; &ldquo;it works
+    on this Pixel, on this version&rdquo; is.
+  </p>
+  <p>
+    The visible differences are usually small — a slightly heavier stroke, a tighter curve, a different
+    slant. But they are real. A cursive name can break onto a second line on one phone and fit on one
+    line on another. A bio can truncate at a different letter. A 40-character display name can look
+    longer on one screen than the other. None of it is a bug; it is the natural result of two designs
+    for the same character.
+  </p>
+
+  <h2 id="boxes">Why some letters become boxes</h2>
+  <p>
+    That empty rectangle — sometimes called &ldquo;tofu&rdquo; because it looks like a block of the food —
+    is what a phone draws when it has the character but no glyph for it. Think of it as the phone
+    shrugging: &ldquo;I know which character you mean, I just don't have a drawing for it.&rdquo; The
+    message is not corrupted. The number arrived intact. The drawing equipment is missing.
+  </p>
+  <p>
+    Here is the part that surprises people: the lookup happens <strong>one character at a time</strong>,
+    not one word at a time. So a single word can come out half-rendered. Imagine the cursive word
+    &ldquo;Bad&rdquo;: <strong>ℬ𝒶𝒹</strong>. The B comes from an older symbol set that was added to
+    Unicode in 1993. The a and d come from a newer mathematical set added in 2001. If your friend's
+    phone has fonts for the 1993 symbols but no font for the 2001 math set, it draws the B and boxes
+    the a and d. The word looks broken — but only because two different font collections are involved,
+    and the phone only has one of them.
+  </p>
+  <p>
+    The same thing explains why an entire style can fail. Every letter in the Bold Script, Math Bold
+    and Fraktur styles lives in a part of Unicode that fonts only cover if they include a math font.
+    Older Android phones, budget handsets and some game chat systems never had one. The text is
+    perfectly valid; the phone just has nothing to draw it with.
+  </p>
+  <p>
+    Age matters as much as location. The Small Caps style looks safe — all its letters sit in the
+    common character range — but one of its letters, the Q (<strong>ꞯ</strong>), was only added to
+    Unicode in 2018. A phone with a 2015 system font can render most of a Small Caps word and box
+    only that one letter, because it is the newest character and the phone's fonts have never seen it.
+  </p>
+  <p>
+    One more failure looks identical but has a different cause. Some generator websites use
+    &ldquo;private use&rdquo; characters — numbers that Unicode reserves for vendors to define
+    however they want. The site draws them with a font embedded in its own page, so the text looks
+    perfect there. The moment you paste it anywhere else, it turns into boxes or plain letters,
+    because no other device promises anything about those numbers. If your styled text loses its look
+    the second it leaves one website, that is the signature of this trick — not a font-coverage gap.
+  </p>
+  <div class="table-wrap">
+    <table class="compare-table">
+      <thead><tr><th>What you see</th><th>Why it happens</th><th>What to do</th></tr></thead>
+      <tbody>
+        <tr><td>Every styled letter is a box</td><td>The phone has no font for that character set</td><td>Switch to a more compatible style, or send an image</td></tr>
+        <tr><td>One or two letters box, the rest render</td><td>The word mixes characters from different sets, and the phone only has fonts for some</td><td>Regenerate the whole word in one style; don't hand-edit</td></tr>
+        <tr><td>Boxes only in one app</td><td>The phone has the font, but that app's text engine doesn't use it</td><td>Test in the actual app, not just on the home screen</td></tr>
+        <tr><td>Looks right on the generator site, plain after pasting</td><td>The site was using a font trick, not real styled characters</td><td>Use a different generator; this text was never truly styled</td></tr>
+        <tr><td>Box with a number inside</td><td>The phone shows you which character it can't draw</td><td>That number identifies the exact character — useful for debugging</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="planes">The two character shelves: common and extended</h2>
+  <p>
+    Unicode — the standard that assigns a number to every character — organises its characters into
+    two main shelves that matter for this problem.
+  </p>
+  <p>
+    <strong>The common shelf</strong> (officially the Basic Multilingual Plane) holds the characters
+    almost every device can draw: Latin letters, Greek, Cyrillic, Chinese, Japanese, Korean, punctuation,
+    and the older symbol sets. If a character lives here, most phones from the last two decades have
+    a font for it.
+  </p>
+  <p>
+    <strong>The extended shelf</strong> (the Supplementary Multilingual Plane) holds emoji, historic
+    scripts, and — crucially — the mathematical alphabets that every cursive copy-paste style is built
+    from. Characters here are newer and more specialised. Fonts only cover them if they include a math
+    font, and not every phone does.
+  </p>
+  <p>
+    This is why some styles render almost everywhere and others don't. The Fullwidth and Circled styles
+    are built entirely from characters on the common shelf — they render on essentially any device,
+    including old feature phones. Every style that looks like handwriting (Bold Script, Script, Fraktur,
+    Double-Struck) is built from characters on the extended shelf, so it needs a math font on the
+    receiving device. No math font, no drawing.
+  </p>
+  <p>
+    There is one more practical consequence: characters on the extended shelf take up more space in
+    the encoding that most platforms use internally. Some platforms count this internal space when
+    enforcing length limits, so a 70-character bio in cursive script can hit a 140-unit cap while
+    the visible text still looks short. This is why a styled bio sometimes gets rejected as
+    &ldquo;too long&rdquo; when the plain version fits easily.
+  </p>
+  <div class="table-wrap">
+    <table class="compare-table">
+      <thead><tr><th>Style</th><th>Looks like</th><th>Where its letters live</th><th>Compatibility</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Fullwidth</strong></td><td>Wide, spaced-out letters</td><td>Common shelf — all added in 1993</td><td>Essentially universal</td></tr>
+        <tr><td><strong>Circled</strong></td><td>Letters in circles</td><td>Common shelf — all added in 1993</td><td>Essentially universal</td></tr>
+        <tr><td><strong>Bold Script</strong></td><td>Heavy cursive handwriting</td><td>Extended shelf — added in 2001</td><td>Good, when a math font is present</td></tr>
+        <tr><td><strong>Script</strong></td><td>Light cursive handwriting</td><td>Mostly extended shelf, with a few older borrowings</td><td>Good, but can fail in patches</td></tr>
+        <tr><td><strong>Fraktur / Bold Fraktur</strong></td><td>Old German blackletter</td><td>Extended shelf, with a few borrowings</td><td>Good, when a math font is present</td></tr>
+        <tr><td><strong>Double-Struck</strong></td><td>Outline/hollow letters</td><td>Extended shelf, with a few borrowings</td><td>Good, when a math font is present</td></tr>
+        <tr><td><strong>Small Caps</strong></td><td>Small capital letters</td><td>Common shelf, but one letter added as recently as 2018</td><td>Mostly good, can fail on older devices</td></tr>
+        <tr><td><strong>Inverted</strong></td><td>Upside-down text</td><td>Drawn from 15 different character sets</td><td>Unreliable — a display trick, not a text style</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    Two details worth knowing. The Script style is not one clean alphabet — 11 of its letters are
+    borrowed from an older symbol set because the matching positions in the math set were never
+    assigned. On rare devices, those borrowed letters render while the math letters box, producing
+    the half-finished look. And the Small Caps style has no distinct X at all; its X is the ordinary
+    Latin X, which is why a word like &ldquo;Xerox&rdquo; suddenly contains a full-size capital.
+  </p>
+
+  <h2 id="apps">Instagram, Discord and TikTok: what actually differs</h2>
+  <p>
+    None of these platforms ships its own fonts for these characters. All three hand the text to the
+    phone's operating system and inherit whatever fonts the device has. So the compatibility question
+    is really two questions stacked together: <strong>what does the platform allow?</strong> and
+    <strong>what can the phone draw?</strong>
+  </p>
+  <p>
+    The platform side is about field limits and what kinds of text are accepted. The phone side is
+    about fonts. Here is what we know about the platform side:
+  </p>
+  <div class="table-wrap">
+    <table class="compare-table">
+      <thead><tr><th>Platform</th><th>Field</th><th class="num">Character limit</th><th>Source</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Discord</strong></td><td>About Me</td><td class="num">190</td><td>Published in Discord's <a href="https://support.discord.com/hc/en-us/articles/4403147417623-Custom-Profiles" target="_blank" rel="noopener noreferrer">Custom Profiles</a> help article</td></tr>
+        <tr><td><strong>Instagram</strong></td><td>Bio</td><td class="num">150</td><td>Not published by Instagram; measured in our testing, November 2026</td></tr>
+        <tr><td><strong>TikTok</strong></td><td>Bio</td><td class="num">80</td><td>Not published by TikTok; measured in our testing, November 2026</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    Be honest with yourself about what those &ldquo;measured&rdquo; labels mean: Instagram and TikTok
+    do not document these limits in their help centres, so the numbers come from our own testing, not
+    from an official source. They are accurate as of November 2026 but could change without notice.
+    Discord's 190, by contrast, is published in their documentation.
+  </p>
+  <p>
+    The differences that affect rendering are mostly about the phone, not the app. On an iPhone, one
+    vendor supplies fonts to every app, so a cursive line in Instagram, Discord and TikTok is drawn
+    from the same system font and differs only in size. On Android, the app matters less than the
+    phone: a current Pixel and a budget handset that stopped receiving updates can disagree with each
+    other in every app at once. If you are choosing one device to test on, choose the oldest Android
+    phone you expect your audience to own — the newest iPhone in the house will always make your text
+    look good, and tells you nothing about whether the post works for everyone else.
+  </p>
+  <p>
+    One more thing that catches people out: <strong>usernames and hashtags are not display fields.</strong>
+    A username is an identifier, validated against a short list of characters. A styled letter is not
+    an ordinary letter as far as validation is concerned, and the same is true of hashtags, mentions
+    and anything a platform indexes for search. Keep the handle plain and style the display name, the
+    bio or the caption. Otherwise people cannot find you, and the platform may reject the handle
+    entirely.
+  </p>
+
+  <h2 id="styles">Which styles work where</h2>
+  <p>
+    Based on everything above, the practical ranking is straightforward.
+  </p>
+  <p>
+    <strong>For the widest possible reach:</strong> Fullwidth and Circled. Their characters were all
+    added in 1993 and all live on the common shelf, so they render on essentially any device from the
+    last two decades. The trade-off is obvious — neither looks like handwriting.
+  </p>
+  <p>
+    <strong>For a cursive look that still renders widely:</strong> Bold Script. It is a complete
+    alphabet in one character set, with no borrowings and no gaps. It still needs a math font, so it
+    is not as universal as Fullwidth — but when a device has any math coverage at all, the whole
+    alphabet renders. The lighter Script style has the same family look but mixes in 11 borrowed
+    letters from a different set, which is why it can fail in patches while Bold Script fails as a
+    whole or not at all.
+  </p>
+  <p>
+    <strong>For short bios and display names:</strong> Bold Script lowercase, one or two words. Whole
+    sentences in any styled alphabet eat into your character limit faster than plain text, and the
+    more characters you use, the more chances for one to box.
+  </p>
+  <p>
+    <strong>Avoid for text fields:</strong> Small Caps and Inverted. Small Caps keeps everything on the
+    common shelf but includes a letter added as recently as 2018, so older devices box on that one
+    character. Inverted spans 15 different character sets, includes a character from the extended shelf,
+    reverses the string, and mixes characters whose widths were never designed to sit together. It is
+    a display trick, not a reliable text style.
+  </p>
+  <p>
+    <strong>When the exact look is the point:</strong> an image. If you need a specific typeface for a
+    logo, a tattoo, a story frame or a printed card, export the line as a PNG or SVG from the
+    <a href="/">font generator</a> and post the image. The 28 real fonts render identically on every
+    device because the pixels travel with the picture. What an image cannot do is live inside a caption
+    field, a bio or a chat message as selectable text.
+  </p>
+  <div class="table-wrap">
+    <table class="compare-table">
+      <thead><tr><th>If you need…</th><th>Use</th><th>Avoid</th></tr></thead>
+      <tbody>
+        <tr><td>The widest possible reach</td><td>Fullwidth or Circled</td><td>Any cursive style — they all need a math font</td></tr>
+        <tr><td>A cursive look that renders widely</td><td>Bold Script</td><td>Script, if the borrowed letters matter for your text</td></tr>
+        <tr><td>A short bio or display name</td><td>Bold Script lowercase, one or two words</td><td>Whole sentences in any styled alphabet</td></tr>
+        <tr><td>Text in a game name or code field</td><td>Monospace or Fullwidth</td><td>Small Caps, Inverted, Fraktur</td></tr>
+        <tr><td>An exact typeface, guaranteed</td><td>An exported PNG or SVG</td><td>Any copy-paste style</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="fix">How to fix broken text</h2>
+  <p>
+    If your styled text already broke, work through these in order. Each step rules out one layer of
+    the problem.
+  </p>
+  <ol>
+    <li><strong>Check whether the text is really styled.</strong> Paste it into a plain-text field on a different device — a notes app, a URL bar, anywhere that strips formatting. If it turns into ordinary A–Z, the site you copied from was faking the look with a font or private-use characters. Nothing you do downstream will fix it; you need a different source.</li>
+    <li><strong>Reproduce it where it broke.</strong> Send the exact string to the exact app on the exact phone that failed. A desktop preview is not the same test as the TikTok app on a 2019 Samsung. If you can't test on the target device, test on the oldest device you have access to.</li>
+    <li><strong>Regenerate the whole string in one style.</strong> If you hand-edit a styled word — typing a plain letter in the middle, or mixing two styles — you mix character sets and create the half-rendered patchwork. Copy the finished word fresh from the generator, in one style, all at once.</li>
+    <li><strong>Switch style, not letter.</strong> If one letter boxes, replacing it with a lookalike from a different set will not help — the new letter is just a different number the phone may also lack. Move the whole word to Bold Script for a cursive look, or Fullwidth for maximum reach.</li>
+    <li><strong>Keep identifiers plain.</strong> Usernames, hashtags, domain names, email addresses and anything people need to type or search should stay in ordinary letters. Style the display name and the bio — the things people read, not the things people type.</li>
+    <li><strong>Use an image when the look is the point.</strong> For a logo, a tattoo, a story frame or a printed card, export the line as a PNG or SVG from the <a href="/">font generator</a> and post the image. The look is guaranteed because the pixels travel with the picture. The trade-off: it is not selectable text, and it cannot live in a caption field or bio.</li>
+    <li><strong>Leave room in the counter.</strong> Some platforms count internal encoding units rather than visible characters, so styled text can hit a length limit while the visible text still looks short. If you are near a limit, leave a few characters of headroom. In SMS, a single styled character forces the whole message into a slower encoding: 70 characters per message instead of 160, according to <a href="https://www.twilio.com/docs/glossary/what-sms-character-limit" target="_blank" rel="noopener noreferrer">Twilio's SMS length documentation</a>, so a styled word can triple the number of billable segments.</li>
+  </ol>
+  <p>
+    The general rule: <strong>style text you want to be seen, not text you need to be found, typed or
+    indexed.</strong> And when you do style it, test on the oldest device in the conversation. The newest
+    phone will always make your text look good; it is the other phone that decides whether the post
+    actually works.
+  </p>
+
+  <section class="sources" aria-labelledby="sourcesTitle">
+    <h2 id="sourcesTitle">Sources</h2>
+    <ol>
+      <li>The Unicode Consortium, <a href="https://www.unicode.org/versions/Unicode18.0.0/core-spec/chapter-2/" target="_blank" rel="noopener noreferrer">The Unicode Standard, Version 18.0, Chapter 2: General Structure</a>, for the definition of the Basic and Supplementary Multilingual Planes. Read December 2026.</li>
+      <li>The Unicode Consortium, <a href="https://www.unicode.org/Public/UCD/latest/ucd/DerivedAge.txt" target="_blank" rel="noopener noreferrer">Derived Age</a> and <a href="https://www.unicode.org/Public/UCD/latest/ucd/Blocks.txt" target="_blank" rel="noopener noreferrer">Blocks</a> data files, used to determine when each character set was added to the standard. Read December 2026.</li>
+      <li>The Unicode Consortium, code charts for <a href="https://www.unicode.org/charts/PDF/U1D400.pdf" target="_blank" rel="noopener noreferrer">Mathematical Alphanumeric Symbols</a> and <a href="https://www.unicode.org/charts/PDF/U2100.pdf" target="_blank" rel="noopener noreferrer">Letterlike Symbols</a>, showing which characters each cursive style is built from.</li>
+      <li>Apple, <a href="https://developer.apple.com/fonts/system-fonts/" target="_blank" rel="noopener noreferrer">Fonts available on iOS, iPadOS, macOS, tvOS and watchOS</a>, listing STIX Two Math as a system font on iOS. Read December 2026.</li>
+      <li>Apple, <a href="https://developer.apple.com/app-store/review/guidelines/" target="_blank" rel="noopener noreferrer">App Store Review Guidelines</a>, section 2.5.6, requiring web-browsing apps to use WebKit — the reason all iOS browsers render these characters the same way.</li>
+      <li>Noto project, <a href="https://notofonts.github.io/math/" target="_blank" rel="noopener noreferrer">Noto Sans Math</a>, the font Android devices use to cover mathematical characters and alphabets.</li>
+      <li>Android Open Source Project, <a href="https://source.android.google.cn/docs/core/fonts/custom-font-fallback" target="_blank" rel="noopener noreferrer">Implement custom font fallback</a>, for how Android stores and updates system fonts. Read December 2026.</li>
+      <li>Discord, <a href="https://support.discord.com/hc/en-us/articles/4403147417623-Custom-Profiles" target="_blank" rel="noopener noreferrer">Custom Profiles</a>, the published source for the 190-character About Me limit.</li>
+      <li>Twilio, <a href="https://www.twilio.com/docs/glossary/what-sms-character-limit" target="_blank" rel="noopener noreferrer">How long can a message be?</a>, for SMS character limits and the shift from 160 to 70 characters when non-ASCII characters are used.</li>
+      <li>Instagram and TikTok bio character limits were measured in our own testing in November 2026, as neither platform publishes these numbers in their help centres. These figures are accurate as of that date but could change without notice.</li>
+    </ol>
+  </section>
+</Page>
