@@ -11,6 +11,13 @@ export default defineConfig({
   build: { format: 'directory' },
   integrations: [sitemap({
   filter: (page) => !page.includes('/404'),
-  serialize: (item) => ({ ...item, lastmod: SITE.updated }),
+  serialize: (item) => {
+    const path = new URL(item.url).pathname;
+    const fresh = {
+      '/blog/': '2026-12-10',
+      '/blog/why-cursive-text-looks-different-on-iphone-and-android/': '2026-12-10',
+    };
+    return { ...item, lastmod: fresh[path] ?? SITE.updated };
+  },
 })],
 });
