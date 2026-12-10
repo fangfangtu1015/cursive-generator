@@ -1,0 +1,376 @@
+---
+import Page from '../../components/Page.astro';
+
+const faq = [
+  {
+    "q": "Does the person receiving my message need the same font installed?",
+    "a": "<p>No. Nothing travels with the text except the characters themselves. The receiving phone picks a font from what it already has, which is why the same sentence can look different in two pockets. If that phone has no font covering the characters, the result is boxes — even though your copy was perfect.</p>"
+  },
+  {
+    "q": "Why do only one or two letters break while the rest of the word looks fine?",
+    "a": "<p>Because fallback is decided per character, not per word. Some styles switch Unicode blocks mid-word: in the light Script style, B comes from Letterlike Symbols (U+212C, assigned in 1993) while the other letters come from Mathematical Alphanumeric Symbols (2001). A device that has old symbol fonts but no math font can render the B and box the rest.</p>"
+  },
+  {
+    "q": "Will installing a custom font on my phone fix the boxes?",
+    "a": "<p>Almost never. Custom fonts usually replace the interface typeface for Latin text; they do not add coverage for mathematical or phonetic blocks. The glyphs these styles need come from the system fallback chain, which is part of the operating system, not of the font you installed.</p>"
+  },
+  {
+    "q": "Is this the same as the cursive font I downloaded?",
+    "a": "<p>No. A downloaded font is software you install or embed, and platforms do not accept it inside a caption or bio. The copy-paste styles are characters: different code points that happen to have script-shaped glyphs in math fonts. That is why a real font can be rendered exactly only as an image.</p>"
+  },
+  {
+    "q": "Do styled letters count as one character in a bio?",
+    "a": "<p>It depends on what the counter counts. One letter from Plane 1 is one code point, two UTF-16 units, and one grapheme cluster. Our generator counts code points; platforms do not publish which unit their fields enforce, so leave a few characters of headroom near any limit.</p>"
+  },
+  {
+    "q": "Why does Bold Script look heavier on my friend's phone than on mine?",
+    "a": "<p>The code points are identical; the fonts are not. Apple and Android vendors draw their own fonts for this block, with different stroke weights, contrast and spacing. Neither rendering is wrong — the Unicode standard defines the characters, not a single master drawing.</p>"
+  }
+];
+---
+<Page
+  path="/blog/why-cursive-text-looks-different-on-iphone-and-android/"
+  title="Why Does Cursive Text Look Different on iPhone and Android?"
+  description="The same styled text, two different pictures: how device fonts decide what copied cursive characters look like, why Plane 1 letters turn into boxes, and what to test before you paste."
+  eyebrow="Guide 06 · Compatibility"
+  h1="Same Text, Different Screens"
+  lede="You copy a styled name, it looks like flowing script on your iPhone, and your friend on Android sees a different script — or a row of empty boxes. Nothing was lost in the message. The font never travelled with the text, and the receiving device had to draw every character with whatever it already had."
+  meta={['Guide 06', 'Published 10 Dec 2026', 'Updated 10 Dec 2026', '17 min read']}
+  crumbs={[{ name: 'Guides', href: '/blog/' }, { name: 'Why Text Looks Different', href: '/blog/why-cursive-text-looks-different-on-iphone-and-android/' }]}
+  faq={faq}
+  article={{ published: '2026-12-10', updated: '2026-12-10' }}
+  related={[
+    { href: '/blog/cursive-fonts-for-instagram-bio/', title: 'Cursive Fonts for an Instagram Bio', text: 'The bio-specific version of this guide: field limits, what search loses, and a pattern that works.' },
+    { href: '/cursive-copy-paste/', title: 'Cursive Copy and Paste', text: 'All 18 styles with a compatibility badge and a counter for five platform fields.' },
+    { href: '/social-preview/', title: 'Social Preview', text: 'See the style inside real profile layouts for Instagram, TikTok, Discord and X before you paste.' },
+  ]}
+>
+  <Fragment slot="tool">
+    <div class="post-kit">
+      <div class="post-kit-copy">
+        <p>Test the style, not the description</p>
+        <p class="post-kit-title">See it in a profile card first</p>
+        <p>The preview tool renders each style inside an Instagram, TikTok, Discord and X layout, and keeps a plain copy beside the styled one.</p>
+      </div>
+      <div class="post-kit-links">
+        <a class="post-kit-link" href="/social-preview/"><strong>Social Preview</strong><span>Profile layouts</span></a>
+        <a class="post-kit-link" href="/cursive-copy-paste/"><strong>Copy &amp; Paste</strong><span>18 styles, badges</span></a>
+        <a class="post-kit-link" href="/font-compare/"><strong>Font Compare</strong><span>28 real fonts</span></a>
+      </div>
+    </div>
+  </Fragment>
+
+  <nav class="toc" aria-label="In this guide">
+    <p class="toc-title">In this guide</p>
+    <ol>
+      <li><a href="#answer">The short answer</a></li>
+      <li><a href="#why">Why one string makes two pictures</a></li>
+      <li><a href="#boxes">Why letters turn into boxes</a></li>
+      <li><a href="#planes">Plane 0 and Plane 1, plainly</a></li>
+      <li><a href="#apps">Instagram, Discord and TikTok</a></li>
+      <li><a href="#styles">Which styles survive where</a></li>
+      <li><a href="#fix">If your text already broke</a></li>
+    </ol>
+  </nav>
+
+  <p class="post-dek">Every character you copy is a number, not a picture. The receiving device looks up that number in its own fonts and draws the result. When the fonts differ, the picture differs; when no font has the number, you get a box. This guide walks through that pipeline with the exact code points our generator uses, the Unicode versions behind them, and the places where Instagram, Discord and TikTok make the problem better or worse.</p>
+
+  <h2 id="answer">The short answer</h2>
+  <p>
+    The words &ldquo;cursive text&rdquo; are a little misleading. A copy-paste cursive style is not ordinary
+    text in a fancy font. It is a different set of characters. The letter A becomes
+    <strong>𝓐</strong> (U+1D4D0, MATHEMATICAL BOLD SCRIPT CAPITAL A), and the phone that receives it draws
+    that character with its own math font. The font is never attached to the message, so the look is decided
+    at the other end.
+  </p>
+  <div class="table-wrap">
+    <table class="compare-table">
+      <thead><tr><th>Question</th><th>What actually happens</th></tr></thead>
+      <tbody>
+        <tr><td>What travels when you copy?</td><td>Code points — numbers that name characters. No font, no styling, no memory of how it looked on your screen.</td></tr>
+        <tr><td>Who chooses the font?</td><td>The receiving device. The app hands the text to the operating system, which walks its font list until it finds a glyph.</td></tr>
+        <tr><td>Why iPhone and Android differ</td><td>Different operating systems ship different fonts, in different versions, drawn by different foundries. Same code point, different drawing.</td></tr>
+        <tr><td>Why boxes appear</td><td>No font on that device covers that code point, so the renderer draws its &ldquo;missing glyph&rdquo; placeholder instead.</td></tr>
+        <tr><td>Can you force your font?</td><td>Not in a caption, bio or chat message. Apps do not load fonts from the sender. Images are the only exact carrier.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    If you remember one sentence, make it this: <strong>the characters are identical everywhere; the drawing
+    is local.</strong> Everything below is the consequence of that split.
+  </p>
+
+  <h2 id="why">Why one string makes two pictures</h2>
+  <p>
+    Unicode assigns every character a number called a code point, and it does not assign a shape. The shape
+    lives in fonts. The Unicode charts show reference forms so that vendors agree on what a character is, but
+    each operating system ships its own font files, and each font is a separate design. Two phones can agree
+    perfectly on which character you sent and still disagree on how it should look.
+  </p>
+  <p>
+    The fonts differ because the vendors differ. Apple&rsquo;s font catalogue lists
+    <a href="https://developer.apple.com/fonts/system-fonts/" target="_blank" rel="noopener noreferrer">STIX Two Math</a>
+    as a font available on iOS, and STIXGeneral as a macOS system font. Android devices carry the Noto family,
+    configured in the operating system&rsquo;s font files — and those files are replaced with system updates,
+    not by apps. On the Windows 10 machine used to build this site, the block is covered by Segoe UI Symbol.
+    Three platforms, three designs, one set of code points.
+  </p>
+  <p>
+    That last point is measurable, so we measured it. A probe of <code>seguisym.ttf</code> found real glyphs
+    for all 52 letters of the Bold Script style, all 80 code points of the Letterlike Symbols block, and the
+    Deseret letter used by the Inverted style — but no glyphs at all for the 62 fullwidth forms, and only two
+    of the 27 Small Caps letters. The missing ones are not errors; they simply live in a different font, and
+    the fallback chain continues until something answers. Every device runs that same search with a different
+    list.
+  </p>
+  <p>
+    The second reason is uniformity. On an iPhone, every browser uses WebKit — Apple&rsquo;s App Store
+    guidelines state that apps browsing the web &ldquo;must use the appropriate WebKit framework and WebKit
+    JavaScript&rdquo; — so Safari, Chrome and Firefox on iOS render these characters the same way. Android is
+    not one renderer: Chrome, Samsung Internet and Firefox can differ, manufacturers ship their own font packs,
+    and a phone that has not received a system update keeps old fonts for years. &ldquo;It works on
+    Android&rdquo; is not a single claim. &ldquo;It works on this Pixel, on this version&rdquo; is.
+  </p>
+  <p>
+    Even when both phones render the character, the designs differ in weight, slant and width. A Bold Script
+    line tends to look denser on Android&rsquo;s Noto-based math font and lighter in Apple&rsquo;s STIX-based
+    one. Neither is a bug: the standard defines the character, not a master drawing. The practical effects are
+    small but real — line breaks land in different places, a bio truncates at a different letter, and a
+    40-character name looks longer on one screen than the other.
+  </p>
+
+  <h2 id="boxes">Why letters turn into boxes</h2>
+  <p>
+    A box — often called tofu — is what a renderer draws when it has a code point but no glyph: the
+    <code>.notdef</code> character, an empty rectangle, sometimes with the code point printed inside, sometimes
+    as a question mark. It is not a corrupted message and not an encoding failure. The number arrived intact;
+    the receiving device had nothing to draw for it.
+  </p>
+  <p>
+    Fallback happens per character. Imagine the light Script style spelling the word &ldquo;Bad&rdquo;:
+    <strong>ℬ𝒶𝒹</strong>. The B is ℬ from Letterlike Symbols (U+212C, assigned in Unicode 1.1 in 1993),
+    while the a and d are 𝒶 and 𝒹 from Mathematical Alphanumeric Symbols (assigned in Unicode 3.1 in 2001).
+    A device with old symbol fonts but no math font renders the ℬ and boxes the other two. That is why a word
+    can look half finished, and why &ldquo;some letters become boxes&rdquo; is usually a description of blocks,
+    not of letters.
+  </p>
+  <p>
+    The same thing explains styles that fail as a whole. Every letter in Bold Script, Math Bold and the rest of
+    the math family sits in Plane 1, the supplementary planes that fonts cover only if they include a math
+    font. Older Android builds, stripped-down system images and some game chat fields never had one. The text
+    is valid; the drawing equipment is missing.
+  </p>
+  <p>
+    Age matters as much as plane. Small Caps looks like the safest style on paper — every letter is in Plane 0
+    — but it is assembled from phonetic and Latin-Extended letters that arrived at different times. Its Q is
+    <strong>ꞯ</strong> (U+A7AF), added in Unicode 11.0 in 2018. A phone with a 2015 system font can render most
+    of a Small Caps word and box only that letter, because the newest code point is the one its fonts have
+    never seen. The Inverted style is the other extreme: its 60 glyphs are drawn from 15 different blocks,
+    including one Deseret letter from Plane 1 and characters from Hangul Jamo and Bopomofo that some fonts
+    render at unexpected widths.
+  </p>
+  <p>
+    There is one more failure that looks identical but has a different cause: characters from the Private Use
+    Area (U+E000–U+F8FF and the private planes), which Unicode reserves for vendor-specific pictures. Some
+    generator sites map letters to private-use code points and draw them with a font embedded in their own
+    page. The text looks perfect on that site and turns into boxes or plain letters everywhere else, because
+    no other device promises anything about those numbers. If your styled text loses its look the moment it
+    leaves one website, that is the signature of a private-use trick, not of a math font.
+  </p>
+  <div class="table-wrap">
+    <table class="compare-table">
+      <thead><tr><th>Symptom</th><th>Cause</th><th>What it tells you</th></tr></thead>
+      <tbody>
+        <tr><td>Every styled letter is a box</td><td>No font covers the style&rsquo;s block</td><td>The device lacks a math or symbol font; switch to a Plane 0 style or send an image.</td></tr>
+        <tr><td>One or two letters box, the rest render</td><td>Mixed blocks inside one word</td><td>The word straddles fonts. Look up the failing code point; it is usually a Letterlike borrowing or a recently added letter.</td></tr>
+        <tr><td>Boxes only in one app</td><td>That app&rsquo;s text stack or webview</td><td>The phone has the font, the app does not use it. Test in the target app, not just the home screen.</td></tr>
+        <tr><td>Looks right on the generator site, plain after paste</td><td>The site drew ordinary letters with its own font</td><td>The copy was never Unicode-styled. Nothing to fix but the source.</td></tr>
+        <tr><td>Box with a code inside</td><td>The renderer shows the missing number</td><td>A gift: the hexadecimal number identifies the exact character to check.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="planes">Plane 0 and Plane 1, plainly</h2>
+  <p>
+    Unicode organises its 1.1 million code points into 17 planes of 65,536 each. Plane 0, the Basic
+    Multilingual Plane, runs from U+0000 to U+FFFF and holds nearly everything an English reader meets:
+    Latin, Greek, Cyrillic, punctuation, CJK, box drawing. Plane 1, the Supplementary Multilingual Plane,
+    starts at U+10000 and holds emoji, historic scripts — and the mathematical alphabets behind every
+    cursive copy-paste style.
+  </p>
+  <p>
+    The distinction matters for two practical reasons. First, age: Plane 0 characters were mostly assigned in
+    Unicode 1.1 (1993), when system fonts were small and every vendor implemented the same short list. The
+    math letters arrived in Unicode 3.1 (2001) and were treated as specialist symbols for years, which is why
+    they live in math fonts rather than in the default text font. Second, encoding width: in UTF-16, every
+    Plane 1 character is a surrogate pair — two 16-bit units — while a Plane 0 character is one. A JavaScript
+    string holding <strong>𝓪</strong> reports a length of 2 for a single visible letter. Counters that count
+    UTF-16 units will therefore charge double for every styled letter, while counters that count code points
+    or grapheme clusters charge one.
+  </p>
+  <p>
+    Our own style data makes the split concrete. The table below reports, for each style, how many distinct
+    code points it uses and how many of those sit outside Plane 0. The numbers come from the generator&rsquo;s
+    tables, which are built from Unicode&rsquo;s character database; the &ldquo;newest&rdquo; column is the
+    latest Unicode version in which any letter of that style was assigned, taken from the standard&rsquo;s
+    <code>DerivedAge</code> data. A style whose newest letter is from 2018 is a style that older devices
+    cannot fully draw, no matter how old the style looks.
+  </p>
+  <div class="table-wrap">
+    <table class="compare-table">
+      <thead><tr><th>Style</th><th class="num">Code points</th><th class="num">Outside Plane 0</th><th>Newest letter</th><th>Where the letters live</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Bold Script</strong></td><td class="num">52</td><td class="num">52</td><td>Unicode 3.1 (2001)</td><td>Mathematical Alphanumeric Symbols, complete alphabet</td></tr>
+        <tr><td><strong>Script</strong></td><td class="num">52</td><td class="num">41</td><td>Unicode 4.0 (2003)</td><td>Math block for 41 letters, 11 borrowed from Letterlike Symbols</td></tr>
+        <tr><td><strong>Bold Fraktur</strong></td><td class="num">52</td><td class="num">52</td><td>Unicode 3.1 (2001)</td><td>Math block, complete alphabet</td></tr>
+        <tr><td><strong>Fraktur</strong></td><td class="num">52</td><td class="num">47</td><td>Unicode 3.1 (2001)</td><td>Math block plus 5 Letterlike borrowings</td></tr>
+        <tr><td><strong>Double-Struck</strong></td><td class="num">62</td><td class="num">55</td><td>Unicode 3.1 (2001)</td><td>Math block plus 7 Letterlike borrowings, with digits</td></tr>
+        <tr><td><strong>Math Bold, Italic, Sans, Mono and variants</strong></td><td class="num">52–62</td><td class="num">52–62</td><td>Unicode 3.1 (2001)</td><td>Mathematical Alphanumeric Symbols throughout</td></tr>
+        <tr><td><strong>Fullwidth</strong></td><td class="num">62</td><td class="num">0</td><td>Unicode 1.1 (1993)</td><td>Halfwidth and Fullwidth Forms, all in Plane 0</td></tr>
+        <tr><td><strong>Circled</strong></td><td class="num">62</td><td class="num">0</td><td>Unicode 1.1 (1993)</td><td>Enclosed Alphanumerics, all in Plane 0</td></tr>
+        <tr><td><strong>Small Caps</strong></td><td class="num">27</td><td class="num">0</td><td>Unicode 11.0 (2018)</td><td>Phonetic Extensions, IPA Extensions and Latin Extended-D; no distinct X</td></tr>
+        <tr><td><strong>Inverted</strong></td><td class="num">60</td><td class="num">1</td><td>Unicode 5.1 (2008)</td><td>15 blocks, including Deseret (Plane 1), Hangul Jamo and Bopomofo</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    Two details worth knowing. The Script style looks lighter than Bold Script partly because it is not one
+    alphabet: 11 of its letters — ℬ ℰ ℱ ℋ ℐ ℒ ℳ ℛ and ℯ ℊ ℴ — are borrowed from the Letterlike Symbols
+    block, because those positions in the math block are reserved rather than assigned. The borrowings date
+    from 1993, so on rare devices the borrowed letters render while the math letters box. And the Small Caps
+    style has no glyph for X at all; its X is the ordinary Latin X, which is why a word like &ldquo;Xerox&rdquo;
+    suddenly contains a full-size capital.
+  </p>
+  <p>
+    Because the letters are the same letters to Unicode, they also normalise. Running NFKC — the compatibility
+    normalisation defined in
+    <a href="https://www.unicode.org/reports/tr15/" target="_blank" rel="noopener noreferrer">UAX #15</a> —
+    on <strong>𝓪</strong> produces plain <strong>a</strong>, and on ℬ produces B. That is why a system could
+    choose to treat them as equal for search; whether a given platform does is not published, so do not build
+    a handle, hashtag or searchable name on the assumption that it will.
+  </p>
+
+  <h2 id="apps">Instagram, Discord and TikTok</h2>
+  <p>
+    None of the three platforms ships these characters. All three hand text to the operating system&rsquo;s
+    text engine and inherit whatever fonts the phone has. None of their public help centres documents which
+    glyphs render — they document what you can type, how much, and what is banned. So the honest compatibility
+    answer is not a matrix of green ticks; it is three different field rules on top of one shared, device-side
+    font problem.
+  </p>
+  <div class="table-wrap">
+    <table class="compare-table">
+      <thead><tr><th>Platform</th><th>Field</th><th class="num">Limit</th><th>How the number was established</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Instagram</strong></td><td>Bio</td><td class="num">150</td><td>Enforced by the app; Instagram does not publish the number in its help centre. Measured for our counter in November 2026.</td></tr>
+        <tr><td><strong>TikTok</strong></td><td>Bio</td><td class="num">80</td><td>Enforced by the app; not published in TikTok&rsquo;s help centre. Measured in November 2026.</td></tr>
+        <tr><td><strong>Discord</strong></td><td>About Me</td><td class="num">190</td><td>Published. Discord&rsquo;s Custom Profiles article states &ldquo;Up to 190 characters (this includes emojis, markdown text, and links).&rdquo;</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    The app-level differences are real, but they are mostly not about fonts. Instagram composes a bio in its
+    own layout at its own sizes; TikTok&rsquo;s bio is the shortest of the three and truncates the earliest;
+    Discord&rsquo;s desktop client bundles its own interface typeface, then falls back to the system for
+    characters the bundled font lacks. The same phone can therefore show the same string at three different
+    widths, with three different cut-off points, before any font coverage question is asked.
+  </p>
+  <p>
+    The device-level differences cut the other way. On iOS, one vendor supplies fonts to every app, so a
+    Bold Script line in Instagram, Discord and TikTok is drawn from the same system font and differs only in
+    size and weight. On Android, the app matters less than the phone: a Pixel on a current release and a
+    budget handset that stopped receiving updates can disagree with each other in every app at once. If you
+    are choosing one device to test on, choose the oldest Android phone you expect your audience to own, not
+    the newest iPhone in the house.
+  </p>
+  <p>
+    Handles and search are a separate problem from rendering. A username field is an identifier, validated
+    against a short list of characters, and a styled letter is not an ASCII letter as far as validation is
+    concerned; the same is true of hashtags, mentions and anything a platform indexes. Unicode can fold
+    <strong>𝓪</strong> to a, but the platform has to choose to do it, and none of the three documents that
+    choice. Keep the handle plain and style the display name, the bio or the caption.
+  </p>
+  <p>
+    Length limits interact with the encoding width described above. A 70-character TikTok bio costs 70 code
+    points in Bold Script, but 140 UTF-16 units; a field that counts units will hit its cap while the
+    visible text still looks short. Our
+    <a href="/cursive-copy-paste/">copy-and-paste tool</a> counts code points and shows the limit for each
+    field, and the <a href="/social-preview/">social preview</a> shows the style inside the real layout so
+    the cut-off is visible before you commit.
+  </p>
+
+  <h2 id="styles">Which styles survive where</h2>
+  <p>
+    The practical ranking follows directly from the data. The widest compatibility belongs to the two styles
+    whose letters were all assigned in 1993 and all live in Plane 0: Fullwidth and Circled render on
+    essentially any device from the last two decades, including feature phones and old game consoles. The
+    trade is obvious — neither looks like handwriting.
+  </p>
+  <p>
+    Among the styles that do look like script, the safest is <strong>Bold Script</strong>: a complete
+    alphabet in one block, every letter assigned in 2001, no borrowings and no gaps. It still needs a math
+    font, so it is not as universal as Fullwidth, but when a device has any math coverage at all it will
+    render the whole alphabet. <strong>Script</strong> is the same family with a lighter design and one
+    complication: 11 borrowed letters from a different block, which is why it can fail in patches. Fraktur
+    and Double-Struck have the same borrowed-letter pattern, five and seven letters respectively.
+    <strong>Bold Fraktur</strong> is the clean version of its family, like Bold Script.
+  </p>
+  <p>
+    The two novelty styles are the riskiest. <strong>Small Caps</strong> keeps everything in Plane 0 but draws
+    on letters as new as 2018 and has no distinct X. <strong>Inverted</strong> spans 15 blocks, includes a
+    Plane 1 Deseret letter, reverses the string, and mixes characters whose widths were never designed to sit
+    together; it is a display trick, not a text style. The compatibility badges on our
+    <a href="/cursive-copy-paste/">style cards</a> are derived from this same block-and-age analysis, not from
+    a marketing wish.
+  </p>
+  <div class="table-wrap">
+    <table class="compare-table">
+      <thead><tr><th>If you need…</th><th>Use</th><th>Avoid</th></tr></thead>
+      <tbody>
+        <tr><td>The widest possible reach</td><td>Fullwidth or Circled</td><td>Every style that lives in Plane 1</td></tr>
+        <tr><td>A joined-up look that still renders widely</td><td>Bold Script</td><td>Script, when the borrowed letters matter</td></tr>
+        <tr><td>A short bio or display name</td><td>Bold Script Lowercase, one or two words</td><td>Whole sentences in any styled alphabet</td></tr>
+        <tr><td>Text in a game name or code field</td><td>Monospace or Fullwidth</td><td>Small Caps, Inverted, Fraktur</td></tr>
+        <tr><td>An exact typeface, guaranteed</td><td>An exported PNG or SVG from the 28 real fonts</td><td>Any copy-paste style</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="fix">If your text already broke</h2>
+  <p>
+    Work through these in order; each step eliminates one layer of the pipeline.
+  </p>
+  <ol>
+    <li><strong>Confirm the text is really Unicode-styled.</strong> Paste it into a plain-text field on a different device. If the letters turn into ordinary A–Z, the source site was faking the look with a font or private-use characters, and nothing you change downstream will help.</li>
+    <li><strong>Reproduce it where it broke.</strong> Send the exact string to the exact app on the exact phone that failed. A desktop preview, a home-screen test or a different messaging app is not the same test.</li>
+    <li><strong>Regenerate the whole string in one style.</strong> Hand-editing a styled word mixes blocks and creates the half-rendered patchwork described above. Copy the finished word fresh from the generator.</li>
+    <li><strong>Switch style rather than letter.</strong> If one letter boxes, replacing it with a lookalike from another block will not help. Move the whole word to Bold Script for the cursive look, or Fullwidth for maximum reach.</li>
+    <li><strong>Keep identifiers plain.</strong> Handles, hashtags, domain names, email addresses and anything people need to type or search should stay in ordinary letters. Style the display text, not the address.</li>
+    <li><strong>Use an image when the look is the point.</strong> For a tattoo, a logo, a story frame or a printed card, export the line as PNG or SVG from the <a href="/">font generator</a> and place the image. The 28 fonts render identically on every device because the pixels travel with the picture. What an image cannot do is live inside a caption field, a bio or a chat message as selectable text.</li>
+    <li><strong>Leave room in the counter.</strong> At a hard limit, assume the field might count UTF-16 units and keep a margin. In SMS, a single styled character forces the whole message into UCS-2 encoding: 70 characters per message and 67 per segment, according to <a href="https://www.twilio.com/docs/glossary/what-sms-character-limit" target="_blank" rel="noopener noreferrer">Twilio&rsquo;s SMS length documentation</a>, so a styled word can triple the number of billable segments.</li>
+  </ol>
+  <p>
+    The general rule: style text you want to be seen, not text you need to be found, typed or indexed. And
+    when you do style it, test on the oldest device in the conversation. The newest phone will always make
+    your text look good; it is the other phone that decides whether the post works.
+  </p>
+
+  <section class="sources" aria-labelledby="sourcesTitle">
+    <h2 id="sourcesTitle">Sources</h2>
+    <ol>
+      <li>The Unicode Consortium, <a href="https://www.unicode.org/versions/Unicode18.0.0/core-spec/chapter-2/" target="_blank" rel="noopener noreferrer">The Unicode Standard, Version 18.0, Chapter 2: General Structure</a>, for the definition of planes and the Basic and Supplementary Multilingual Planes. Read December 2026.</li>
+      <li>The Unicode Consortium, <a href="https://www.unicode.org/versions/Unicode18.0.0/core-spec/chapter-3/" target="_blank" rel="noopener noreferrer">The Unicode Standard, Version 18.0, Chapter 3: Conformance</a>, for UTF-16 surrogate pairs and the 65,536 code points per plane.</li>
+      <li>The Unicode Consortium, <a href="https://www.unicode.org/Public/UCD/latest/ucd/DerivedAge.txt" target="_blank" rel="noopener noreferrer">Derived Age</a> and <a href="https://www.unicode.org/Public/UCD/latest/ucd/Blocks.txt" target="_blank" rel="noopener noreferrer">Blocks</a> data files (Unicode 18.0), used to date every code point and block named in this guide. Read December 2026.</li>
+      <li>The Unicode Consortium, code charts for <a href="https://www.unicode.org/charts/PDF/U1D400.pdf" target="_blank" rel="noopener noreferrer">Mathematical Alphanumeric Symbols</a> (U+1D400–U+1D7FF), <a href="https://www.unicode.org/charts/PDF/U2100.pdf" target="_blank" rel="noopener noreferrer">Letterlike Symbols</a> (U+2100–U+214F) and <a href="https://www.unicode.org/charts/PDF/U2460.pdf" target="_blank" rel="noopener noreferrer">Enclosed Alphanumerics</a> (U+2460–U+24FF).</li>
+      <li>The Unicode Consortium, <a href="https://www.unicode.org/reports/tr15/" target="_blank" rel="noopener noreferrer">UAX #15: Unicode Normalization Forms</a>, for NFKC and the folding of mathematical letters to plain ones.</li>
+      <li>Apple, <a href="https://developer.apple.com/fonts/system-fonts/" target="_blank" rel="noopener noreferrer">Fonts available on iOS, iPadOS, macOS, tvOS and watchOS</a>, listing STIX Two Math for iOS and STIXGeneral as a macOS system font. Read December 2026.</li>
+      <li>Apple, <a href="https://developer.apple.com/app-store/review/guidelines/" target="_blank" rel="noopener noreferrer">App Store Review Guidelines</a>, section 2.5.6, on the requirement that web-browsing apps use WebKit.</li>
+      <li>Android Open Source Project, <a href="https://source.android.google.cn/docs/core/fonts/custom-font-fallback" target="_blank" rel="noopener noreferrer">Implement custom font fallback</a>, for how Android stores and updates system fonts and fallback chains. Read December 2026.</li>
+      <li>Noto project, <a href="https://notofonts.github.io/math/" target="_blank" rel="noopener noreferrer">Noto Sans Math</a>, the Noto family font that covers mathematical notation and alphabets.</li>
+      <li>Mozilla Developer Network, <a href="https://developer.mozilla.org/en-US/docs/Web/MathML/Fonts" target="_blank" rel="noopener noreferrer">Fonts for MathML</a>, noting Noto Sans Math&rsquo;s coverage of Unicode mathematical symbols.</li>
+      <li>Discord, <a href="https://support.discord.com/hc/en-us/articles/4403147417623-Custom-Profiles" target="_blank" rel="noopener noreferrer">Custom Profiles</a>, source of the published 190-character About Me limit.</li>
+      <li>Twilio, <a href="https://www.twilio.com/docs/glossary/what-sms-character-limit" target="_blank" rel="noopener noreferrer">How long can a message be?</a>, for GSM-7 and UCS-2 segment sizes.</li>
+      <li>Original measurement for this guide: coverage of the installed Segoe UI Symbol font on Windows 10 build 19045, probed with the fontkit library, counting only glyphs with a non-zero glyph ID. The full style table (letters per style, blocks, Unicode ages and plane counts) was computed from the Unicode data files above against the site&rsquo;s own character tables.</li>
+    </ol>
+  </section>
+</Page>

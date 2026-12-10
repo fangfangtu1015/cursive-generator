@@ -263,6 +263,7 @@ export const TOOL_GROUPS = [
 ];
 
 export const BLOG = [
+  { slug: 'why-cursive-text-looks-different-on-iphone-and-android', title: 'Why Does Cursive Text Look Different on iPhone and Android?', desc: 'The same styled text, two different pictures: how device fonts decide what copied cursive characters look like, why Plane 1 letters turn into boxes, and what to test before you paste.' },
   { slug: 'how-to-write-in-cursive', title: 'How to Write in Cursive: Formation, Joins and Rhythm', desc: 'The four stroke families every lowercase letter is built from, which capitals refuse to join, and a practice routine that does not waste a page.' },
   { slug: 'cursive-vs-calligraphy', title: 'Cursive vs Calligraphy vs Script: What the Words Actually Mean', desc: 'Three words the typography industry uses precisely and everyone else uses interchangeably — plus the paleographic taxonomy of joined hands.' },
   { slug: 'best-cursive-fonts-for-tattoos', title: 'Best Cursive Fonts for Tattoos, and Where Fine Scripts Fail', desc: 'What happens to a hairline in ink, which of the 28 survives it, and how to hand a letterer something usable.' },
